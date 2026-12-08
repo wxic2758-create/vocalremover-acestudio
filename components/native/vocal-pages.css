@@ -1,0 +1,85 @@
+.vocal-site {
+  --container: 1120px;
+  --gutter: clamp(18px, 4vw, 42px);
+  --space-section: clamp(48px, 7vw, 90px);
+  --space-group: clamp(18px, 3vw, 32px);
+  --surface-alt: #f7f3e6;
+  --vocal-line: color-mix(in srgb, var(--text) 23%, transparent);
+  background: var(--surface);
+  color: var(--text);
+}
+.vocal-site a { text-underline-offset: .18em; }
+.vocal-site :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.vocal-skip { position: absolute; inset-block-start: .75rem; inset-inline-start: .75rem; z-index: 2; transform: translateY(-200%); padding: .5rem 1rem; background: var(--surface); }
+.vocal-skip:focus { transform: none; }
+.vocal-header { background: var(--surface); border-block-end: 1px solid var(--vocal-line); }
+.vocal-header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.2rem; min-height: 66px; padding-block: .65rem; }
+.vocal-brand { display: inline-flex; align-items: center; gap: .6rem; color: var(--text); font-weight: 800; text-decoration: none; }
+.vocal-brand img { flex: none; }
+.vocal-header nav { display: flex; align-items: center; gap: clamp(.85rem, 4vw, 2rem); }
+.vocal-header nav a { padding-block: .4rem; text-decoration: none; }
+.vocal-header nav a:hover, .vocal-header nav a[aria-current] { text-decoration: underline; }
+.vocal-hero { background: var(--background); padding-block: clamp(2.3rem, 5vw, 4.6rem); }
+.vocal-hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: var(--space-group); align-items: center; }
+.vocal-hero-content { display: grid; gap: 1rem; max-width: 720px; }
+.vocal-hero h1 { font-size: clamp(2.6rem, 5.5vw, 5rem); font-weight: 750; letter-spacing: -.015em; margin: 0; }
+.vocal-hero p { margin: 0; max-width: 57ch; }
+.vocal-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.vocal-action, .vocal-tool button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid transparent; border-radius: 6px; padding: .6rem 1rem; font: inherit; font-weight: 730; text-align: center; text-decoration: none; }
+.vocal-action { background: var(--accent); color: var(--surface); }
+.vocal-action:hover { background: #246457; }
+.vocal-art { margin: 0; }
+.vocal-art img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.vocal-hero .vocal-art img { aspect-ratio: 16/9; object-fit: cover; }
+.vocal-art figcaption { margin-block-start: .35rem; font-size: .86rem; }
+.vocal-tool-wrap { padding-block: clamp(1.25rem, 3vw, 2.4rem) 0; }
+.vocal-tool { color: var(--surface); background: var(--accent); border-radius: 12px; padding: clamp(1.05rem, 3.1vw, 2.25rem); display: grid; gap: .9rem; scroll-margin-block-start: 1rem; }
+.vocal-tool h2 { font-size: clamp(1.8rem, 3vw, 2.7rem); margin: 0; }
+.vocal-tool p { margin-block: 0; }
+.vocal-tool :focus-visible { outline-color: var(--background); }
+.vocal-tool-input { display: grid; gap: .25rem; min-width: 0; }
+.vocal-tool-input input { border: 1px dashed color-mix(in srgb, currentColor 55%, transparent); min-height: 44px; min-width: 0; max-width: 100%; padding: .4rem; border-radius: 7px; color: inherit; }
+.vocal-tool-input input::file-selector-button { padding: .35rem .6rem; margin-inline-end: .5rem; border: 0; border-radius: 4px; color: var(--accent); background: var(--surface); font: inherit; cursor: pointer; }
+.vocal-controls { display: flex; align-items: end; flex-wrap: wrap; gap: .7rem 1rem; }
+.vocal-tool button { background: var(--background); color: var(--text); cursor: pointer; }
+.vocal-tool button:disabled { opacity: .62; cursor: default; }
+.vocal-tool progress { accent-color: var(--background); width: min(100%, 24rem); height: .75rem; }
+.vocal-tool .vocal-track { display: grid; gap: .6rem; padding: .85rem 1rem; border: 1px solid color-mix(in srgb, currentColor 32%, transparent); border-radius: 8px; }
+.vocal-tracks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.vocal-track h3 { margin: 0; font-size: 1.55rem; }
+.vocal-track a { color: inherit; }
+.vocal-track .vocal-actions { align-items: center; gap: .65rem; }
+.vocal-editorial { padding-block: clamp(1.2rem, 2.3vw, 2.2rem) 0; }
+.vocal-editorial h2 { font-size: clamp(1.85rem, 3.4vw, 3rem); }
+.vocal-editorial .ss-lead { max-width: 64ch; }
+.vocal-editorial a:not(.vocal-action) { color: var(--accent); text-decoration: underline; }
+.vocal-editorial .ss-section:nth-child(even) { background: var(--surface-alt); }
+.vocal-editorial .ss-section + .ss-section { padding-block-start: var(--space-section); }
+.vocal-editorial .ss-points li { list-style: none; }
+.vocal-plans .vocal-plan { margin: 0; padding: clamp(.8rem, 2vw, 1.35rem); border-block-start: 3px solid var(--accent); background: var(--surface); border-radius: 6px; }
+.vocal-plan h3 { font-size: 1.65rem; margin: 0; }
+.vocal-plan p { margin-block: .65rem 0; }
+.vocal-plan p + p { border-block-start: 1px solid var(--vocal-line); padding-block-start: .65rem; }
+.vocal-table-wrap { overflow-x: auto; max-width: 100%; }
+.vocal-table-wrap table { border-collapse: collapse; text-align: start; min-width: 34rem; width: 100%; background: var(--surface); }
+.vocal-table-wrap caption { text-align: start; font-weight: 700; margin-block-end: .5rem; }
+.vocal-table-wrap th, .vocal-table-wrap td { border-block-end: 1px solid var(--vocal-line); padding: .75rem; text-align: start; }
+.vocal-table-wrap thead th { color: var(--surface); background: var(--accent); }
+.vocal-faq details { border-block-end: 1px solid var(--vocal-line); padding-block: .9rem; }
+.vocal-faq summary { font-weight: 690; cursor: pointer; }
+.vocal-faq p { margin-block: .55rem 0; }
+.vocal-footer { background: var(--secondary); padding-block: 2rem; }
+.vocal-footer-inner { display: grid; grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; }
+.vocal-footer h2 { font-size: 1.4rem; margin: 0 0 .55rem; }
+.vocal-footer ul { padding: 0; margin: 0; list-style: none; }
+.vocal-footer a { color: inherit; }
+@media (max-width: 720px) {
+  .vocal-hero-grid { grid-template-columns: 1fr; }
+  .vocal-hero .vocal-art img { aspect-ratio: 2.1/1; }
+  .vocal-footer-inner { grid-template-columns: 1fr 1fr; }
+  .vocal-footer-inner > :first-child { grid-column: 1/-1; }
+}
+@media (max-width: 515px) {
+  .vocal-track .vocal-actions { align-items: start; flex-direction: column; }
+  .vocal-tracks { grid-template-columns: 1fr; }
+}

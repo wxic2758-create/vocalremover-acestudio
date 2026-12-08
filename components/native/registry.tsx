@@ -30,14 +30,18 @@ export type NativeRouteProps = {
   config: SiteConfig;
 };
 
-import LegalPage from './LegalPage.tsx';
-import ContactPage from './ContactPage.tsx';
+import LegalPage from './LegalPage';
+import ContactPage from './ContactPage';
+import { VocalArticle, VocalHome } from './VocalPages';
 
 function RefundRedirect() {
   return <main><meta httpEquiv="refresh" content="0;url=/terms/#refund" /><a href="/terms/#refund">Refund Policy</a></main>;
 }
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
+  '/': VocalHome,
+  '/pricing/': VocalArticle,
+  '/about/': VocalArticle,
   '/contact/': ContactPage,
   '/privacy/': LegalPage,
   '/terms/': LegalPage,
