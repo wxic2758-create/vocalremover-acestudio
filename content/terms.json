@@ -1,0 +1,38 @@
+{
+  "title": "Vocalremover Acestudio | Vocal Remover Terms of Use",
+  "description": "Read the terms for separating songs you have permission to use and for buying cloud audio minutes.",
+  "h1": "Terms of Use",
+  "heroText": "These terms apply when you split a song or buy a plan. This is an independent site run by its owner.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "recording-rights",
+      "title": "Use recordings lawfully",
+      "body": "Only process recordings you have the right or permission to use. Separating the tracks does not grant you permission to publish, distribute or perform them."
+    },
+    {
+      "id": "paid-use",
+      "title": "Paid audio minutes",
+      "body": "Audio minutes are sold on paid plans only. If you use this month’s allowance, choose a larger plan on the [pricing page](/pricing/) or keep splitting songs for free on [your own device](/)."
+    },
+    {
+      "id": "billing-help",
+      "title": "Billing questions",
+      "body": "For a charge you want reviewed, follow the [refund request instructions](/refund/). These terms do not limit rights that applicable law gives you."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Terms of Use",
+        "url": "https://site.example/terms/",
+        "author": {
+          "@type": "Organization",
+          "name": "Vocalremover Acestudio"
+        }
+      }
+    ]
+  }
+}

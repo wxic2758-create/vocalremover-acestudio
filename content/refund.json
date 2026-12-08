@@ -1,0 +1,38 @@
+{
+  "title": "Vocalremover Acestudio | Refund Requests",
+  "description": "Find out how to ask for a review of a paid plan charge and what details to provide.",
+  "h1": "Refund Requests",
+  "heroText": "If a paid plan charge looks wrong, you can ask the owner to review it.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "request",
+      "title": "Ask for a review",
+      "body": "Use the [support form](/contact/) with your account email, charge date, amount and receipt reference. Explain why you are requesting a refund, such as seeing two charges for one purchase."
+    },
+    {
+      "id": "eligibility",
+      "title": "Refund eligibility",
+      "body": "Sending a request does not guarantee a refund. Nothing on this page limits any refund rights you have under applicable law."
+    },
+    {
+      "id": "renewal",
+      "title": "Future renewals",
+      "body": "A refund request concerns a charge already made; it does not cancel future renewals. Check the [plan billing periods](/pricing/) if you are unsure which subscription the charge is for."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Refund Requests",
+        "url": "https://site.example/refund/",
+        "author": {
+          "@type": "Organization",
+          "name": "Vocalremover Acestudio"
+        }
+      }
+    ]
+  }
+}

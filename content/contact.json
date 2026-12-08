@@ -1,0 +1,51 @@
+{
+  "title": "Vocalremover Acestudio | Vocal Remover Support",
+  "description": "Use the support form for a split that went wrong, a billing question or a privacy request.",
+  "h1": "Contact Support",
+  "heroText": "Use the form on this page to write to the owner about a split, a payment or your data. Include a reply address so the owner can follow up.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "message-details",
+      "title": "What to include",
+      "body": "Describe what happened without attaching the song or sharing a password or full card number.",
+      "items": [
+        {
+          "title": "A split went wrong",
+          "body": "Include your device, browser and file format, plus what you expected to hear and what happened instead. If the split stopped, include the error text."
+        },
+        {
+          "title": "A feature request",
+          "body": "Tell the owner what you wanted to do with the separated tracks and what got in your way."
+        },
+        {
+          "title": "A payment question",
+          "body": "For a question about a plan, give its name and tell us what you expected it to include. For an unexpected charge, see [what to include in a refund request](/refund/)."
+        },
+        {
+          "title": "A privacy request",
+          "body": "Say which information your request concerns and what you want done with it. See the [privacy policy](/privacy/) for how the site handles your audio."
+        }
+      ]
+    },
+    {
+      "id": "outside-support",
+      "title": "Outside our scope",
+      "body": "Support cannot grant permission to use a recording or troubleshoot another site’s account."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Contact Support",
+        "url": "https://site.example/contact/",
+        "author": {
+          "@type": "Organization",
+          "name": "Vocalremover Acestudio"
+        }
+      }
+    ]
+  }
+}

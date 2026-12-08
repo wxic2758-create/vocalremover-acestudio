@@ -1,0 +1,887 @@
+{
+  "title": "Vocalremover Acestudio | Separate Vocals and Instrumental",
+  "description": "Split a song into vocals and instrumental on your device. Listen to both tracks and download full WAV files without signing in.",
+  "brandName": "Vocalremover Acestudio",
+  "domain": "vocalremover-acestudio.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Vocalremover Acestudio | Free Vocal Remover — vocalremover、acestudio",
+    "description": "Vocalremover Acestudio splits songs into vocals and instrumental. Preview and download both full WAV tracks free on your device.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Split a song",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "9875b9d326ad2fc6fa19486249451da6200ee9c63585208677239fcc16cae0e7",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:539026f7925f2078000632513fad9d177efe5b2f8ca2d0256ce0a37797ea72a5",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Vocalremover Acestudio | Pricing for Vocal Remover Plans",
+    "description": "Compare Free, Rehearsal and Setlist for song splitting. See monthly and yearly prices, cloud allowances and file limits.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "78d6b248fd2db92c9d8bd54d87331ace1e4c12fbf1bfb9ac1ba79b3237ff53b2",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:668a1de511ed0f311ea77a542caf9ff0d836e85dbab48e1edadb8699abaa8549",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  },
+  {
+    "path": "/about/",
+    "contentKey": "about",
+    "title": "About This Vocal Remover | Vocalremover Acestudio",
+    "description": "See how song separation works and how to check a result before using it for rehearsal.",
+    "index": false,
+    "canonical": "/about/",
+    "navLabel": "About",
+    "role": "about",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/about/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "6f2784c87cd908683b4deb6b3c3f9206bef99e454e1c3a5e38018a6a415f5af0",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:11fee0ae5fae05a9c8d197c3f96d96660b9a4f24240a3dcfbefe0b825c17af22",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Vocalremover Acestudio | Vocal Remover Support",
+    "description": "Use the support form for a split that went wrong, a billing question or a privacy request.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "99af14bdc04b58a8c006785db6b41fea52a584c82bcce5e505397b4fa8d2870b",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:1aaeab1b1cd6c1f043f06268a93f8bb6b1cc4f5d48f96087b44ae9e83f9c4df0",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Vocalremover Acestudio | Vocal Remover Privacy Policy",
+    "description": "Find out when a song stays on your device, when it is sent to the server and how to make a privacy request.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "be8ef221443075f2e537fa36b154a15549c7632255858808a7081b09d1a4039c",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:f8544b8562015c9c3cd8bdae183cb14c3dc2b4ec3a1432fd066d40ba1c2600a0",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Vocalremover Acestudio | Vocal Remover Terms of Use",
+    "description": "Read the terms for separating songs you have permission to use and for buying cloud audio minutes.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "db43cac2c55526bd12dc525a4f31082906b0ae1c32e4224a0b92823bfe853ad6",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:c164fc22fda14510f6546e708fae8bff646a8307ec56903dc1ed154e8e68afe7",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Vocalremover Acestudio | Refund Requests",
+    "description": "Find out how to ask for a review of a paid plan charge and what details to provide.",
+    "index": false,
+    "canonical": "/https://site.example/refund/",
+    "navLabel": "Vocalremover Acestudio | Refund Requests",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "865599ef2997de46464cd83f992d42e93667e57a3c71152daee6deb53fa24802",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:f6b0ebfe64fef316e3e0f6c5071ba5892faca004e07c04d6cbd5f5332e6fdc10",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  }
+],
+  "nav": [
+  {
+    "label": "Split a song",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#f5c34d",
+  "surface": "#fffefa",
+  "text": "#24251f",
+  "accent": "#184d43",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "sectionSequence": [],
+  "density": "comfortable",
+  "motion": "responsive",
+  "motionMotifs": [],
+  "typeScale": 1.35,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 72,
+  "maxWidth": 1248,
+  "colors": {
+    "background": "#f5c34d",
+    "surface": "#fffefa",
+    "text": "#24251f",
+    "accent": "#184d43",
+    "secondary": "#d6e6dc",
+    "gradient": {
+      "angle": 150,
+      "from": "#dab54c",
+      "to": "#b3a04a"
+    },
+    "font": "'Public Sans', sans-serif",
+    "headingFont": "'Barlow Condensed', sans-serif"
+  },
+  "variantDefaults": {},
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 0.9,
+      "group": 1,
+      "section": 1.2
+    },
+    "textureOpacity": 0
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "One chorus in two tracks",
+    "lede": "Hear the vocal and backing track separately, then save both full WAVs on your device."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "group",
+        "children": [
+          {
+            "type": "hero"
+          },
+          {
+            "type": "tool",
+            "variant": "同起点的双切口",
+            "capability": "split-song"
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "source": "workflow"
+      },
+      {
+        "type": "media",
+        "source": "examples"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "prose",
+            "source": "limitations",
+            "span": 6
+          },
+          {
+            "type": "prose",
+            "source": "compatibility",
+            "span": 6
+          }
+        ]
+      },
+      {
+        "type": "prose",
+        "source": "files"
+      },
+      {
+        "type": "table",
+        "source": "alternatives"
+      },
+      {
+        "type": "prose",
+        "source": "cloud"
+      },
+      {
+        "type": "actions",
+        "source": "next-song"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "cards",
+          "source": "plans"
+        },
+        {
+          "type": "table",
+          "source": "comparison"
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "prose",
+          "source": "trust"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/about/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "method"
+        },
+        {
+          "type": "steps",
+          "source": "listening-check"
+        },
+        {
+          "type": "prose",
+          "source": "scope"
+        },
+        {
+          "type": "actions",
+          "source": "owner"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "actions",
+          "variant": "working data-shipsite-contact form"
+        },
+        {
+          "type": "prose",
+          "source": "message-details"
+        },
+        {
+          "type": "prose",
+          "source": "outside-support"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "audio"
+        },
+        {
+          "type": "prose",
+          "source": "account-and-messages"
+        },
+        {
+          "type": "actions",
+          "source": "requests"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "recording-rights"
+        },
+        {
+          "type": "prose",
+          "source": "paid-use"
+        },
+        {
+          "type": "actions",
+          "source": "billing-help"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "actions",
+          "source": "request"
+        },
+        {
+          "type": "prose",
+          "source": "eligibility"
+        },
+        {
+          "type": "prose",
+          "source": "renewal"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "group",
+          "children": [
+            {
+              "type": "hero"
+            },
+            {
+              "type": "tool",
+              "variant": "同起点的双切口",
+              "capability": "split-song"
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "source": "workflow"
+        },
+        {
+          "type": "media",
+          "source": "examples"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "prose",
+              "source": "limitations",
+              "span": 6
+            },
+            {
+              "type": "prose",
+              "source": "compatibility",
+              "span": 6
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "files"
+        },
+        {
+          "type": "table",
+          "source": "alternatives"
+        },
+        {
+          "type": "prose",
+          "source": "cloud"
+        },
+        {
+          "type": "actions",
+          "source": "next-song"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "split-song",
+    "title": "Split a song",
+    "jtbd": "Separate a visitor-selected MP3 or PCM WAV song into aligned vocal and instrumental tracks that can each be previewed and downloaded as a full WAV file.",
+    "inputs": [
+      {
+        "id": "song",
+        "kind": "file",
+        "label": "Choose a song",
+        "required": true,
+        "typical": {
+          "kind": "song",
+          "profile": "Complete 3-minute vocal performance, MP3 around 5 MB or PCM WAV around 16 MB."
+        }
+      }
+    ],
+    "output": {
+      "label": "Vocals and Instrumental",
+      "description": "After first-run model loading (about 81 MB), demucs.cpp WASM workers overlap-add HT Demucs segments and sum non-vocal stems. This may take minutes. Two full aligned PCM WAVs with separate playback and"
+    },
+    "acceptance": [
+      {
+        "id": "save-pair",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Vocals"
+          },
+          {
+            "kind": "contains",
+            "value": "Instrumental"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "wait-for",
+            "target": "[data-tool-output]",
+            "attr": "data-state",
+            "value": "success",
+            "timeoutMs": 8000
+          },
+          {
+            "do": "click",
+            "target": "Play vocals"
+          },
+          {
+            "do": "expect-audio"
+          },
+          {
+            "do": "click",
+            "target": "Pause vocals"
+          },
+          {
+            "do": "click",
+            "target": "Play instrumental"
+          },
+          {
+            "do": "expect-audio"
+          },
+          {
+            "do": "download",
+            "target": "Download vocals WAV",
+            "type": "wav",
+            "minSeconds": 3.99
+          },
+          {
+            "do": "download",
+            "target": "Download instrumental WAV",
+            "type": "wav",
+            "minSeconds": 3.99
+          }
+        ],
+        "files": {
+          "song": {
+            "name": "shipsite-test-music.wav",
+            "mimeType": "audio/wav",
+            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+          }
+        }
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Free audio stays in the tab. Only static public model weights are cached, fetched after start."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Separate a visitor-selected MP3 or PCM WAV song into aligned vocal and instrumental tracks that can each be previewed and downloaded as a full WAV file."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "21cda5be7f6cd93afacceae7894e1b0d5824048e846a1e7e631c4fdc0a232c9e",
+  "assetPlan": [
+  {
+    "path": "/images/twin-cut.png",
+    "subject": "Vocal rehearsal",
+    "purpose": "",
+    "alt": "Vocalist holding a microphone",
+    "source": "https://images.pexels.com/photos/8044048/pexels-photo-8044048.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/woman-in-red-shirt-holding-a-stainless-microphone-8044048/",
+    "license": "pexels-license",
+    "attribution": "ANTONI SHKRABA production via Pexels",
+    "kind": "decorative",
+    "role": "hero-subject",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": ""
+  },
+  {
+    "path": "/images/singing.jpg",
+    "subject": "Choir rehearsing",
+    "purpose": "",
+    "alt": "Choir rehearsal",
+    "source": "https://images.pexels.com/photos/6193533/pexels-photo-6193533.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/a-choir-singing-while-holding-their-music-sheets-6193533/",
+    "license": "pexels-license",
+    "attribution": "Thirdman via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "examples",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": ""
+  },
+  {
+    "path": "/images/listening.jpg",
+    "subject": "Listening on headphones",
+    "purpose": "",
+    "alt": "Listening on headphones",
+    "source": "https://images.pexels.com/photos/5650531/pexels-photo-5650531.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/close-up-of-headphones-hanging-on-a-metal-wall-5650531/",
+    "license": "pexels-license",
+    "attribution": "cottonbro studio via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "limitations",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": ""
+  },
+  {
+    "path": "/images/live-take.jpg",
+    "subject": "A live take",
+    "purpose": "",
+    "alt": "Band performing live",
+    "source": "https://images.pexels.com/photos/16118368/pexels-photo-16118368.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/band-singing-on-stage-at-rock-concert-16118368/",
+    "license": "pexels-license",
+    "attribution": "Valentin Angel Fernandez via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "workflow",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": ""
+  },
+  {
+    "path": "/images/entities/queue.svg",
+    "subject": "Queue",
+    "purpose": "",
+    "alt": "Queue",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "queue",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/songs-per-submission.svg",
+    "subject": "Songs per submission",
+    "purpose": "",
+    "alt": "Songs per submission",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "songs-per-submission",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cloud-track-length.svg",
+    "subject": "Cloud track length",
+    "purpose": "",
+    "alt": "Cloud track length",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cloud-track-length",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cloud-file-size.svg",
+    "subject": "Cloud file size",
+    "purpose": "",
+    "alt": "Cloud file size",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cloud-file-size",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#F5C34D;--surface:#FFFEFA;--text:#24251F;--accent:#184D43;--secondary:#D6E6DC}body{margin:0;background:var(--background);color:var(--text);font:18px/1.55 'Public Sans',sans-serif}h1,h2,h3{font-family:'Barlow Condensed',sans-serif;line-height:1.04;text-wrap:balance}p,li{max-width:72ch;text-wrap:pretty}button{min-height:44px;padding:10px 20px;border-radius:6px}button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "split-song"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700&display=swap"],
+  "ogImage": "/images/twin-cut.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Practice",
+    "links": [
+      {
+        "label": "Split a song",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      }
+    ]
+  },
+  {
+    "title": "Support",
+    "links": [
+      {
+        "label": "About",
+        "href": "/about/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Refunds",
+        "href": "/refund/"
+      }
+    ]
+  }
+],
+  "footerNote": "This is an independent site run by its owner. Not affiliated with ACE Studio."
+}

@@ -1,0 +1,38 @@
+{
+  "title": "Vocalremover Acestudio | Vocal Remover Privacy Policy",
+  "description": "Find out when a song stays on your device, when it is sent to the server and how to make a privacy request.",
+  "h1": "Privacy Policy",
+  "heroText": "This policy explains what happens to your song when you split it and what information you share when you buy a plan or ask for help.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "audio",
+      "title": "Where your song goes",
+      "body": "The free result is made on your own device and that file is never uploaded. If you use paid cloud processing, your input audio file is sent to the site's server for separation."
+    },
+    {
+      "id": "account-and-messages",
+      "title": "Purchases and messages",
+      "body": "A paid purchase uses sign-in and checkout to connect the plan to your account. If you write through the support form, the site receives the reply address and message you provide so the owner can respond."
+    },
+    {
+      "id": "requests",
+      "title": "Your privacy requests",
+      "body": "Use the [support form](/contact/) to ask about your information or request deletion. See the [terms of use](/terms/) for what you may submit for separation."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Privacy Policy",
+        "url": "https://site.example/privacy/",
+        "author": {
+          "@type": "Organization",
+          "name": "Vocalremover Acestudio"
+        }
+      }
+    ]
+  }
+}

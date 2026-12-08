@@ -1,0 +1,59 @@
+{
+  "title": "About This Vocal Remover | Vocalremover Acestudio",
+  "description": "See how song separation works and how to check a result before using it for rehearsal.",
+  "h1": "About the Vocal Remover",
+  "heroText": "Vocalremover Acestudio is for singers who need a backing track to rehearse a song they already have.",
+  "ctas": [
+    {
+      "label": "Split a song",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "method",
+      "title": "How separation works",
+      "body": "Stem separation estimates which sounds belong to the singing and which belong to the accompaniment. An MP3 or PCM WAV becomes 2 aligned tracks, vocal and instrumental, each available as a full WAV download.",
+      "items": [
+        {
+          "title": "Local processing",
+          "body": "Free use runs on your own device, with no sign-in and no count. If your browser cannot complete the split, try a recent desktop browser such as Chrome or Edge."
+        },
+        {
+          "title": "Cloud processing",
+          "body": "The paid option runs the split on a server. See [how each option handles your audio](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "listening-check",
+      "title": "Check the chorus",
+      "body": "In the audio preview, listen to a crowded chorus in the instrumental track. If you can still make out the words, try the track under your own singing before relying on it in rehearsal."
+    },
+    {
+      "id": "scope",
+      "title": "What stays together",
+      "body": "The tool does not split the accompaniment into separate drum, bass or guitar parts."
+    },
+    {
+      "id": "owner",
+      "title": "Who runs it",
+      "body": "This is an independent site run by its owner. Use the [support form](/contact/) to report a separation problem."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "About the Vocal Remover",
+        "url": "https://site.example/about/",
+        "author": {
+          "@type": "Organization",
+          "name": "Vocalremover Acestudio"
+        }
+      }
+    ]
+  }
+}
