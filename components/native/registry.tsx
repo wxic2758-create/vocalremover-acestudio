@@ -30,4 +30,16 @@ export type NativeRouteProps = {
   config: SiteConfig;
 };
 
-export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {};
+import LegalPage from './LegalPage';
+import ContactPage from './ContactPage';
+
+function RefundRedirect() {
+  return <main><meta httpEquiv="refresh" content="0;url=/terms/#refund" /><a href="/terms/#refund">Refund Policy</a></main>;
+}
+
+export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
+  '/contact/': ContactPage,
+  '/privacy/': LegalPage,
+  '/terms/': LegalPage,
+  '/refund/': RefundRedirect,
+};

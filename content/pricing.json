@@ -2,40 +2,12 @@
   "title": "Vocalremover Acestudio | Pricing for Vocal Remover Plans",
   "description": "Compare Free, Rehearsal and Setlist for song splitting. See monthly and yearly prices, cloud allowances and file limits.",
   "h1": "Pricing for Vocal Remover Plans",
-  "heroText": "Split an occasional song on your device, or choose a cloud plan for regular rehearsals and set preparation.",
+  "heroText": "Split a song free on your device. Rehearsal and Setlist cloud plans are coming soon.",
   "ctas": [
     {
       "label": "Split a song free",
       "href": "/",
       "primary": false
-    },
-    {
-      "label": "Choose Rehearsal",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "rehearsal"
-    },
-    {
-      "label": "Choose Rehearsal yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "rehearsal-annual"
-    },
-    {
-      "label": "Choose Setlist",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "setlist"
-    },
-    {
-      "label": "Choose Setlist yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "setlist-annual"
     }
   ],
   "sections": [
@@ -49,19 +21,19 @@
           "body": "For occasional practice. Split one song at a time on your own device without uploading it, signing in or counting songs. Cloud audio minutes are paid only."
         },
         {
-          "title": "Rehearsal",
+          "title": "Rehearsal — Coming soon",
           "body": "For weekly practice without tying up your device. $9.99 a month after the new-customer offer. Includes 80 audio minutes a month."
         },
         {
-          "title": "Rehearsal",
+          "title": "Rehearsal — Coming soon",
           "body": "$99.90 a year, 80 audio minutes a month. For regular practice throughout the year."
         },
         {
-          "title": "Setlist",
+          "title": "Setlist — Coming soon",
           "body": "For preparing several songs for the same rehearsal. $17.99 a month, 150 audio minutes a month."
         },
         {
-          "title": "Setlist",
+          "title": "Setlist — Coming soon",
           "body": "$179.90 a year, 150 audio minutes a month. For groups preparing sets throughout the year."
         }
       ]

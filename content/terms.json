@@ -1,38 +1,55 @@
 {
-  "title": "Vocalremover Acestudio | Vocal Remover Terms of Use",
-  "description": "Read the terms for separating songs you have permission to use and for buying cloud audio minutes.",
-  "h1": "Terms of Use",
-  "heroText": "These terms apply when you split a song or buy a plan. This is an independent site run by its owner.",
+  "title": "Terms of Service — Vocalremover Acestudio",
+  "description": "Terms of Service for Vocalremover Acestudio: data practices, commitments, and how to reach the operator.",
+  "h1": "Terms of Service",
+  "heroText": "This page states the terms of service for Vocalremover Acestudio. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
+    {
+      "id": "terms",
+      "title": "Terms",
+      "body": "By using Vocalremover Acestudio you agree to these terms. If you do not agree, please stop using the site. The basic tool is free and requires no account. This site is independently operated."
+    },
     {
       "id": "recording-rights",
       "title": "Use recordings lawfully",
       "body": "Only process recordings you have the right or permission to use. Separating the tracks does not grant you permission to publish, distribute or perform them."
     },
     {
-      "id": "paid-use",
-      "title": "Paid audio minutes",
-      "body": "Audio minutes are sold on paid plans only. If you use this month’s allowance, choose a larger plan on the [pricing page](/pricing/) or keep splitting songs for free on [your own device](/)."
+      "id": "limits",
+      "title": "Separation limits and misuse",
+      "body": "A model estimates the vocal and backing tracks. Parts of one may remain audible in the other, and processing time depends on your device. Listen before using the tracks. You remain responsible for your use of them. Unlawful use is prohibited and access may be stopped for misuse."
     },
     {
-      "id": "billing-help",
-      "title": "Billing questions",
-      "body": "For a charge you want reviewed, follow the [refund request instructions](/refund/). These terms do not limit rights that applicable law gives you."
+      "id": "paid-use",
+      "title": "Paid audio minutes",
+      "body": "Paid cloud plans are coming soon; you cannot buy minutes or start a subscription today. Before paid plans open, the [pricing page](/pricing/) and checkout must state the first charge, renewal price and frequency, included minutes, and how and when cancellation takes effect."
+    },
+    {
+      "id": "refund",
+      "title": "Refund",
+      "body": "The free tool does not charge you. If paid plans open, payments will be taken by a hosted payment provider; this site will not see or store your card details. Prices, applicable taxes and the total due must be shown before you confirm payment."
+    },
+    {
+      "id": "request",
+      "title": "Ask for a review",
+      "body": "Use the [support form](/contact/) with your account email, charge date, amount and receipt reference. Explain why you are requesting a refund, such as seeing two charges for one purchase."
+    },
+    {
+      "id": "eligibility",
+      "title": "Refund eligibility",
+      "body": "Sending a request does not guarantee a refund. Nothing on this page limits any refund rights you have under applicable law."
+    },
+    {
+      "id": "renewal",
+      "title": "Future renewals",
+      "body": "A refund request concerns a charge already made; it does not cancel future renewals. Check the [plan billing periods](/pricing/) if you are unsure which subscription the charge is for."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "headline": "Terms of Use",
-        "url": "https://site.example/terms/",
-        "author": {
-          "@type": "Organization",
-          "name": "Vocalremover Acestudio"
-        }
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Terms of Service",
+    "dateModified": "2026-12-06"
   }
 }

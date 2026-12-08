@@ -1,10 +1,15 @@
 {
-  "title": "Vocalremover Acestudio | Refund Requests",
-  "description": "Find out how to ask for a review of a paid plan charge and what details to provide.",
-  "h1": "Refund Requests",
-  "heroText": "If a paid plan charge looks wrong, you can ask the owner to review it.",
+  "title": "Refund Policy — Vocalremover Acestudio",
+  "description": "Refund Policy for Vocalremover Acestudio: data practices, commitments, and how to reach the operator.",
+  "h1": "Refund Policy",
+  "heroText": "This page states the refund policy for Vocalremover Acestudio. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
+    {
+      "id": "refund",
+      "title": "Refund",
+      "body": "The free tool does not charge you. If paid plans open, payments will be taken by a hosted payment provider; this site will not see or store your card details. Prices, applicable taxes and the total due must be shown before you confirm payment."
+    },
     {
       "id": "request",
       "title": "Ask for a review",
@@ -23,16 +28,8 @@
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "headline": "Refund Requests",
-        "url": "https://site.example/refund/",
-        "author": {
-          "@type": "Organization",
-          "name": "Vocalremover Acestudio"
-        }
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "dateModified": "2026-12-06"
   }
 }

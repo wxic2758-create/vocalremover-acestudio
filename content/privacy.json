@@ -1,19 +1,34 @@
 {
-  "title": "Vocalremover Acestudio | Vocal Remover Privacy Policy",
-  "description": "Find out when a song stays on your device, when it is sent to the server and how to make a privacy request.",
+  "title": "Privacy Policy — Vocalremover Acestudio",
+  "description": "Privacy Policy for Vocalremover Acestudio: data practices, commitments, and how to reach the operator.",
   "h1": "Privacy Policy",
-  "heroText": "This policy explains what happens to your song when you split it and what information you share when you buy a plan or ask for help.",
+  "heroText": "This page states the privacy policy for Vocalremover Acestudio. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
+      "id": "data-categories",
+      "title": "Data Categories",
+      "body": "Browsing and free separation require no account or identifying information. If you contact support, you choose to share a reply address and a message."
+    },
+    {
       "id": "audio",
       "title": "Where your song goes",
-      "body": "The free result is made on your own device and that file is never uploaded. If you use paid cloud processing, your input audio file is sent to the site's server for separation."
+      "body": "The free tool processes your song on your device. Downloading a model does not upload the song or its filename. Working audio is released when you cancel, change songs or leave the page. Downloads you save are yours to manage."
+    },
+    {
+      "id": "usage",
+      "title": "Usage counts and security logs",
+      "body": "Usage counts are aggregated without filenames, audio, account IDs or session IDs. They do not require tracking cookies or device storage. Basic security and diagnostic logs are separate: the site’s own logs have a seven-day limit. That limit does not describe Cloudflare’s independent records."
+    },
+    {
+      "id": "cloud",
+      "title": "If cloud separation becomes available",
+      "body": "Only a paid job you choose to submit would send audio to Replicate through this site. The site’s temporary audio copies must be cleared after completion, failure or cancellation; results may be held for collection for up to one day. Replicate’s separate retention terms must be disclosed before cloud processing opens."
     },
     {
       "id": "account-and-messages",
       "title": "Purchases and messages",
-      "body": "A paid purchase uses sign-in and checkout to connect the plan to your account. If you write through the support form, the site receives the reply address and message you provide so the owner can respond."
+      "body": "The support form asks for your email and message so the operator can reply. Support correspondence is to be deleted within 90 days after a case closes unless it is needed for a dispute. Paid accounts and checkout are not available at launch."
     },
     {
       "id": "requests",
@@ -23,16 +38,8 @@
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "headline": "Privacy Policy",
-        "url": "https://site.example/privacy/",
-        "author": {
-          "@type": "Organization",
-          "name": "Vocalremover Acestudio"
-        }
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "dateModified": "2026-12-06"
   }
 }

@@ -1,1 +1,8 @@
-{}
+{
+  "/images/twin-cut.png": {
+    "src": "/images/derived/share/twin-cut.40a895e6.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "40a895e6cd08290507fe40c9d88ced0fd44ef4e2a295798117c7613b024f7e83"
+  }
+}
