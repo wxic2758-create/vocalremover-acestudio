@@ -1,0 +1,16 @@
+{
+  "name": "Vocalremover Acestudio",
+  "short_name": "Vocalremover Acestudio",
+  "description": "Split a song into vocals and instrumental on your device. Listen to both tracks and download full WAV files without signing in.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f5c34d",
+  "theme_color": "#f5c34d",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

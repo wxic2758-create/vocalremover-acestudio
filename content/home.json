@@ -1,0 +1,224 @@
+{
+  "title": "Vocalremover Acestudio | Free Vocal Remover — vocalremover、acestudio",
+  "description": "Vocalremover Acestudio splits songs into vocals and instrumental. Preview and download both full WAV tracks free on your device.",
+  "h1": "Vocalremover Acestudio: Split a Song",
+  "heroText": "Vocalremover Acestudio is a free vocal remover for songs you already have. Preview both tracks and take home a full WAV download of each. Free use runs on your own device without uploading your song, signing in, paying or counting how many songs you split.",
+  "ctas": [
+    {
+      "label": "Split a song",
+      "href": "/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "workflow",
+      "title": "From Song to Tracks",
+      "body": "Start with one MP3 or PCM WAV audio file. Use a recording you have permission to process; check the [terms of use](/terms/) if you plan to share the output.",
+      "steps": [
+        {
+          "title": "Choose the right recording",
+          "body": "Pick the version you actually rehearse to. A radio edit and a live recording may have different introductions or endings, even when their titles are identical."
+        },
+        {
+          "title": "Let the split finish",
+          "body": "On first use your browser may need to download the separation model. Check the progress while it works, or cancel if you picked the wrong take. The model download is separate from your audio."
+        },
+        {
+          "title": "Check the same passage",
+          "body": "Listen to a chorus in both results before saving. With an audio preview of each, you can decide whether the voice is clear enough to study and the accompaniment is suitable for singing over."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Put Both Tracks to Work",
+      "body": "Choose the track that answers your rehearsal question. The two files start at the same point and run for the same length, so a cue time can carry from one to the other.",
+      "items": [
+        {
+          "title": "Mark a vocal entrance",
+          "body": "Listen to the singer’s first entrance and jot down the time. Find that spot in the instrumental and listen for the drum fill or chord change immediately before you come in."
+        },
+        {
+          "title": "Learn a harmony",
+          "body": "Use the vocal track to hear where the singer changes notes. Once you know the phrase, rehearse your own harmony over the accompaniment so you are not relying on the recording to lead you."
+        },
+        {
+          "title": "Rehearse the ending",
+          "body": "Check whether the last line ends before or with the band. Practise through the outro on the backing track rather than stopping where the singer stops."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "What Separation Leaves Behind",
+      "body": "Stem separation estimates which sounds belong to the voice and which belong to the music. The original recording did not necessarily keep those sounds apart in the mix you have.",
+      "items": [
+        {
+          "title": "Vocal bleed",
+          "body": "A faint line may remain in the instrumental, especially when the voice has a long echo. Listen during a quiet break, where leftover syllables are usually easier to notice than in a loud chorus."
+        },
+        {
+          "title": "Shared frequencies",
+          "body": "A guitar and a singer can occupy much of the same range. If a guitar phrase gets quieter where the singer enters, compare that passage with the original before using the result in a performance."
+        },
+        {
+          "title": "Backing voices",
+          "body": "The vocal track may include harmonies and doubled takes. If you need just the lead singer with all backing voices removed, the two-track split does not give you that level of isolation."
+        },
+        {
+          "title": "Reference listening",
+          "body": "Hear examples of the separation approach in the [music source separation research samples](https://ai.honu.io/papers/htdemucs/index.html) (December 6, 2026). They illustrate model outputs, not how your recording will sound here."
+        }
+      ]
+    },
+    {
+      "id": "compatibility",
+      "title": "If a Split Stalls",
+      "body": "Browser compatibility involves both reading the file and having enough memory to finish processing it. A file opening in a music player does not tell you whether the browser can complete the split.",
+      "items": [
+        {
+          "title": "File will not open",
+          "body": "Try playing the original through to the end outside the browser. If it cuts off or skips, obtain a fresh copy. Renaming a different kind of file with a WAV extension does not convert it."
+        },
+        {
+          "title": "Browser runs out of room",
+          "body": "Close unused tabs and try again with a shorter recording you are allowed to use. If that succeeds but the longer track fails, try the longer job on another device."
+        },
+        {
+          "title": "Progress takes time",
+          "body": "Local processing time depends on the length of the recording and the device doing the work. There is no guaranteed finish time. Keep the page open until the result is ready."
+        },
+        {
+          "title": "Ask for help",
+          "body": "Use the [support form](/contact/) with your browser, device, file format and where the job stopped. You can describe the problem without sending the recording itself."
+        }
+      ]
+    },
+    {
+      "id": "files",
+      "title": "Keep the Files Usable",
+      "body": "Give the downloads matching song names with different track labels, such as “Practice Song - Vocal” and “Practice Song - Instrumental.” That makes it easier to find the right version away from the browser.",
+      "items": [
+        {
+          "title": "Test outside the page",
+          "body": "Open the saved files in the player you plan to use at rehearsal. Listen through the end of each one so you can catch a partial download before you leave for practice."
+        },
+        {
+          "title": "Keep the original separate",
+          "body": "Store the source mix alongside the pair without overwriting it. If a line is hard to make out in isolation, you can return to the original and hear it in context."
+        },
+        {
+          "title": "Import at the same start",
+          "body": "In a separate editor, put both files at the start of the timeline before moving or trimming them. A misplaced file can make the words appear early or late against the beat."
+        },
+        {
+          "title": "Check storage before packing up",
+          "body": "WAV files can take more storage than an MP3 source. Check that both downloads are present on the device you are taking with you, especially if you will rehearse without internet access."
+        }
+      ]
+    },
+    {
+      "id": "alternatives",
+      "title": "Split or Create?",
+      "body": "This is an independent site run by its owner. It is not affiliated with or endorsed by the products mentioned here. Read [about the vocal remover](/about/) for its scope.",
+      "items": [
+        {
+          "title": "Start with an existing mix",
+          "body": "[VocalRemover.org](https://vocalremover.org/) also separates a song into a karaoke track and isolated vocals (December 5, 2026). For this job, judge the result in the passage you actually want to practise."
+        },
+        {
+          "title": "Start with a new performance",
+          "body": "[ACE Studio’s vocal synthesis tutorial](https://www.reddit.com/r/iPadMusicTutorials/comments/16ts2rc/ace_studio_ai_voice_synth_workstation_tutorial/) describes designing a singing voice (December 5, 2026). Separating your mix keeps the recorded performance rather than creating another one."
+        },
+        {
+          "title": "Check what you can keep",
+          "body": "[LALAL.AI’s Starter plan](https://www.lalal.ai/pricing/) excludes result downloads (December 6, 2026). If you need rehearsal files rather than a sound check, look at what you can save before you choose a service."
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "title": "When You Need the Cloud",
+      "body": "Cloud processing sends your selected input to the site’s server after you choose it. No cloud audio minutes are free. See [how audio is handled](/privacy/) before uploading a recording.",
+      "items": [
+        {
+          "title": "Rehearsal",
+          "body": "$9.99 a month, 80 audio minutes a month. $7.99 for your first month for new customers, then $9.99/month. Yearly: $99.90 a year, with the same monthly allowance."
+        },
+        {
+          "title": "Setlist",
+          "body": "$17.99 a month, 150 audio minutes a month. Yearly: $179.90 a year, with the same monthly allowance."
+        },
+        {
+          "title": "Allowance used up",
+          "body": "You’ve used this month’s cloud audio minutes. Choose a larger plan if available, wait for your allowance to refresh, or split your song free on your device. [Compare cloud plans](/pricing/)."
+        }
+      ]
+    },
+    {
+      "id": "next-song",
+      "title": "Split Your Song",
+      "body": "Start with the recording you want to rehearse."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I split audio from a video link?",
+      "answer": "No. The input is a song file on your device. A link to a video, playlist or streaming service is not an audio file the tool can read."
+    },
+    {
+      "question": "Does splitting change the key of the song?",
+      "answer": "No. Separation keeps the performance in its original key. If you want to sing in a different key, make that adjustment in a separate audio editor."
+    },
+    {
+      "question": "Can I get separate drums and bass?",
+      "answer": "No. The instruments stay together in the accompaniment. If you need separate drum and bass parts for rearranging the mix, choose a tool that exports those instruments individually."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Vocalremover Acestudio",
+        "url": "https://site.example/",
+        "applicationCategory": "MultimediaApplication",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I split audio from a video link?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The input is a song file on your device. A link to a video, playlist or streaming service is not an audio file the tool can read."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does splitting change the key of the song?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Separation keeps the performance in its original key. If you want to sing in a different key, make that adjustment in a separate audio editor."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get separate drums and bass?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The instruments stay together in the accompaniment. If you need separate drum and bass parts for rearranging the mix, choose a tool that exports those instruments individually."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

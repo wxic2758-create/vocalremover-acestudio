@@ -1,0 +1,187 @@
+{
+  "title": "Vocalremover Acestudio | Pricing for Vocal Remover Plans",
+  "description": "Compare Free, Rehearsal and Setlist for song splitting. See monthly and yearly prices, cloud allowances and file limits.",
+  "h1": "Pricing for Vocal Remover Plans",
+  "heroText": "Split a song free on your device. Rehearsal and Setlist cloud plans are coming soon.",
+  "ctas": [
+    {
+      "label": "Split a song free",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Choose Your Plan",
+      "body": "Prices in US dollars.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "For occasional practice. Split one song at a time on your own device without uploading it, signing in or counting songs. Cloud audio minutes are paid only."
+        },
+        {
+          "title": "Rehearsal — Coming soon",
+          "body": "For weekly practice without tying up your device. $9.99 a month after the new-customer offer. Includes 80 audio minutes a month."
+        },
+        {
+          "title": "Rehearsal — Coming soon",
+          "body": "$99.90 a year, 80 audio minutes a month. For regular practice throughout the year."
+        },
+        {
+          "title": "Setlist — Coming soon",
+          "body": "For preparing several songs for the same rehearsal. $17.99 a month, 150 audio minutes a month."
+        },
+        {
+          "title": "Setlist — Coming soon",
+          "body": "$179.90 a year, 150 audio minutes a month. For groups preparing sets throughout the year."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare Plan Limits",
+      "body": "Both cloud plans send the audio you choose to the site’s server; see the [privacy policy](/privacy/). Cloud results are available for 24 hours.",
+      "table": {
+        "caption": "Processing and file limits",
+        "columns": [
+          "Feature",
+          "Free",
+          "Rehearsal",
+          "Setlist"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Queue",
+              "No cloud queue",
+              "Standard",
+              "Priority"
+            ],
+            "recordKey": "queue",
+            "observedAt": "2026-12-05T16:13:25.621Z"
+          },
+          {
+            "cells": [
+              "Songs per submission",
+              "1",
+              "1",
+              "Up to 5"
+            ],
+            "recordKey": "songs-per-submission",
+            "observedAt": "2026-12-05T16:13:25.621Z"
+          },
+          {
+            "cells": [
+              "Cloud track length",
+              "Not applicable",
+              "Up to 8 minutes",
+              "Up to 15 minutes"
+            ],
+            "recordKey": "cloud-track-length",
+            "observedAt": "2026-12-05T16:13:25.621Z"
+          },
+          {
+            "cells": [
+              "Cloud file size",
+              "Not applicable",
+              "Up to 100 MB",
+              "Up to 200 MB"
+            ],
+            "recordKey": "cloud-file-size",
+            "observedAt": "2026-12-05T16:13:25.621Z"
+          }
+        ],
+        "lastCheckedAt": "2026-12-05T16:13:25.621Z"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing FAQ",
+      "body": "Questions about audio minutes, renewals, and refunds."
+    },
+    {
+      "id": "trust",
+      "title": "Checkout",
+      "body": "Hosted checkout. An independent site run by its owner."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do you count cloud audio minutes?",
+      "answer": "Each input file’s duration rounds up to the next whole minute. A 3-minute, 10-second song uses 4 minutes total for both tracks. The allowance refreshes monthly on either billing option, and unused minutes do not carry over."
+    },
+    {
+      "question": "What if I use all my cloud minutes?",
+      "answer": "No more cloud jobs can start until your allowance refreshes. Compare Setlist if you’re on Rehearsal, or use the free device option in the meantime."
+    },
+    {
+      "question": "When does my subscription renew?",
+      "answer": "Your subscription renews monthly or yearly, depending on what you choose. Checkout shows what you’ll pay before you confirm."
+    },
+    {
+      "question": "Can I stop renewal?",
+      "answer": "Yes. Cancel before your next renewal to avoid the next charge. You keep access through the end of the period you’ve already paid for. See the [subscription terms](/terms/)."
+    },
+    {
+      "question": "How do I ask for a refund?",
+      "answer": "Read the [refund policy](/refund/) for eligibility and how to request a refund."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "Vocalremover Acestudio",
+        "url": "https://site.example/pricing/",
+        "description": "On-device and cloud plans for splitting songs into vocal and instrumental tracks."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do you count cloud audio minutes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Each input file’s duration rounds up to the next whole minute. A 3-minute, 10-second song uses 4 minutes total for both tracks. The allowance refreshes monthly on either billing option, and unused minutes do not carry over."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I use all my cloud minutes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No more cloud jobs can start until your allowance refreshes. Compare Setlist if you’re on Rehearsal, or use the free device option in the meantime."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When does my subscription renew?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your subscription renews monthly or yearly, depending on what you choose. Checkout shows what you’ll pay before you confirm."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I stop renewal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Cancel before your next renewal to avoid the next charge. You keep access through the end of the period you’ve already paid for. See the subscription terms."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I ask for a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Read the refund policy for eligibility and how to request a refund."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

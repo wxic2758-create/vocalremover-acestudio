@@ -1,0 +1,35 @@
+{
+  "title": "Refund Policy — Vocalremover Acestudio",
+  "description": "Refund Policy for Vocalremover Acestudio: data practices, commitments, and how to reach the operator.",
+  "h1": "Refund Policy",
+  "heroText": "This page states the refund policy for Vocalremover Acestudio. Practices change only after this page is updated.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "refund",
+      "title": "Refund",
+      "body": "The free tool does not charge you. If paid plans open, payments will be taken by a hosted payment provider; this site will not see or store your card details. Prices, applicable taxes and the total due must be shown before you confirm payment."
+    },
+    {
+      "id": "request",
+      "title": "Ask for a review",
+      "body": "Use the [support form](/contact/) with your account email, charge date, amount and receipt reference. Explain why you are requesting a refund, such as seeing two charges for one purchase."
+    },
+    {
+      "id": "eligibility",
+      "title": "Refund eligibility",
+      "body": "Sending a request does not guarantee a refund. Nothing on this page limits any refund rights you have under applicable law."
+    },
+    {
+      "id": "renewal",
+      "title": "Future renewals",
+      "body": "A refund request concerns a charge already made; it does not cancel future renewals. Check the [plan billing periods](/pricing/) if you are unsure which subscription the charge is for."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "dateModified": "2026-12-06"
+  }
+}
