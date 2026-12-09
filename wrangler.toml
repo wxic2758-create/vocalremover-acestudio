@@ -19,8 +19,13 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-7b4de2fe-73d-vocalremover-ac.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://trackvocal.com"
 SHIPSITE_ENVIRONMENT = "production"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "shipsite-prj-7b4de2fe-73d-vocalremover-ac"
+database_id = "987fe1c6-b2e5-47b7-ac3f-7c4ccdd40ab7"
 
 [env.preview]
 name = "shipsite-site-prj-7b4de2fe-73d-vocalremover-ac-preview"
@@ -59,5 +64,10 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-7b4de2fe-73d-vocalremover-ac.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://trackvocal.com"
 SHIPSITE_ENVIRONMENT = "production"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "shipsite-prj-7b4de2fe-73d-vocalremover-ac"
+database_id = "987fe1c6-b2e5-47b7-ac3f-7c4ccdd40ab7"

@@ -2,7 +2,7 @@
   "title": "Vocalremover Acestudio | Separate Vocals and Instrumental",
   "description": "Split a song into vocals and instrumental on your device. Listen to both tracks and download full WAV files without signing in.",
   "brandName": "Vocalremover Acestudio",
-  "domain": "vocalremover-acestudio.shipsite-preview.dev",
+  "domain": "trackvocal.com",
   "language": "en",
   "locales": [],
   "routes": [
@@ -191,7 +191,7 @@
       "title": "Vocalremover Acestudio | Refund Requests",
       "description": "Find out how to ask for a review of a paid plan charge and what details to provide.",
       "index": false,
-      "canonical": "/https://site.example/refund/",
+      "canonical": "/refund/",
       "navLabel": "Vocalremover Acestudio | Refund Requests",
       "routeArchetype": "legal",
       "indexPolicy": "noindex",
