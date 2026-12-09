@@ -50,6 +50,10 @@ SHIPSITE_ENVIRONMENT = "preview"
 [env.production]
 name = "shipsite-site-prj-7b4de2fe-73d-vocalremover-ac"
 workers_dev = true
+routes = [
+  { pattern = "trackvocal.com", custom_domain = true },
+  { pattern = "www.trackvocal.com", custom_domain = true }
+]
 
 [env.production.assets]
 directory = "dist"

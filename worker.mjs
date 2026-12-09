@@ -117,6 +117,15 @@ export default {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const url = new URL(request.url);
+    if (url.hostname.toLowerCase() === "www.trackvocal.com") {
+      return new Response(null, {
+        status: httpsRedirectStatus(request.method),
+        headers: {
+          Location: `https://trackvocal.com${url.pathname}${url.search}`,
+          "Cache-Control": "public, max-age=3600",
+        },
+      });
+    }
     const refundAlias = url.pathname === "/refund/" && (request.method === "GET" || request.method === "HEAD");
     const response = refundAlias
       ? Response.redirect(new URL(`/terms/${url.search}#refund`, url.origin), 308)
