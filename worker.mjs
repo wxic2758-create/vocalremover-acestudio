@@ -111,6 +111,7 @@ export function cacheControlFor(pathname, status) {
 }
 
 import { contact } from './backend/contact.mjs';
+import { auth } from './backend/auth.mjs';
 
 export default {
   async fetch(request, env) {
@@ -129,7 +130,9 @@ export default {
     const refundAlias = url.pathname === "/refund/" && (request.method === "GET" || request.method === "HEAD");
     const response = refundAlias
       ? Response.redirect(new URL(`/terms/${url.search}#refund`, url.origin), 308)
-      : url.pathname === '/api/_site/contact' ? await contact(request, env) : await env.ASSETS.fetch(request);
+      : url.pathname === '/api/_site/contact' ? await contact(request, env)
+        : url.pathname.startsWith('/api/auth/') ? await auth(request, env)
+          : await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);

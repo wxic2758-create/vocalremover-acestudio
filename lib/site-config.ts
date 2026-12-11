@@ -143,6 +143,7 @@ export type SiteConfig = {
   brandName: string;
   domain: string;
   language: string;
+  analyticsTags?: { plausible?: { src: string; domain: string } };
   /** Secondary languages under `/{code}/`; absent or [] renders the exact
    * single-language site with no alternate markup at all. */
   locales?: SiteLocale[];

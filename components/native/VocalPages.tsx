@@ -5,6 +5,7 @@ import { imageDerivatives } from "../../lib/images";
 import { normalizeRoutePath, type SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { SongSplitter } from "./SongSplitter";
+import { AccountArea } from "../AccountArea";
 import type { NativeRouteProps } from "./registry";
 import "./vocal-pages.css";
 
@@ -42,6 +43,7 @@ function PageChrome({ config, pathname, children }: {
               </a>
             ))}
           </nav>
+          <AccountArea t={t} />
         </Container>
       </header>
       <main id="main-content" tabIndex={-1}>{children}</main>
