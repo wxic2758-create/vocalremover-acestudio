@@ -18,7 +18,7 @@
     {
       "id": "usage",
       "title": "Usage counts and security logs",
-      "body": "You can enable optional analytics below. On eligible anonymous visits to Home, About and Terms, Google Analytics can count page views. The home studio can also report separation starts, completions and downloads. Microsoft Clarity measures interactions on the public terms page only. Audio, filenames, account details and contact messages are excluded. Your preference is saved on this device and you can change it here at any time. The site’s security logs have a seven-day limit. Cloudflare maintains separate records."
+      "body": "You can enable optional analytics below. On eligible anonymous visits to Home, About and Terms, Google Analytics can count page views using secure session cookies isolated to the current page on supported browsers. These cookies link actions within that page visit. Leaving or reloading starts a fresh measurement context. The home studio can also report separation starts, completions and downloads. Microsoft Clarity measures interactions on the public terms page only. Audio, filenames, account details and contact messages are excluded. Advertising storage and advertising personalization stay off. Your preference is saved on this device and you can withdraw it here at any time to stop measurement. A browser may retain discarded session data temporarily. The site’s security logs have a seven-day limit. Cloudflare maintains separate records."
     },
     {
       "id": "cloud",
