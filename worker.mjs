@@ -111,6 +111,7 @@ export function cacheControlFor(pathname, status) {
 }
 
 import { contact } from './backend/contact.mjs';
+import { auth } from './backend/auth.mjs';
 
 export default {
   async fetch(request, env) {
@@ -126,10 +127,26 @@ export default {
         },
       });
     }
+    const usageOrigin = "https://shipsite-site-prj-7b4de2fe-73d-vocalremover-ac.wxic2758.workers.dev";
+    if (url.pathname === "/usage-frame" && url.origin === usageOrigin && !url.search && request.method === "GET") {
+      return new Response('<!doctype html><html lang="en"><meta charset="utf-8"><title>TrackVocal</title><script src="/analytics-frame.js"></script></html>', {
+        headers: {
+          "Content-Type": "text/html; charset=utf-8",
+          "Content-Security-Policy": "default-src 'none'; script-src 'self' https://www.googletagmanager.com; connect-src https://*.google-analytics.com; img-src https://*.google-analytics.com; frame-ancestors https://trackvocal.com; base-uri 'none'; form-action 'none'",
+          "Cache-Control": "no-store",
+          "Referrer-Policy": "no-referrer",
+          "X-Robots-Tag": "noindex, nofollow",
+          "X-Content-Type-Options": "nosniff",
+          "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+        },
+      });
+    }
     const refundAlias = url.pathname === "/refund/" && (request.method === "GET" || request.method === "HEAD");
     const response = refundAlias
       ? Response.redirect(new URL(`/terms/${url.search}#refund`, url.origin), 308)
-      : url.pathname === '/api/_site/contact' ? await contact(request, env) : await env.ASSETS.fetch(request);
+      : url.pathname === '/api/_site/contact' ? await contact(request, env)
+        : url.pathname.startsWith('/api/auth/') ? await auth(request, env)
+          : await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
@@ -143,12 +160,12 @@ export default {
     if (!headers.has("Content-Type")) headers.set("Content-Type", "text/plain; charset=utf-8");
     const preview = env.SHIPSITE_ENVIRONMENT === "preview";
     if (refundAlias && preview) headers.set("X-Robots-Tag", "noindex, nofollow");
-    headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
+    headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com ${usageOrigin}/usage-frame; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");
     if (!preview) headers.set("X-Frame-Options", "DENY");
     else headers.delete("X-Frame-Options");
-    headers.set("Referrer-Policy", referrerPolicyFor(request.url));
+    headers.set("Referrer-Policy", url.hostname === "trackvocal.com" ? "no-referrer" : referrerPolicyFor(request.url));
     headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
     if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
     const enforceScriptSrc = String(env.CSP_SCRIPT_SRC ?? "").toLowerCase() === "enforce";

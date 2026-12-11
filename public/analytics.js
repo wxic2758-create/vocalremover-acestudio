@@ -1,0 +1,53 @@
+// Runs before hydration so authentication redirects cannot erase their query first.
+(() => {
+  const { ga4, clarity } = document.currentScript.dataset;
+  const origin = "https://trackvocal.com";
+  const paths = ["/", "/about/", "/terms/"];
+  const preference = "trackvocal.analytics";
+  function allowed() {
+    try {
+      return location.origin === origin && paths.includes(location.pathname) &&
+        !location.search && !location.hash && !document.referrer &&
+        !document.cookie.split(";").some(item => item.trim() === "tv_session_hint=1") &&
+        navigator.doNotTrack !== "1" && !navigator.globalPrivacyControl &&
+        localStorage.getItem(preference) === "allow";
+    } catch { return false; }
+  }
+  if (!allowed()) return;
+  let frame;
+  const queue = [];
+  let ready = false;
+  if (/^G-[A-Z0-9]+$/.test(ga4 || "")) {
+    const frameOrigin = "https://shipsite-site-prj-7b4de2fe-73d-vocalremover-ac.wxic2758.workers.dev";
+    frame = document.createElement("iframe");
+    frame.hidden = true;
+    frame.sandbox.add("allow-scripts", "allow-same-origin");
+    frame.setAttribute("credentialless", "");
+    frame.referrerPolicy = "no-referrer";
+    frame.src = frameOrigin + "/usage-frame";
+    window.addEventListener("message", e => {
+      if (!allowed() || e.origin !== frameOrigin || e.source !== frame.contentWindow || ready || e.data !== "ready") return;
+      ready = true;
+      frame.contentWindow.postMessage({ path: location.pathname, id: ga4 }, frameOrigin);
+      for (const name of queue.splice(0)) frame.contentWindow.postMessage(name, frameOrigin);
+    });
+    window.addEventListener("trackvocal-usage", e => {
+      if (!allowed() || !["task_start", "task_complete", "export"].includes(e.detail)) return;
+      if (ready) frame.contentWindow.postMessage(e.detail, frameOrigin);
+      else queue.push(e.detail);
+    });
+    document.documentElement.append(frame);
+  }
+  // The legal page contains only static public copy, without uploads, forms or accounts.
+  if (location.pathname === "/terms/" && /^[a-z0-9]+$/.test(clarity || "")) {
+    window.clarity = function () { (window.clarity.q ||= []).push(arguments); };
+    window.clarity("consentv2", { analytics_Storage: "denied", ad_Storage: "denied" });
+    const tag = document.createElement("script");
+    tag.src = "https://www.clarity.ms/tag/" + clarity;
+    tag.referrerPolicy = "no-referrer";
+    document.head.append(tag);
+  }
+  function refresh() { if (!allowed()) location.reload(); }
+  window.addEventListener("storage", refresh);
+  window.addEventListener("pageshow", e => { if (e.persisted) refresh(); });
+})();

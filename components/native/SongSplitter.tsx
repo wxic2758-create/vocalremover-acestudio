@@ -68,6 +68,7 @@ export function SongSplitter({ spec, t }: {
     setDetail("");
     setProgress(null);
     setPhase("reading");
+    window.dispatchEvent(new CustomEvent("trackvocal-usage", { detail: "task_start" }));
     try {
       const result = await splitSong(file, controller.signal, (message) => {
         if (controller.signal.aborted) return;
@@ -83,6 +84,7 @@ export function SongSplitter({ spec, t }: {
       currentTracks.current = split;
       setTracks(split);
       setPhase("success");
+      window.dispatchEvent(new CustomEvent("trackvocal-usage", { detail: "task_complete" }));
     } catch (error) {
       if (controller.signal.aborted) return;
       setPhase("error");
@@ -191,7 +193,7 @@ function Track({ url, filename, title, playLabel, pauseLabel, downloadLabel, pla
       />
       <div className="vocal-actions">
         <button type="button" onClick={togglePlayback}>{playing ? pauseLabel : playLabel}</button>
-        <a href={url} download={filename}>{downloadLabel}</a>
+        <a href={url} download={filename} onClick={() => window.dispatchEvent(new CustomEvent("trackvocal-usage", { detail: "export" }))}>{downloadLabel}</a>
       </div>
       {error ? <p role="alert">{playbackError}</p> : null}
     </div>

@@ -19,6 +19,17 @@
 .vocal-header nav { display: flex; align-items: center; gap: clamp(.85rem, 4vw, 2rem); }
 .vocal-header nav a { padding-block: .4rem; text-decoration: none; }
 .vocal-header nav a:hover, .vocal-header nav a[aria-current] { text-decoration: underline; }
+.vocal-account { position: relative; margin-inline-start: auto; font-size: .88rem; }
+.vocal-account-sign-in { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: .45rem .85rem; border: 1px solid var(--accent); border-radius: 6px; background: var(--accent); color: var(--surface); font: inherit; font-weight: 700; text-decoration: none; }
+.vocal-account-sign-in:disabled { opacity: .55; cursor: default; }
+.vocal-account-menu summary { display: flex; align-items: center; gap: .45rem; cursor: pointer; list-style: none; max-width: 12rem; }
+.vocal-account-menu summary::-webkit-details-marker { display: none; }
+.vocal-account-avatar { display: grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent); color: var(--surface); font-weight: 700; }
+.vocal-account-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vocal-account-panel { position: absolute; z-index: 10; inset-inline-end: 0; top: calc(100% + .5rem); min-width: 13rem; padding: .65rem; border: 1px solid var(--vocal-line); border-radius: 8px; background: var(--surface); box-shadow: 0 10px 24px #0002; }
+.vocal-account-panel p { margin: 0 0 .4rem; overflow-wrap: anywhere; }
+.vocal-account-panel button { width: 100%; text-align: start; background: transparent; color: var(--text); font: inherit; cursor: pointer; }
+.vocal-account-error { position: absolute; z-index: 11; inset-inline-end: 0; top: calc(100% + .4rem); width: max-content; max-width: min(21rem, 80vw); margin: 0; padding: .55rem .7rem; border: 1px solid #a33; border-radius: 6px; background: var(--surface); color: #8b1e1e; box-shadow: 0 6px 16px #0002; }
 .vocal-hero { background: var(--background); padding-block: clamp(2.3rem, 5vw, 4.6rem); }
 .vocal-hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: var(--space-group); align-items: center; }
 .vocal-hero-content { display: grid; gap: 1rem; max-width: 720px; }

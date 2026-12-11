@@ -1,3 +1,4 @@
+import { AnalyticsPreference } from '../AnalyticsPreference';
 import type { NativeRouteProps } from './registry.tsx';
 
 export function policyText(text: string) {
@@ -13,6 +14,7 @@ export default function LegalPage({ content, config }: NativeRouteProps) {
     <h1>{content.h1}</h1><p>{renderCopy(content.heroText)}</p>
     {content.sections.map(section => <section key={section.id} id={section.id}>
       <h2>{section.title}</h2><p>{policyText(section.body)}</p>
+      {section.id === "usage" && <AnalyticsPreference />}
     </section>)}
   </main>;
 }

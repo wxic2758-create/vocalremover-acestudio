@@ -13,7 +13,9 @@
     "postbuild": "node scripts/flatten-rsc-payloads.mjs && node scripts/generate-csp-manifest.mjs",
     "deploy": "opennextjs-cloudflare build && wrangler deploy",
     "cf-build": "opennextjs-cloudflare build",
-    "cf-preview": "opennextjs-cloudflare preview"
+    "cf-preview": "opennextjs-cloudflare preview",
+    "test:auth": "node --test tests/auth.test.mjs",
+    "check:auth-locales": "node scripts/check-auth-locales.mjs"
   },
   "dependencies": {
     "@opennextjs/cloudflare": "1.20.16",

@@ -28,7 +28,6 @@ export const SANCTIONED_SCRIPT_URL_PREFIXES = Object.freeze([
   // Google Tag Manager's container loader (the owner's analyticsTags.gtm).
   "https://www.googletagmanager.com/gtm.js",
   "https://www.clarity.ms/tag/",
-  "https://plausible.io/js/script.js",
   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
 ]);
 
@@ -61,7 +60,7 @@ export const CSP_EXTRA_SCRIPT_HOSTS = Object.freeze([
  * any owner-configured rotating-domain ad zone loader (Adsterra/Monetag)
  * found in the site config. Deterministic (sorted, deduplicated) so the
  * emitted csp.json is byte-stable across rebuilds of the same inputs.
- * @param {{ ads?: { scriptUrl?: string } | null, analyticsTags?: { plausible?: { src?: string } | null } | null } | null | undefined} siteConfig
+ * @param {{ ads?: { scriptUrl?: string } | null } | null | undefined} siteConfig
  * @returns {string[]}
  */
 export function cspScriptSrcHosts(siteConfig) {
@@ -71,16 +70,6 @@ export function cspScriptSrcHosts(siteConfig) {
       hosts.add(new URL(prefix).origin);
     } catch {
       // A malformed prefix must never break manifest generation.
-    }
-  }
-  // The platform's self-hosted Plausible the build points the site at.
-  const plausibleSrc = siteConfig?.analyticsTags?.plausible?.src;
-  if (typeof plausibleSrc === "string" && plausibleSrc) {
-    try {
-      const origin = new URL(plausibleSrc).origin;
-      if (origin.startsWith("https://")) hosts.add(origin);
-    } catch {
-      // An unparseable address simply contributes no host.
     }
   }
   const zoneScriptUrl = siteConfig?.ads?.scriptUrl;
