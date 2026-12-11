@@ -5,10 +5,7 @@
   "domain": "trackvocal.com",
   "language": "en",
   "analyticsTags": {
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "trackvocal.com"
-    }
+    "clarity": "zre0wgvygk"
   },
   "locales": [],
   "routes": [
@@ -693,7 +690,7 @@
   "publicSalesAllowed": false,
   "runtimePrivacy": {
     "analytics": "aggregate",
-    "requiresConsent": false
+    "requiresConsent": true
   },
   "demandSelectionHash": "21cda5be7f6cd93afacceae7894e1b0d5824048e846a1e7e631c4fdc0a232c9e",
   "assetPlan": [

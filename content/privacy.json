@@ -18,7 +18,7 @@
     {
       "id": "usage",
       "title": "Usage counts and security logs",
-      "body": "Usage counts are aggregated without filenames, audio, account IDs or session IDs. They do not require tracking cookies or device storage. Basic security and diagnostic logs are separate: the site’s own logs have a seven-day limit. That limit does not describe Cloudflare’s independent records."
+      "body": "You can enable optional analytics below. Google Analytics counts page views and separation starts, completions and downloads. Microsoft Clarity measures interactions on the public terms page only. Audio, filenames, account details and contact messages are excluded. Your preference is saved on this device and you can change it here at any time. The site’s security logs have a seven-day limit. Cloudflare maintains separate records."
     },
     {
       "id": "cloud",

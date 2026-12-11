@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import ts from "typescript";
 
 const codes = "en ar ca cs da de el es-ES es-MX fi fr-FR fr-CA he hi hr hu id it ja ko ms nl no pl pt-BR pt-PT ro ru sk sv th tr uk vi zh-CN zh-TW".toLowerCase().split(" ");
-const authKeys = "authSignIn authUnavailable authAccount authSignOut authCancelled authError".split(" ");
+const authKeys = "analyticsConsent authSignIn authUnavailable authAccount authSignOut authCancelled authError".split(" ");
 const source = ts.createSourceFile("lib/ui-strings.ts", readFileSync("lib/ui-strings.ts", "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
 
 function properties(object) {

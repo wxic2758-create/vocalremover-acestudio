@@ -13,19 +13,17 @@ Required production bindings:
 
 The only authorized Google callback is `https://trackvocal.com/api/auth/google/callback`. Register `https://trackvocal.com` as the JavaScript origin. The account control stays disabled until both client credentials are present. The Worker accepts active auth requests only on the canonical origin.
 
-## Plausible
+## Optional analytics
 
-The production build emits `https://plausible.shipsolo.io/js/script.js` with `data-domain="trackvocal.com"`. Preview builds omit the tracker. The CSP manifest includes the self-hosted script origin. The existing Plausible dashboard must contain a `trackvocal.com` site before production analytics can be confirmed.
+The privacy page stores the visitor’s opt-in on this device. Analytics defaults to off. The production bootstrap checks the canonical host, public route, query, fragment, referrer, session hint and browser privacy signals before loading either provider. GA4 runs inside an opaque sandbox. Its message interface accepts three fixed event names for separation start, completion and export. Microsoft Clarity runs only on the static terms page and receives denied storage signals. The contact, privacy and authentication routes do not load the bootstrap.
+
+Use the TrackVocal IDs in the site configuration. Check them against the official provider dashboards and the project-specific Shipsite analytics record. Record provider requests and dashboard receipt separately during release verification.
 
 ## Release sequence
 
-The owner approved a production release on 2026-12-11 after verification. Complete the Plausible site check in its existing installation and record the current Worker deployment version before changing code. Apply the additive D1 migrations, build with `NEXT_PUBLIC_BUILD_ENV=production npm run build`, and deploy with `npx wrangler deploy --env production`. Both Google credential bindings were installed through `wrangler secret put` in the production environment; that command itself created Worker versions. Check `wrangler secret list --env production` for binding names only, never values. Do not use the OpenNext `npm run deploy` script.
+Read the current Worker deployment, production secret names and D1 migration status before deployment. Build with `NEXT_PUBLIC_BUILD_ENV=production npm run build`, deploy the verified merge with `npx wrangler deploy --env production` and retain the prior deployment ID for rollback. On December 11 the production origin and deployment history both reported `24ff0552-ec51-4528-960d-b0f140aa7072`, the Google secrets were bound, and the remote D1 migration registry was current.
 
-The remote D1 migration registry currently lists both `0001_contact.sql` and `0002_auth.sql` as pending, although the contact tables already exist. Both use `CREATE ... IF NOT EXISTS`. Confirm the migration list before applying and preserve existing contact data.
-
-Verify the deployed build by checking the script load and a real `/api/event` request in a normal browser, Google login and denial with the owner's test account, `/api/auth/me`, logout, and replay failure. A local fake Google response or a script fetch alone does not establish production sign-in or tracking.
-
-For a bad code release, use the Cloudflare deployment history to restore the recorded pre-release version, then recheck HTTPS, the homepage, and the contact route. The auth migration only adds tables and indexes, so leave those tables in place during code rollback; deleting them could disrupt sessions or future deployments. The pre-release version before credential binding was `455078ff-f346-4366-a97e-57220815b84a` (2026-12-09); recheck the active version immediately before the code deploy. If a credential is suspected to be exposed, rotate it in Google Cloud and replace the protected Worker secret before resuming sign-in.
+Verify opt-in and withdrawal, sensitive-page exclusions, page and core event requests, provider receipt, real Google login and logout, and separation through both WAV exports. For a severe regression restore the recorded pre-release deployment and recheck HTTPS, authentication and separation. Leave the additive auth tables in place.
 
 ## Local checks
 

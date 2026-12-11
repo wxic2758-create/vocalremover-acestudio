@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { UiStrings } from "../lib/ui-strings";
+import { preferredUiLocale, uiStringsFor, type UiStrings } from "../lib/ui-strings";
 
 type User = { email: string; name: string | null };
 type Account = { status: "loading" } | { status: "signed-out"; ready: boolean } | { status: "signed-in"; user: User };
@@ -20,7 +20,9 @@ function returnTo() {
   return `${url.pathname}${url.search}`;
 }
 
-export function AccountArea({ t }: { t: UiStrings }) {
+export function AccountArea({ t: initial }: { t: UiStrings }) {
+  const [locale, setLocale] = useState("");
+  const t = locale ? uiStringsFor(locale) : initial;
   const [account, setAccount] = useState<Account>({ status: "loading" });
   const [ready, setReady] = useState(false);
   const [error, setError] = useState<"cancelled" | "failed" | null>(null);
@@ -28,6 +30,7 @@ export function AccountArea({ t }: { t: UiStrings }) {
 
   useEffect(() => {
     const url = new URL(window.location.href);
+    setLocale(preferredUiLocale(navigator.languages));
     const code = url.searchParams.get("authError");
     if (code) {
       setError(code === "access_denied" ? "cancelled" : "failed");
@@ -76,7 +79,7 @@ export function AccountArea({ t }: { t: UiStrings }) {
 
   const display = account.status === "signed-in" ? (account.user.name?.trim() || account.user.email).slice(0, 40) : "";
   return (
-    <div className="vocal-account" data-shipsite-account={account.status}>
+    <div lang={locale || undefined} dir={locale === "ar" || locale === "he" ? "rtl" : "ltr"} className="vocal-account" data-shipsite-account={account.status}>
       {account.status === "signed-in" ? (
         <details className="vocal-account-menu">
           <summary aria-label={`${t.authAccount}: ${display}`}><span className="vocal-account-avatar" aria-hidden="true">{display.charAt(0).toUpperCase()}</span><span className="vocal-account-name">{display}</span></summary>
