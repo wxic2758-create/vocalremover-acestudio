@@ -8,17 +8,17 @@
     {
       "id": "data-categories",
       "title": "Data Categories",
-      "body": "Browsing and free separation require no account or identifying information. If you contact support, you choose to share a reply address and a message."
+      "body": "Browsing and free separation require no account or identifying information. If you contact support, you choose to share a reply address and a message. If you choose Google sign-in, the site uses your verified email and Google account identifier to create a session. A session cookie keeps you signed in."
     },
     {
       "id": "audio",
       "title": "Where your song goes",
-      "body": "The free tool processes your song on your device. Downloading a model does not upload the song or its filename. Working audio is released when you cancel, change songs or leave the page. Downloads you save are yours to manage."
+      "body": "The free tool processes your song on your device. Downloading model weights does not upload the song or its filename. Your browser may cache those weights between sessions. Clearing the session releases its playable tracks. Downloads you save are yours to manage."
     },
     {
       "id": "usage",
       "title": "Usage counts and security logs",
-      "body": "You can enable optional analytics below. Google Analytics counts page views and separation starts, completions and downloads. Microsoft Clarity measures interactions on the public terms page only. Audio, filenames, account details and contact messages are excluded. Your preference is saved on this device and you can change it here at any time. The site’s security logs have a seven-day limit. Cloudflare maintains separate records."
+      "body": "You can enable optional analytics below. On eligible anonymous visits to Home, About and Terms, Google Analytics can count page views. The home studio can also report separation starts, completions and downloads. Microsoft Clarity measures interactions on the public terms page only. Audio, filenames, account details and contact messages are excluded. Your preference is saved on this device and you can change it here at any time. The site’s security logs have a seven-day limit. Cloudflare maintains separate records."
     },
     {
       "id": "cloud",

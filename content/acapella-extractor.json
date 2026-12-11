@@ -1,0 +1,39 @@
+{
+  "title": "Acapella Extractor | Isolate a Vocal Track | TrackVocal",
+  "description": "Hear the voice on its own. Compare phrasing with the original recording and export the vocal as a stereo WAV.",
+  "h1": "Acapella Extractor",
+  "heroText": "Hear the voice on its own. Compare phrasing with the original recording and export the vocal as a stereo WAV.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "practice-example",
+      "title": "Listen for the breath before the line",
+      "body": "Choose Use practice clip and separate the tracks. Play the vocal solo, then switch to Compare original at the same point to hear which syllables were masked by the backing."
+    },
+    {
+      "id": "audition",
+      "title": "Work with your recording",
+      "body": "Open one MP3 or PCM WAV on this device, up to five minutes and 80 MiB. Both mono and stereo inputs are supported.",
+      "steps": [
+        {
+          "title": "Prepare a reference for a harmony",
+          "body": "Solo the voice and listen to the end of a phrase. Seek back with the timeline when you want to hear the entrance again."
+        },
+        {
+          "title": "Take the vocal to your session",
+          "body": "Download the vocal WAV. Its start and duration match the instrumental export, so you can line both up in your editor."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will the vocal include harmonies and reverb?",
+      "answer": "The model estimates a single vocal stem. Backing voices and vocal effects can remain together, and a little accompaniment may be audible."
+    },
+    {
+      "question": "Can I compare a quiet word in context?",
+      "answer": "Press Compare original while the mix plays. Press it again to return to the same point in your vocal audition."
+    }
+  ]
+}

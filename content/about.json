@@ -1,8 +1,8 @@
 {
   "title": "About This Vocal Remover | TrackVocal",
   "description": "See how song separation works and how to check a result before using it for rehearsal.",
-  "h1": "About the Vocal Remover",
-  "heroText": "TrackVocal is for singers who need a backing track to rehearse a song they already have.",
+  "h1": "Inside the local studio",
+  "heroText": "TrackVocal turns a recording you already have into two synchronized tracks for listening and rehearsal.",
   "ctas": [
     {
       "label": "Split a song",
@@ -21,15 +21,15 @@
           "body": "Free use runs on your own device, with no sign-in and no count. If your browser cannot complete the split, try a recent desktop browser such as Chrome or Edge."
         },
         {
-          "title": "Cloud processing",
-          "body": "Cloud plans are planned. The studio currently separates audio on your device with HTDemucs. Read [how the studio handles audio](/privacy/)."
+          "title": "First split",
+          "body": "Starting separation may download up to 84 MB of model data. The browser can reuse saved weights on later visits. MP3 and PCM WAV recordings stay on this device. Use one mono or stereo file up to five minutes and 80 MiB."
         }
       ]
     },
     {
       "id": "listening-check",
       "title": "Check the chorus",
-      "body": "In the audio preview, listen to a crowded chorus in the instrumental track. If you can still make out the words, try the track under your own singing before relying on it in rehearsal."
+      "body": "In the audio preview, listen to a crowded chorus in the instrumental track. If you can still make out the words, try the track under your own singing before relying on it in rehearsal. For a cue you can sing against, open the [Karaoke Maker](/karaoke-maker/)."
     },
     {
       "id": "scope",

@@ -40,6 +40,8 @@ function RefundRedirect() {
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   '/': VocalHome,
+  '/acapella-extractor/': VocalHome,
+  '/karaoke-maker/': VocalHome,
   '/pricing/': VocalArticle,
   '/about/': VocalArticle,
   '/contact/': ContactPage,

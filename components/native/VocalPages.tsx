@@ -10,7 +10,7 @@ import { AccountArea } from "../AccountArea";
 import type { NativeRouteProps } from "./registry";
 import "./vocal-pages.css";
 
-function InlineCopy({ text }: { text: string }) {
+export function InlineCopy({ text }: { text: string }) {
   return text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g).map((part, index) => {
     const strong = /^\*\*([^*]+)\*\*$/.exec(part);
     const link = /^\[([^\]]+)\]\(([^\s)]+)\)$/.exec(part);
@@ -22,10 +22,11 @@ function InlineCopy({ text }: { text: string }) {
   });
 }
 
-function PageChrome({ config, pathname, children }: {
+export function PageChrome({ config, pathname, children, showAccount = true }: {
   config: SiteConfig;
   pathname: string;
   children: ReactNode;
+  showAccount?: boolean;
 }) {
   const t = uiStringsFor(config.language);
   return (
@@ -44,9 +45,9 @@ function PageChrome({ config, pathname, children }: {
               </a>
             ))}
           </nav>
-          {isPreviewDeployment() && process.env.NEXT_PUBLIC_STUDIO_PREVIEW === "1" ? (
+          {showAccount && (isPreviewDeployment() && process.env.NEXT_PUBLIC_STUDIO_PREVIEW === "1" ? (
             <PreviewSignInNotice />
-          ) : <AccountArea t={t} />}
+          ) : <AccountArea t={t} />)}
         </Container>
       </header>
       <main id="main-content" tabIndex={-1}>{children}</main>
@@ -206,21 +207,38 @@ function Faq({ entries }: { entries: NonNullable<PageContent["faq"]> }) {
   );
 }
 
-export function VocalHome({ content, config }: NativeRouteProps) {
+export function VocalHome({ content, config, route }: NativeRouteProps) {
+  const pathname = normalizeRoutePath(route.path);
   const t = uiStringsFor(config.language);
   const spec = config.toolSpecs?.find(({ id }) => id === "split-song");
   return (
-    <PageChrome config={config} pathname="/">
+    <PageChrome config={config} pathname={pathname}>
       <div className="studio-shell">
         <Container>
           <div className="studio-intro">
             <div><h1>{content.h1}</h1><p>{content.heroText}</p></div>
             <picture><source srcSet="/images/derived/listening.w480.avif" type="image/avif" /><img src="/images/derived/listening.w480.webp" alt="" width="330" height="190" /></picture>
           </div>
-          {spec ? <SongSplitter t={t} /> : null}
+          {spec ? <SongSplitter t={t} initialStem={pathname === "/acapella-extractor" ? "vocals" : "instrumental"} /> : null}
         </Container>
       </div>
-      <ArticleSections content={content} config={config} pathname="/" />
+      <section className="studio-directory" id="audio-tools" aria-labelledby="audio-tools-title">
+        <Container>
+          <h2 id="audio-tools-title">Audio tools</h2>
+          <div className="studio-tool-links">
+            {[
+              ["/", "Vocal Remover", "Compare voice and backing side by side."],
+              ["/acapella-extractor/", "Acapella Extractor", "Study the phrasing of a vocal in isolation."],
+              ["/karaoke-maker/", "Karaoke Maker", "Rehearse with backing and a quiet guide."],
+            ].map(([href, name, description]) => (
+              <a key={href} href={href} aria-current={normalizeRoutePath(href) === pathname ? "page" : undefined}>
+                <strong>{name}</strong><span>{description}</span>
+              </a>
+            ))}
+          </div>
+        </Container>
+      </section>
+      <ArticleSections content={content} config={config} pathname={pathname} />
     </PageChrome>
   );
 }

@@ -1,7 +1,7 @@
 {
   "title": "TrackVocal | Pricing for Vocal Remover Plans",
-  "description": "Compare Free, Rehearsal and Setlist for song splitting. See monthly and yearly prices, cloud allowances and file limits.",
-  "h1": "Pricing for Vocal Remover Plans",
+  "description": "Use local vocal separation free. Review the planned Rehearsal and Setlist options and their proposed cloud limits.",
+  "h1": "Studio pricing",
   "heroText": "Split a song free on your device. Rehearsal and Setlist cloud plans are coming soon.",
   "ctas": [
     {
@@ -13,12 +13,12 @@
   "sections": [
     {
       "id": "plans",
-      "title": "Choose Your Plan",
-      "body": "Prices in US dollars.",
+      "title": "Free today. Cloud plans coming soon.",
+      "body": "Only the free local studio is available. Future plan prices are shown in US dollars.",
       "items": [
         {
           "title": "Free",
-          "body": "For occasional practice. Split one song at a time on your own device without uploading it, signing in or counting songs. Cloud audio minutes are paid only."
+          "body": "One mono or stereo MP3 or PCM WAV, up to five minutes and 80 MiB. Separate and download both tracks on your device without an account. First use requires the model download."
         },
         {
           "title": "Rehearsal — Coming soon",
@@ -41,7 +41,7 @@
     {
       "id": "comparison",
       "title": "Compare Plan Limits",
-      "body": "Both cloud plans send the audio you choose to the site’s server; see the [privacy policy](/privacy/). Cloud results are available for 24 hours.",
+      "body": "The planned cloud options would send submitted audio to a server and make results available for 24 hours. The current free studio runs locally. See the [privacy policy](/privacy/).",
       "table": {
         "caption": "Processing and file limits",
         "columns": [
@@ -98,12 +98,12 @@
     {
       "id": "faq",
       "title": "Billing FAQ",
-      "body": "Questions about audio minutes, renewals, and refunds."
+      "body": "These billing details apply to the planned cloud subscriptions."
     },
     {
       "id": "trust",
       "title": "Checkout",
-      "body": "Hosted checkout. An independent site run by its owner."
+      "body": "Checkout is closed. The free local studio requires no payment details."
     }
   ],
   "faq": [

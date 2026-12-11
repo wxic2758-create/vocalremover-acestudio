@@ -19,7 +19,7 @@ function release(mix: Mix | null) {
   if (mix) Object.values(mix.urls).forEach((url) => URL.revokeObjectURL(url));
 }
 
-export function SongSplitter({ t }: { t: UiStrings }) {
+export function SongSplitter({ t, initialStem }: { t: UiStrings; initialStem: Stem }) {
   const { locale, messages, dir } = useStudioNotices();
   const megabytes = (bytes: number) => formatNumber(bytes / 1e6, locale, {
     style: "unit", unit: "megabyte", maximumFractionDigits: 1,
@@ -30,7 +30,7 @@ export function SongSplitter({ t }: { t: UiStrings }) {
   const [transfer, setTransfer] = useState<SplitProgress | null>(null);
   const [detail, setDetail] = useState("");
   const [mix, setMix] = useState<Mix | null>(null);
-  const [primary, setPrimary] = useState<Stem>("instrumental");
+  const [primary, setPrimary] = useState<Stem>(initialStem);
   const [dragging, setDragging] = useState(false);
   const picker = useRef<HTMLInputElement>(null);
   const task = useRef<AbortController | null>(null);

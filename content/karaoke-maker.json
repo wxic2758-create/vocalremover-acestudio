@@ -1,0 +1,39 @@
+{
+  "title": "Karaoke Maker | Prepare a Rehearsal Backing Track | TrackVocal",
+  "description": "Practice with the backing track, bring the singer in as a quiet guide and download the instrumental WAV.",
+  "h1": "Karaoke Maker",
+  "heroText": "Practice with the backing track, bring the singer in as a quiet guide and download the instrumental WAV.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "practice-example",
+      "title": "Try a guided entrance",
+      "body": "Choose Use practice clip. The first playback solos the instrumental. Lower Vocals volume, turn off the instrumental Solo and listen for the spoken entrance over the backing."
+    },
+    {
+      "id": "audition",
+      "title": "Work with your recording",
+      "body": "Open one MP3 or PCM WAV on this device, up to five minutes and 80 MiB. Both mono and stereo inputs are supported.",
+      "steps": [
+        {
+          "title": "Learn a difficult entry",
+          "body": "Move the playhead just before your cue. Raise the vocal fader until you can hear the entry, then mute the vocals and sing it yourself."
+        },
+        {
+          "title": "Save the backing track",
+          "body": "Download the instrumental WAV for rehearsal. Mixer volume and mute affect playback; the export contains the full instrumental stem."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I export the guide vocal mix?",
+      "answer": "The guide is a playback setting. You can download the separate instrumental and vocal WAVs and mix them in your own audio editor."
+    },
+    {
+      "question": "Does this make a lyrics video or change the key?",
+      "answer": "This tool prepares audio in the recording’s original key and tempo. Its downloads are stereo WAV files."
+    }
+  ]
+}

@@ -155,3 +155,22 @@
 
 .studio-preview-account { color:#4a5b52; font-size:.82rem; margin-inline-start:auto; }
 .studio-bytes { display:block; margin-block:.35rem; font-variant-numeric:tabular-nums; }
+
+.studio-directory { padding-block: clamp(1.4rem, 3vw, 2.4rem); }
+.studio-directory h2 { margin: 0 0 .8rem; font: 600 1.6rem/1.2 Georgia, serif; }
+.studio-tool-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+.studio-tool-links a { display: grid; gap: .3rem; padding: .9rem 1rem; border: 1px solid #c7cfc5; border-radius: 8px; color: #183b30; text-decoration: none; }
+.studio-tool-links a:hover strong, .studio-tool-links a:focus-visible strong { text-decoration: underline; }
+.studio-tool-links [aria-current] { background: #eaf0e7; }
+.studio-tool-links span { font-size: .92rem; }
+.vocal-hero { background: #eeeae0; }
+.vocal-hero h1, .studio-document h1 { font: 600 clamp(2.25rem, 4.4vw, 4.2rem)/1.05 Georgia, serif; letter-spacing: -.05em; }
+.studio-document { max-width: 76ch; margin-inline: auto; padding: clamp(1.25rem, 4vw, 3rem) var(--gutter); line-height: 1.6; }
+.studio-document h1 { margin: 0 0 .7rem; }
+.studio-document h2 { font-size: 1.5rem; line-height: 1.25; }
+.studio-document h3 { font-size: 1.12rem; }
+.studio-document section { border-block-start: 1px solid var(--vocal-line); margin-block-start: 1.5rem; padding-block-start: .7rem; }
+.studio-document :is(h2,h3) { margin-block: .6rem; }
+.studio-document p { margin: .5rem 0; }
+.studio-support-form { background: #f2f3eb; padding: 1rem; border-radius: 8px; }
+@media (max-width: 680px) { .studio-tool-links { grid-template-columns: 1fr; } }
