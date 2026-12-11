@@ -6,7 +6,13 @@ export class UnsupportedLength extends Error {}
 export class ModelUnavailable extends Error {}
 export class UnreadableSong extends Error {}
 
-export type SplitProgress = { stage: "loading" | "splitting"; progress: number | null };
+export type SplitProgress = {
+  stage: "loading" | "initializing" | "splitting";
+  progress: number | null;
+  ready?: number;
+  total?: number;
+  fromCache?: number;
+};
 
 type SplitWorkerMessage =
   | SplitProgress
@@ -18,6 +24,7 @@ function runWorker(
   right: Float32Array<ArrayBuffer>,
   signal: AbortSignal,
   onProgress: (progress: SplitProgress) => void,
+  refreshNetwork = false,
 ): Promise<{ vocals: ArrayBuffer; instrumental: ArrayBuffer }> {
   signal.throwIfAborted();
   return new Promise((resolve, reject) => {
@@ -56,13 +63,13 @@ function runWorker(
       } else if (data.stage === "error") {
         finish();
         reject(data.reason === "model" ? new ModelUnavailable() : new Error("Audio separation failed"));
-      } else if (data.stage === "loading" || data.stage === "splitting") {
+      } else if (data.stage === "loading" || data.stage === "initializing" || data.stage === "splitting") {
         onProgress(data);
       }
     };
 
     try {
-      worker.postMessage({ left, right, sampleRate: SAMPLE_RATE }, [left.buffer, right.buffer]);
+      worker.postMessage({ left, right, sampleRate: SAMPLE_RATE, refreshNetwork }, [left.buffer, right.buffer]);
     } catch (error) {
       finish();
       reject(error);
@@ -74,6 +81,7 @@ export async function splitSong(
   file: File,
   signal: AbortSignal,
   onProgress: (progress: SplitProgress) => void,
+  refreshNetwork = false,
 ) {
   const bytes = await file.arrayBuffer();
   signal.throwIfAborted();
@@ -90,7 +98,7 @@ export async function splitSong(
   if (audio.duration > MAX_SECONDS || audio.numberOfChannels > 2) throw new UnsupportedLength();
   const left = new Float32Array(audio.getChannelData(0));
   const right = new Float32Array(audio.getChannelData(audio.numberOfChannels === 1 ? 0 : 1));
-  const result = await runWorker(left, right, signal, onProgress);
+  const result = await runWorker(left, right, signal, onProgress, refreshNetwork);
   return { ...result, original: audio };
 }
 

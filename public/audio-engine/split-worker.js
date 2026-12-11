@@ -10,40 +10,98 @@ function allocate(engine, bytes, pointers) {
   return address;
 }
 
-async function loadModel() {
-  const model = new Uint8Array(MODEL_BYTES);
-  const bundled = typeof BUNDLED_MODEL_PART_SIZE !== "undefined";
-  const chunkSize = bundled ? BUNDLED_MODEL_PART_SIZE : MODEL_BYTES;
-  const signal = AbortSignal.timeout(15 * 60 * 1000);
-  let received = 0;
+async function checksum(bytes) {
+  const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+  return Array.from(hash, byte => byte.toString(16).padStart(2, "0")).join("");
+}
+
+async function readBytes(response, size, progress) {
+  if (!response?.ok || !response.body) throw new Error("Model unavailable");
+  const bytes = new Uint8Array(size);
+  const reader = response.body.getReader();
+  let offset = 0;
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    if (offset + value.length > size) throw new Error("Model length mismatch");
+    bytes.set(value, offset);
+    offset += value.length;
+    progress(offset);
+  }
+  if (offset !== size) throw new Error("Model download incomplete");
+  return bytes;
+}
+
+async function loadModel(refreshNetwork) {
+  const packed = typeof PACKED_MODEL !== "undefined";
+  if (packed && typeof DecompressionStream !== "function") importScripts("./fflate-0.8.3.js");
+  const parts = packed ? PACKED_MODEL : [{ offset: 0, length: MODEL_BYTES, bytes: MODEL_BYTES, hash: MODEL_SHA256 }];
+  const total = parts.reduce((sum, part) => sum + part.bytes, 0);
+  const loaded = parts.map(() => 0);
+  const saved = parts.map(() => false);
   let lastStep = -1;
-  async function readPart(offset) {
-    const expected = Math.min(chunkSize, MODEL_BYTES - offset);
-    const url = bundled ? "./weights-" + MODEL_SHA256.slice(0, 12) + "/" + offset + ".bin" : MODEL_URL;
-    const response = await fetch(url, { cache: "force-cache", credentials: "omit", referrerPolicy: "no-referrer", signal });
-    if (!response.ok || !response.body) throw new Error("Audio model could not be downloaded");
-    const reader = response.body.getReader();
-    let size = 0;
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      if (size + value.length > expected) throw new Error("Audio model has the wrong size");
-      model.set(value, offset + size);
-      size += value.length;
-      received += value.length;
-      const progress = received / MODEL_BYTES;
-      const step = Math.floor(progress * 20);
-      if (step !== lastStep) {
-        self.postMessage({ stage: "loading", progress });
-        lastStep = step;
+  const model = packed ? new Uint8Array(MODEL_BYTES) : null;
+  const signal = AbortSignal.timeout(15 * 60 * 1000);
+  let cache;
+  try { cache = await caches.open("trackvocal-weights-v1"); } catch { /* Optional storage. */ }
+
+  function report(index, size) {
+    loaded[index] = size;
+    const ready = loaded.reduce((sum, value) => sum + value, 0);
+    const step = Math.floor(100 * ready / total);
+    if (step === lastStep) return;
+    lastStep = step;
+    const fromCache = loaded.reduce((sum, value, i) => sum + (saved[i] ? value : 0), 0);
+    self.postMessage({ stage: "loading", progress: ready / total, ready, total, fromCache });
+  }
+
+  async function loadPart(index) {
+    const part = parts[index];
+    const key = new URL("/audio-engine/model-cache/" + part.hash, self.location.origin).href;
+    const url = packed ? "./weights-" + part.hash.slice(0, 12) + "/" + part.offset + ".bin" : MODEL_URL;
+    const stored = await cache?.match(key).catch(() => undefined);
+    let bytes;
+    if (stored) {
+      try {
+        saved[index] = true;
+        const candidate = await readBytes(stored, part.bytes, size => report(index, size));
+        if (await checksum(candidate) === part.hash) bytes = candidate;
+      } catch { /* A truncated cached response is recoverable. */ }
+      if (!bytes) {
+        saved[index] = false;
+        report(index, 0);
+        await cache.delete(key).catch(() => {});
       }
     }
-    if (size !== expected) throw new Error("Audio model is incomplete");
+    if (!bytes) {
+      const response = await fetch(url, {
+        cache: stored || refreshNetwork ? "reload" : "force-cache", credentials: "omit", referrerPolicy: "no-referrer", signal,
+      });
+      bytes = await readBytes(response, part.bytes, size => report(index, size));
+      if (await checksum(bytes) !== part.hash) throw new Error("Model checksum mismatch");
+      try { await cache?.put(key, new Response(bytes)); } catch { /* Quota or private mode. */ }
+    }
+    if (!packed) return bytes;
+    let lanes;
+    if (typeof DecompressionStream === "function") {
+      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+      lanes = await readBytes(new Response(stream), part.length, () => {});
+    } else {
+      lanes = self.fflate.gunzipSync(bytes);
+      if (lanes.length !== part.length) throw new Error("Model length mismatch");
+    }
+    const high = Math.ceil(part.length / 2);
+    for (let i = 0; i < part.length; i++) model[part.offset + i] = lanes[(i >>> 1) + (i % 2 ? high : 0)];
   }
-  await Promise.all(Array.from({ length: Math.ceil(MODEL_BYTES / chunkSize) }, (_, i) => readPart(i * chunkSize)));
-  const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", model));
-  const hex = Array.from(hash, (byte) => byte.toString(16).padStart(2, "0")).join("");
-  if (hex !== MODEL_SHA256) throw new Error("Audio model failed its checksum");
+
+  if (!packed) return loadPart(0);
+  let next = 0;
+  async function consume() {
+    while (next < parts.length) await loadPart(next++);
+  }
+  // Limit concurrent connections and in-flight decompression buffers.
+  await Promise.all(Array.from({ length: Math.min(3, parts.length) }, consume));
+  if (await checksum(model) !== MODEL_SHA256) throw new Error("Reassembled model checksum mismatch");
   return model;
 }
 
@@ -121,18 +179,19 @@ function separate(engine, left, right, sampleRate) {
   }
 }
 
-self.onmessage = async ({ data: { left, right, sampleRate } }) => {
+self.onmessage = async ({ data: { left, right, sampleRate, refreshNetwork } }) => {
   try {
     self.postMessage({ stage: "loading", progress: null });
     importScripts("./demucs_free.js");
     const engine = await libdemucs({ print() {} });
     let model;
     try {
-      model = await loadModel();
+      model = await loadModel(refreshNetwork);
     } catch {
       self.postMessage({ stage: "error", reason: "model" });
       return;
     }
+    self.postMessage({ stage: "initializing", progress: null });
     prepareEngine(engine, model);
     model = null;
 

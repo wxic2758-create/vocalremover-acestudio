@@ -2,7 +2,7 @@
   "title": "TrackVocal | Vocal Remover & Acapella Extractor",
   "description": "Remove or isolate vocals from an MP3 or PCM WAV on your device. Compare the original with both separated tracks and download stereo WAV files.",
   "h1": "Vocal separation studio",
-  "heroText": "Turn a finished mix into a vocal take and a backing track. Listen side by side, then take either track with you.",
+  "heroText": "Separate vocals and backing, compare the mix and export both tracks.",
   "ctas": [
     {
       "label": "Split a song",

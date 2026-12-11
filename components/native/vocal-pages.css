@@ -96,13 +96,13 @@
 }
 
 /* The studio uses warm paper around a low-glare listening surface. */
-.studio-shell { background: #eeeae0; color: #202b27; padding-block: clamp(1.8rem,5vw,4.2rem); }
-.studio-intro { display:grid; grid-template-columns:minmax(0,1fr) minmax(10rem,29%); align-items:center; gap:clamp(1rem,4vw,4rem); margin-bottom:clamp(1.4rem,4vw,3rem); }
-.studio-intro h1 { font: 600 clamp(3.35rem,7.1vw,6.4rem)/.94 Georgia,serif; letter-spacing:-.065em; max-width:15ch; margin:0; }
-.studio-intro p { margin:1.1rem 0 0; max-width:50ch; color:#46534d; font-size:clamp(1rem,1.6vw,1.15rem); line-height:1.5; }
+.studio-shell { background: #eeeae0; color: #202b27; padding-block: clamp(1rem,2.3vw,2rem); }
+.studio-intro { display:grid; grid-template-columns:minmax(0,1fr) minmax(7rem,19%); align-items:center; gap:clamp(1rem,4vw,4rem); margin-bottom:clamp(1rem,1.8vw,1.6rem); }
+.studio-intro h1 { font: 600 clamp(2.25rem,4.4vw,4.2rem)/1 Georgia,serif; letter-spacing:-.065em; margin:0; }
+.studio-intro p { margin:.55rem 0 0; max-width:64ch; color:#46534d; font-size:clamp(1rem,1.6vw,1.15rem); line-height:1.5; }
 .studio-intro picture { display:block; overflow:hidden; border-radius:48% 48% 5px 5px; background:#374d44; }
-.studio-intro img { display:block; width:100%; height:clamp(145px,16vw,215px); object-fit:cover; filter:grayscale(.85); mix-blend-mode:luminosity; }
-.studio-panel { background:#182a25; color:#f9faf1; border-radius:18px; padding:clamp(18px,3.4vw,42px); box-shadow:0 12px 25px -20px #152c25; scroll-margin-top:1rem; }
+.studio-intro img { display:block; width:100%; height:clamp(90px,8vw,120px); object-fit:cover; filter:grayscale(.85); mix-blend-mode:luminosity; }
+.studio-panel { background:#182a25; color:#f9faf1; border-radius:18px; padding:clamp(16px,2.4vw,30px); box-shadow:0 12px 25px -20px #152c25; scroll-margin-top:1rem; }
 .studio-panel h2 { color:inherit; font:600 clamp(1.3rem,2.3vw,1.8rem)/1.2 system-ui,sans-serif; letter-spacing:-.045em; margin:0; }
 .studio-panel button,.studio-mode span,.mix-strip a { font:600 .92rem/1.2 system-ui,sans-serif; min-height:44px; border-radius:6px; padding:.7rem 1rem; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
 .studio-panel button,.mix-strip a { background:#324740; color:#f8faef; border:1px solid #61736c; text-decoration:none; }
@@ -112,7 +112,7 @@
 .studio-mode fieldset { margin:0; padding:3px; border:1px solid #53665e; border-radius:8px; display:flex; }
 .studio-mode input,.studio-file { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
 .studio-mode input:checked + span,.studio-panel button[aria-pressed=true] { background:#d4e7d6; color:#20392e; }
-.studio-drop { margin-block:1.45rem; display:flex; gap:1rem; align-items:center; padding:clamp(1.1rem,3.5vw,2.6rem); border:1px dashed #849c90; background:#223b32; border-radius:10px; }
+.studio-drop { margin-block:.95rem; display:flex; gap:1rem; align-items:center; padding:clamp(.85rem,2.2vw,1.55rem); border:1px dashed #849c90; background:#223b32; border-radius:10px; }
 .studio-drop.over { background:#345343; border-color:#e5cc79; }
 .source-icon { flex:none; width:50px; height:54px; display:grid; place-items:center; border:1px solid #8ba592; border-radius:10px; color:#d6e9d6; font:2rem Georgia,serif; }
 .source-name { min-width:0; flex:1; }
@@ -142,6 +142,8 @@
   .studio-intro picture { display:none; }
   .studio-drop { flex-wrap:wrap; }
   .studio-pick { width:100%; }
+  .studio-intro h1 { font-size:clamp(1.9rem,8vw,2.7rem); }
+  .studio-preview-account { flex-basis:100%; text-align:end; }
   .mix-strip { grid-template-columns:minmax(0,1fr) auto; gap:.5rem; }
   .studio-mode fieldset,.studio-mode label,.studio-mode span { flex:1; text-align:center; }
   .studio-mode fieldset { flex-basis:100%; }
@@ -150,3 +152,6 @@
   .vocal-account { max-width:100%; }
   .vocal-account-sign-in { white-space:normal; }
 }
+
+.studio-preview-account { color:#4a5b52; font-size:.82rem; margin-inline-start:auto; }
+.studio-bytes { display:block; margin-block:.35rem; font-variant-numeric:tabular-nums; }

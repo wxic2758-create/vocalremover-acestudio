@@ -2,8 +2,9 @@ import type { ReactNode } from "react";
 import { Cards, Closing, Container, Points, Section } from "../Layout";
 import { resolveHref, type PageContent, type PageImage, type PageSection } from "../../lib/content";
 import { imageDerivatives } from "../../lib/images";
-import { normalizeRoutePath, type SiteConfig } from "../../lib/site-config";
+import { isPreviewDeployment, normalizeRoutePath, type SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
+import { PreviewSignInNotice } from "./StudioNotices";
 import { SongSplitter } from "./SongSplitter";
 import { AccountArea } from "../AccountArea";
 import type { NativeRouteProps } from "./registry";
@@ -43,7 +44,9 @@ function PageChrome({ config, pathname, children }: {
               </a>
             ))}
           </nav>
-          <AccountArea t={t} />
+          {isPreviewDeployment() && process.env.NEXT_PUBLIC_STUDIO_PREVIEW === "1" ? (
+            <PreviewSignInNotice />
+          ) : <AccountArea t={t} />}
         </Container>
       </header>
       <main id="main-content" tabIndex={-1}>{children}</main>

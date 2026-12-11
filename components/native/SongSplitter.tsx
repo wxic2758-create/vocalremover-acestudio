@@ -1,26 +1,33 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import type { UiStrings } from "../../lib/ui-strings";
+import { useStudioNotices } from "./StudioNotices";
+import { formatMessage, formatNumber, type UiStrings } from "../../lib/ui-strings";
 import {
   acceptsSong,
   MAX_BYTES,
   ModelUnavailable,
+  type SplitProgress,
   splitSong,
   UnreadableSong,
   UnsupportedLength,
 } from "../../lib/split-song";
 import { StemMixer, type Mix, type Stem } from "./StemMixer";
 
-type Phase = "example" | "idle" | "reading" | "loading" | "splitting" | "success" | "error";
+type Phase = "example" | "idle" | "reading" | "loading" | "initializing" | "splitting" | "success" | "error";
 function release(mix: Mix | null) {
   if (mix) Object.values(mix.urls).forEach((url) => URL.revokeObjectURL(url));
 }
 
 export function SongSplitter({ t }: { t: UiStrings }) {
+  const { locale, messages, dir } = useStudioNotices();
+  const megabytes = (bytes: number) => formatNumber(bytes / 1e6, locale, {
+    style: "unit", unit: "megabyte", maximumFractionDigits: 1,
+  });
   const [file, setFile] = useState<File | null>(null);
   const [phase, setPhase] = useState<Phase>("idle");
   const [progress, setProgress] = useState<number | null>(null);
+  const [transfer, setTransfer] = useState<SplitProgress | null>(null);
   const [detail, setDetail] = useState("");
   const [mix, setMix] = useState<Mix | null>(null);
   const [primary, setPrimary] = useState<Stem>("instrumental");
@@ -28,7 +35,7 @@ export function SongSplitter({ t }: { t: UiStrings }) {
   const picker = useRef<HTMLInputElement>(null);
   const task = useRef<AbortController | null>(null);
   const currentMix = useRef<Mix | null>(null);
-  const busy = phase === "example" || phase === "reading" || phase === "loading" || phase === "splitting";
+  const busy = phase === "example" || phase === "reading" || phase === "loading" || phase === "initializing" || phase === "splitting";
   useEffect(
     () => () => {
       task.current?.abort();
@@ -100,6 +107,7 @@ export function SongSplitter({ t }: { t: UiStrings }) {
     task.current = controller;
     setDetail("");
     setProgress(null);
+    setTransfer(null);
     setPhase("reading");
     window.dispatchEvent(new CustomEvent("trackvocal-usage", { detail: "task_start" }));
     try {
@@ -107,8 +115,9 @@ export function SongSplitter({ t }: { t: UiStrings }) {
         if (!controller.signal.aborted) {
           setPhase(message.stage);
           setProgress(message.progress);
+          setTransfer(message.stage === "loading" ? message : null);
         }
-      });
+      }, phase === "error");
       controller.signal.throwIfAborted();
       const decoder = new OfflineAudioContext(2, 1, 44100);
       const vocalBlob = new Blob([result.vocals], { type: "audio/wav" });
@@ -150,6 +159,7 @@ export function SongSplitter({ t }: { t: UiStrings }) {
         ? t.songRead
         : phase === "loading"
           ? "Loading separation model"
+          : phase === "initializing" ? messages.modelInitializing
           : phase === "splitting"
             ? "Separating on this device. Keep this tab open."
             : detail;
@@ -237,7 +247,7 @@ export function SongSplitter({ t }: { t: UiStrings }) {
             <p>
               Local processing · Mono or stereo
               <br />
-              <small>First use downloads an 84 MB model. Your audio stays on this device.</small>
+              <small lang={locale} dir={dir}>{messages.modelFirstUse}</small>
             </p>
             {!file && !busy && (
               <button type="button" onClick={() => void loadExample()}>
@@ -272,10 +282,16 @@ export function SongSplitter({ t }: { t: UiStrings }) {
       </form>
       <div data-tool-output="" data-state={phase}>
         {status && (
-          <p role={phase === "error" ? "alert" : "status"}>
+          <p lang={phase === "initializing" ? locale : undefined} dir={phase === "initializing" ? dir : undefined} role={phase === "error" ? "alert" : "status"}>
             {status}
             {busy && progress !== null ? " · " + Math.floor(progress * 100) + "%" : ""}
           </p>
+        )}
+        {phase === "loading" && transfer?.total && (
+          <small className="studio-bytes" lang={locale} dir={dir}>
+            {formatMessage(messages.modelReadyBytes, { ready: megabytes(transfer.ready ?? 0), total: megabytes(transfer.total) })}
+            {transfer.fromCache ? " · " + formatMessage(messages.modelCachedBytes, { size: megabytes(transfer.fromCache) }) : ""}
+          </small>
         )}
         {busy && <progress max={1} value={progress ?? undefined} aria-label={status} />}
         {mix && (

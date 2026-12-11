@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import ts from "typescript";
 
 const codes = "en ar ca cs da de el es-ES es-MX fi fr-FR fr-CA he hi hr hu id it ja ko ms nl no pl pt-BR pt-PT ro ru sk sv th tr uk vi zh-CN zh-TW".toLowerCase().split(" ");
-const authKeys = "analyticsConsent authSignIn authUnavailable authAccount authSignOut authCancelled authError".split(" ");
+const requiredKeys = "analyticsConsent authSignIn authUnavailable authAccount authSignOut authCancelled authError previewSignIn modelFirstUse modelInitializing modelReadyBytes modelCachedBytes".split(" ");
 const source = ts.createSourceFile("lib/ui-strings.ts", readFileSync("lib/ui-strings.ts", "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
 
 function properties(object) {
@@ -34,9 +34,9 @@ for (const code of codes) if (!found.includes(code)) throw new Error(`Missing lo
 for (const code of found) if (!codes.includes(code)) throw new Error(`Unexpected locale: ${code}`);
 for (const code of codes) {
   const dictionary = code === "en" ? primary : properties(translations.get(code));
-  for (const key of authKeys) {
+  for (const key of requiredKeys) {
     const value = dictionary.get(key);
     if (!value || !ts.isStringLiteralLike(value) || !value.text.trim()) throw new Error(`Missing ${code}.${key}`);
   }
 }
-console.log(`Auth copy: ${codes.length} locales, ${authKeys.length} complete keys each`);
+console.log(`Account and model copy: ${codes.length} locales, ${requiredKeys.length} complete keys each`);
