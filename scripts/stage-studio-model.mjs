@@ -1,4 +1,4 @@
-// Include the pinned weights in an isolated preview's static assets.
+// Include the pinned weights in the static assets for preview or production.
 // Pass a previously verified model path to avoid downloading it again.
 import { gzipSync } from "node:zlib";
 import { createHash } from "node:crypto";
@@ -13,8 +13,9 @@ const constant = name => {
 const digest = constant("MODEL_SHA256");
 const url = constant("MODEL_URL");
 let bytes;
-if (process.argv[2]) {
-  bytes = await readFile(process.argv[2]);
+const localModel = process.argv[2] || process.env.TRACKVOCAL_MODEL_FILE;
+if (localModel) {
+  bytes = await readFile(localModel);
 } else {
   const response = await fetch(url, { signal: AbortSignal.timeout(900000) });
   if (!response.ok) throw new Error("Model download returned " + response.status);

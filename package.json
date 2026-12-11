@@ -11,11 +11,12 @@
     "prebuild": "node scripts/copy-pdf-assets.mjs && node scripts/prepare-media-assets.mjs && node scripts/optimize-images.mjs && node scripts/emit-static-assets.mjs",
     "build": "next build",
     "postbuild": "node scripts/flatten-rsc-payloads.mjs && node scripts/generate-csp-manifest.mjs",
-    "deploy": "opennextjs-cloudflare build && wrangler deploy",
+    "deploy": "npm run build:production && wrangler deploy --env production --keep-vars",
     "cf-build": "opennextjs-cloudflare build",
     "cf-preview": "opennextjs-cloudflare preview",
     "test:auth": "node --test tests/auth.test.mjs",
-    "check:auth-locales": "node scripts/check-auth-locales.mjs"
+    "check:auth-locales": "node scripts/check-auth-locales.mjs",
+    "build:production": "NEXT_PUBLIC_BUILD_ENV=production NEXT_PUBLIC_STUDIO_PREVIEW=0 NEXT_PUBLIC_SITE_URL=https://trackvocal.com npm run build && node scripts/stage-studio-model.mjs"
   },
   "dependencies": {
     "@opennextjs/cloudflare": "1.20.16",
