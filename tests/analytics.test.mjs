@@ -10,7 +10,7 @@ function visit(path = "/", options = {}) {
   const document = {
     currentScript: { dataset: { ga4: "G-TEST", clarity: "testing" } },
     cookie: options.cookie || "", referrer: options.referrer || "",
-    createElement: () => ({ sandbox: { add() {} }, contentWindow: {} }),
+    createElement: () => ({ sandbox: { add() {} }, setAttribute() {}, contentWindow: {} }),
     documentElement: { append: node => nodes.push(node) }, head: { append: node => nodes.push(node) },
   };
   vm.runInNewContext(script, {
@@ -38,10 +38,11 @@ test("only allowlisted core events enter the frame and only public terms loads C
   const sent = [];
   nodes[0].contentWindow.postMessage = value => sent.push(value);
   handlers["trackvocal-usage"]({ detail: "task_start" });
-  handlers.message({ source: nodes[0].contentWindow, data: "ready" });
+  handlers.message({ source: nodes[0].contentWindow, origin: new URL(nodes[0].src).origin, data: "ready" });
   for (const detail of ["task_complete", { filename: "private.wav" }, "private@example.test", "export"]) {
     handlers["trackvocal-usage"]({ detail });
   }
+  assert.equal(sent.shift().path, "/");
   assert.deepEqual(sent, ["task_start", "task_complete", "export"]);
   assert.equal(visit("/terms/", { preference: "allow" }).nodes[1].src, "https://www.clarity.ms/tag/testing");
 });

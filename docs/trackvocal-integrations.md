@@ -15,7 +15,7 @@ The only authorized Google callback is `https://trackvocal.com/api/auth/google/c
 
 ## Optional analytics
 
-The privacy page stores the visitor’s opt-in on this device. Analytics defaults to off. The production bootstrap checks the canonical host, public route, query, fragment, referrer, session hint and browser privacy signals before loading either provider. GA4 runs inside an opaque sandbox. Its message interface accepts three fixed event names for separation start, completion and export. Microsoft Clarity runs only on the static terms page and receives denied storage signals. The contact, privacy and authentication routes do not load the bootstrap.
+The privacy page stores the visitor’s opt-in on this device. Analytics defaults to off. The production bootstrap checks the canonical host, public route, query, fragment, referrer, session hint and browser privacy signals before loading either provider. GA4 runs in a sandboxed frame on the existing Worker’s separate origin. Its message interface accepts three fixed event names for separation start, completion and export. Microsoft Clarity runs only on the static terms page and receives denied storage signals. The contact, privacy and authentication routes do not load the bootstrap.
 
 Use the TrackVocal IDs in the site configuration. Check them against the official provider dashboards and the project-specific Shipsite analytics record. Record provider requests and dashboard receipt separately during release verification.
 

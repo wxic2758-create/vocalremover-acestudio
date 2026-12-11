@@ -18,21 +18,22 @@
   const queue = [];
   let ready = false;
   if (/^G-[A-Z0-9]+$/.test(ga4 || "")) {
-    // Opaque sandbox: the vendor cannot read the parent DOM, files, cookies or storage.
+    const frameOrigin = "https://shipsite-site-prj-7b4de2fe-73d-vocalremover-ac.wxic2758.workers.dev";
     frame = document.createElement("iframe");
     frame.hidden = true;
-    frame.sandbox.add("allow-scripts");
+    frame.sandbox.add("allow-scripts", "allow-same-origin");
+    frame.setAttribute("credentialless", "");
     frame.referrerPolicy = "no-referrer";
-    frame.srcdoc = '<meta name="referrer" content="no-referrer"><script src="' + origin +
-      '/analytics-frame.js" data-id="' + ga4 + '" data-path="' + location.pathname + '"></script>';
+    frame.src = frameOrigin + "/usage-frame";
     window.addEventListener("message", e => {
-      if (!allowed() || e.source !== frame.contentWindow || e.data !== "ready") return;
+      if (!allowed() || e.origin !== frameOrigin || e.source !== frame.contentWindow || ready || e.data !== "ready") return;
       ready = true;
-      for (const name of queue.splice(0)) frame.contentWindow.postMessage(name, "*");
+      frame.contentWindow.postMessage({ path: location.pathname, id: ga4 }, frameOrigin);
+      for (const name of queue.splice(0)) frame.contentWindow.postMessage(name, frameOrigin);
     });
     window.addEventListener("trackvocal-usage", e => {
       if (!allowed() || !["task_start", "task_complete", "export"].includes(e.detail)) return;
-      if (ready) frame.contentWindow.postMessage(e.detail, "*");
+      if (ready) frame.contentWindow.postMessage(e.detail, frameOrigin);
       else queue.push(e.detail);
     });
     document.documentElement.append(frame);
