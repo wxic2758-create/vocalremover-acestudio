@@ -2,14 +2,14 @@
 
 import { useRef, useState, type FormEvent } from 'react';
 
-export default function ContactForm() {
+export default function ContactForm({ preview = false }: { preview?: boolean }) {
   const [sending, setSending] = useState(false);
   const [notice, setNotice] = useState('');
   const attempt = useRef({ body: '', key: '' });
   const pending = useRef(false);
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (pending.current) return;
+    if (preview || pending.current) return;
     const form = e.currentTarget;
     const body = JSON.stringify(Object.fromEntries(new FormData(form)));
     pending.current = true;
@@ -30,7 +30,7 @@ export default function ContactForm() {
     <label>Reply email<input type="email" name="email" autoComplete="email" required maxLength={254} readOnly={sending} style={field} /></label>
     <label>Subject (optional)<input name="subject" maxLength={120} readOnly={sending} style={field} /></label>
     <label>Message<textarea name="message" required maxLength={4000} rows={5} readOnly={sending} style={field} /></label>
-    <button type="submit" disabled={sending} style={{ justifySelf: 'start', padding: '.7rem 1.25rem', background: '#184d43', color: 'white', border: 0, font: 'inherit', cursor: 'pointer' }}>{sending ? 'Sending…' : 'Send message'}</button>
+    <button type="submit" disabled={sending || preview} style={{ justifySelf: 'start', padding: '.7rem 1.25rem', background: '#184d43', color: 'white', border: 0, font: 'inherit', cursor: 'pointer' }}>{sending ? 'Sending…' : 'Send message'}</button>
     <p role="status">{notice}</p>
   </form>;
 }

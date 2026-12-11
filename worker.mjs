@@ -107,7 +107,10 @@ export function permanentRedirectStatus(status) {
 //   a year, on a 304 too, since a revalidation answer replaces the cached
 //   headers.
 export function cacheControlFor(pathname, status) {
-  return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
+  if (status !== 200 && status !== 304) return null;
+  const immutable = pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")
+    || /^\/audio-engine\/weights-[0-9a-f]{12}\/\d+\.bin$/.test(pathname);
+  return immutable ? "public, max-age=31536000, immutable" : null;
 }
 
 import { contact } from './backend/contact.mjs';
@@ -159,7 +162,7 @@ export default {
     // names an honest type and the 404 stays diagnosable as a 404.
     if (!headers.has("Content-Type")) headers.set("Content-Type", "text/plain; charset=utf-8");
     const preview = env.SHIPSITE_ENVIRONMENT === "preview";
-    if (refundAlias && preview) headers.set("X-Robots-Tag", "noindex, nofollow");
+    if (preview) headers.set("X-Robots-Tag", "noindex, nofollow");
     headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com ${usageOrigin}/usage-frame; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");

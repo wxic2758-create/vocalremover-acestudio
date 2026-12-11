@@ -1,7 +1,7 @@
 {
-  "title": "Vocalremover Acestudio | Separate Vocals and Instrumental",
+  "title": "TrackVocal | Separate Vocals and Instrumental",
   "description": "Split a song into vocals and instrumental on your device. Listen to both tracks and download full WAV files without signing in.",
-  "brandName": "Vocalremover Acestudio",
+  "brandName": "TrackVocal",
   "domain": "trackvocal.com",
   "language": "en",
   "analyticsTags": {
@@ -13,11 +13,11 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Vocalremover Acestudio | Free Vocal Remover — vocalremover、acestudio",
-      "description": "Vocalremover Acestudio splits songs into vocals and instrumental. Preview and download both full WAV tracks free on your device.",
+      "title": "Vocal Remover | Separate Vocals and Backing | TrackVocal",
+      "description": "Remove or isolate vocals from an MP3 or PCM WAV on your device. Compare the original with both separated tracks and download stereo WAV files.",
       "index": true,
       "canonical": "/",
-      "navLabel": "Split a song",
+      "navLabel": "Studio",
       "role": "home",
       "routeArchetype": "home_tool",
       "indexPolicy": "index",
@@ -46,13 +46,37 @@
       "copyContractRef": "copy:539026f7925f2078000632513fad9d177efe5b2f8ca2d0256ce0a37797ea72a5",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-06"
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/karaoke-maker/",
+      "contentKey": "karaoke-maker",
+      "title": "Karaoke Maker | Prepare a Rehearsal Backing Track | TrackVocal",
+      "description": "Practice with the backing track, bring the singer in as a quiet guide and download the instrumental WAV.",
+      "index": true,
+      "canonical": "/karaoke-maker/",
+      "navLabel": "Karaoke Maker",
+      "role": "tool",
+      "routeArchetype": "tool",
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/acapella-extractor/",
+      "contentKey": "acapella-extractor",
+      "title": "Acapella Extractor | Isolate a Vocal Track | TrackVocal",
+      "description": "Hear the voice on its own. Compare phrasing with the original recording and export the vocal as a stereo WAV.",
+      "index": true,
+      "canonical": "/acapella-extractor/",
+      "navLabel": "Acapella Extractor",
+      "role": "tool",
+      "routeArchetype": "tool",
+      "lastModified": "2026-12-11"
     },
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "Vocalremover Acestudio | Pricing for Vocal Remover Plans",
-      "description": "Compare Free, Rehearsal and Setlist for song splitting. See monthly and yearly prices, cloud allowances and file limits.",
+      "title": "TrackVocal | Pricing for Vocal Remover Plans",
+      "description": "Use local vocal separation free. Review the planned Rehearsal and Setlist options and their proposed cloud limits.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -75,12 +99,12 @@
       "copyContractRef": "copy:668a1de511ed0f311ea77a542caf9ff0d836e85dbab48e1edadb8699abaa8549",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-06"
+      "lastModified": "2026-12-11"
     },
     {
       "path": "/about/",
       "contentKey": "about",
-      "title": "About This Vocal Remover | Vocalremover Acestudio",
+      "title": "About This Vocal Remover | TrackVocal",
       "description": "See how song separation works and how to check a result before using it for rehearsal.",
       "index": false,
       "canonical": "/about/",
@@ -103,12 +127,12 @@
       "copyContractRef": "copy:11fee0ae5fae05a9c8d197c3f96d96660b9a4f24240a3dcfbefe0b825c17af22",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-06"
+      "lastModified": "2026-12-11"
     },
     {
       "path": "/contact/",
       "contentKey": "contact",
-      "title": "Vocalremover Acestudio | Vocal Remover Support",
+      "title": "TrackVocal | Vocal Remover Support",
       "description": "Use the support form for a split that went wrong, a billing question or a privacy request.",
       "index": false,
       "canonical": "/contact/",
@@ -131,13 +155,13 @@
       "copyContractRef": "copy:1aaeab1b1cd6c1f043f06268a93f8bb6b1cc4f5d48f96087b44ae9e83f9c4df0",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-06"
+      "lastModified": "2026-12-11"
     },
     {
       "path": "/privacy/",
       "contentKey": "privacy",
-      "title": "Vocalremover Acestudio | Vocal Remover Privacy Policy",
-      "description": "Find out when a song stays on your device, when it is sent to the server and how to make a privacy request.",
+      "title": "Privacy Policy — TrackVocal",
+      "description": "Privacy Policy for TrackVocal: data practices, commitments, and how to reach the operator.",
       "index": false,
       "canonical": "/privacy/",
       "navLabel": "Privacy",
@@ -159,12 +183,12 @@
       "copyContractRef": "copy:f8544b8562015c9c3cd8bdae183cb14c3dc2b4ec3a1432fd066d40ba1c2600a0",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-06"
+      "lastModified": "2026-12-11"
     },
     {
       "path": "/terms/",
       "contentKey": "terms",
-      "title": "Vocalremover Acestudio | Vocal Remover Terms of Use",
+      "title": "TrackVocal | Vocal Remover Terms of Use",
       "description": "Read the terms for separating songs you have permission to use and for buying cloud audio minutes.",
       "index": false,
       "canonical": "/terms/",
@@ -192,11 +216,11 @@
     {
       "path": "/refund/",
       "contentKey": "refund",
-      "title": "Vocalremover Acestudio | Refund Requests",
+      "title": "TrackVocal | Refund Requests",
       "description": "Find out how to ask for a review of a paid plan charge and what details to provide.",
       "index": false,
       "canonical": "/refund/",
-      "navLabel": "Vocalremover Acestudio | Refund Requests",
+      "navLabel": "TrackVocal | Refund Requests",
       "routeArchetype": "legal",
       "indexPolicy": "noindex",
       "routeCompositionRequired": true,
@@ -219,8 +243,8 @@
   ],
   "nav": [
     {
-      "label": "Split a song",
-      "href": "/"
+      "label": "Audio tools",
+      "href": "/#audio-tools"
     },
     {
       "label": "Pricing",
@@ -865,8 +889,16 @@
       "title": "Practice",
       "links": [
         {
-          "label": "Split a song",
+          "label": "Vocal Remover",
           "href": "/"
+        },
+        {
+          "label": "Acapella Extractor",
+          "href": "/acapella-extractor/"
+        },
+        {
+          "label": "Karaoke Maker",
+          "href": "/karaoke-maker/"
         },
         {
           "label": "Pricing",

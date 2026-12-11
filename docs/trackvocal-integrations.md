@@ -1,6 +1,6 @@
 # TrackVocal integrations
 
-This site is a static Next export in `dist/`, served by the existing Cloudflare Worker in `worker.mjs`. The production Worker is `shipsite-site-prj-7b4de2fe-73d-vocalremover-ac`; its D1 binding is `DB`. The `npm run deploy` script targets an older OpenNext path and is not the release command for this static export.
+This site is a static Next export in `dist/`, served by the existing Cloudflare Worker in `worker.mjs`. The production Worker is `shipsite-site-prj-7b4de2fe-73d-vocalremover-ac`; its D1 binding is `DB`. The production build is `npm run build:production`. It exports indexable HTML, keeps production authentication and stages the verified model under the production origin.
 
 ## Google sign-in
 
@@ -21,7 +21,7 @@ Use the TrackVocal IDs in the site configuration. Check them against the officia
 
 ## Release sequence
 
-Read the current Worker deployment, production secret names and D1 migration status before deployment. Build with `NEXT_PUBLIC_BUILD_ENV=production npm run build`, deploy the verified merge with `npx wrangler deploy --env production` and retain the prior deployment ID for rollback. On December 11 the production origin and deployment history both reported `24ff0552-ec51-4528-960d-b0f140aa7072`, the Google secrets were bound, and the remote D1 migration registry was current.
+Record the active Worker version from its response header and Cloudflare deployment history, and check secret names, D1 migrations and domain bindings. Run `npm ci` and `npm run build:production`. The build fetches the revision-pinned weights, or reads an existing copy from `TRACKVOCAL_MODEL_FILE`, and rejects a SHA-256 mismatch. It produces six gzip-packed files, the worker manifest with fragment hashes, licenses and a fallback inflater. Keep `dist` intact between dry-run, isolated QA and release. Run `npx wrangler deploy --env production --keep-vars --dry-run`, then `npx wrangler deploy --env production --keep-vars` to publish the checked artifacts. The convenience command `npm run deploy` rebuilds and publishes. Use `npx wrangler rollback <previous-version-id> --env production` to restore the recorded version if necessary. No D1 migration is required for the studio.
 
 Verify opt-in and withdrawal, sensitive-page exclusions, page and core event requests, provider receipt, real Google login and logout, and separation through both WAV exports. For a severe regression restore the recorded pre-release deployment and recheck HTTPS, authentication and separation. Leave the additive auth tables in place.
 

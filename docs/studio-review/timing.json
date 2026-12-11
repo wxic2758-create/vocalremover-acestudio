@@ -1,0 +1,685 @@
+{
+  "browser": "Chrome 158 (headless)",
+  "device": "Apple M4 Pro, 48 GiB, macOS 26.6.2",
+  "description": "Worker marks are milliseconds from worker creation. ready, total and cached are payload bytes. requests lists weights-* resource timing entries only. See performance.md for methodology.",
+  "runs": [
+    {
+      "id": "prod1",
+      "temp": "cold",
+      "totalMs": 412370,
+      "marks": {
+        "bootStart": 295.6,
+        "bootEnd": 626.6,
+        "modelStart": 626.7,
+        "hashStart": 397369.4,
+        "hashEnd": 397435.3,
+        "initStart": 397441.5,
+        "initEnd": 397593.8,
+        "inferStart": 397594.5,
+        "inferEnd": 412341.1
+      },
+      "frames": 220500
+    },
+    {
+      "id": "prod1",
+      "temp": "warm",
+      "error": "Worker returned stage error. Root cause was not recorded."
+    },
+    {
+      "id": "before1",
+      "temp": "cold",
+      "totalMs": 70540,
+      "marks": {
+        "bootStart": 454.2,
+        "bootEnd": 1865.2,
+        "modelStart": 1865.3,
+        "hashStart": 55718,
+        "hashEnd": 55776,
+        "initStart": 55782.5,
+        "initEnd": 55940.6,
+        "inferStart": 55941.3,
+        "inferEnd": 70507.1,
+        "requests": [
+          {
+            "durationMs": 21533.1,
+            "transferSize": 16777516
+          },
+          {
+            "durationMs": 27676.9,
+            "transferSize": 16777516
+          },
+          {
+            "durationMs": 37171.6,
+            "transferSize": 16777516
+          },
+          {
+            "durationMs": 33734.5,
+            "transferSize": 108581
+          },
+          {
+            "durationMs": 46382.4,
+            "transferSize": 16777516
+          },
+          {
+            "durationMs": 53832.1,
+            "transferSize": 16777516
+          }
+        ]
+      },
+      "frames": 220500
+    },
+    {
+      "id": "before1",
+      "temp": "warm",
+      "totalMs": 14880,
+      "marks": {
+        "bootStart": 197.4,
+        "bootEnd": 401.8,
+        "modelStart": 401.8,
+        "hashStart": 479.5,
+        "hashEnd": 517.7,
+        "initStart": 523.1,
+        "initEnd": 668.2,
+        "inferStart": 668.6,
+        "inferEnd": 14866.2,
+        "requests": [
+          {
+            "durationMs": 32.3,
+            "transferSize": 0
+          },
+          {
+            "durationMs": 31.7,
+            "transferSize": 0
+          },
+          {
+            "durationMs": 33.8,
+            "transferSize": 0
+          },
+          {
+            "durationMs": 30,
+            "transferSize": 0
+          },
+          {
+            "durationMs": 34.8,
+            "transferSize": 0
+          },
+          {
+            "durationMs": 1.2,
+            "transferSize": 0
+          }
+        ]
+      },
+      "frames": 220500
+    },
+    {
+      "id": "before2",
+      "temp": "cold",
+      "totalMs": 81450,
+      "marks": {
+        "bootStart": 231.8,
+        "bootEnd": 469.6,
+        "modelStart": 469.7,
+        "hashStart": 66534.4,
+        "hashEnd": 66594.9,
+        "initStart": 66601.2,
+        "initEnd": 66750,
+        "inferStart": 66750.5,
+        "inferEnd": 81434.7,
+        "requests": [
+          {
+            "durationMs": 34554.9,
+            "transferSize": 16777516
+          },
+          {
+            "durationMs": 42436.2,
+            "transferSize": 16777516
+          },
+          {
+            "durationMs": 56461,
+            "transferSize": 16777516
+          },
+          {
+            "durationMs": 1684.7,
+            "transferSize": 108581
+          },
+          {
+            "durationMs": 63780.4,
+            "transferSize": 16777516
+          },
+          {
+            "durationMs": 66046,
+            "transferSize": 16777516
+          }
+        ]
+      },
+      "frames": 220500
+    },
+    {
+      "id": "before2",
+      "temp": "warm",
+      "totalMs": 15175,
+      "marks": {
+        "bootStart": 191.1,
+        "bootEnd": 394.4,
+        "modelStart": 394.4,
+        "hashStart": 470.2,
+        "hashEnd": 508.5,
+        "initStart": 514.4,
+        "initEnd": 662.7,
+        "inferStart": 663.1,
+        "inferEnd": 15159.6,
+        "requests": [
+          {
+            "durationMs": 26.5,
+            "transferSize": 0
+          },
+          {
+            "durationMs": 29.7,
+            "transferSize": 0
+          },
+          {
+            "durationMs": 34,
+            "transferSize": 0
+          },
+          {
+            "durationMs": 58.4,
+            "transferSize": 0
+          },
+          {
+            "durationMs": 1.1,
+            "transferSize": 0
+          },
+          {
+            "durationMs": 28.6,
+            "transferSize": 0
+          }
+        ]
+      },
+      "frames": 220500
+    },
+    {
+      "id": "prod2",
+      "temp": "cold",
+      "totalMs": 74461,
+      "marks": {
+        "bootStart": 375.5,
+        "bootEnd": 1925.3,
+        "modelStart": 1925.5,
+        "hashStart": 56665.8,
+        "hashEnd": 56726.7,
+        "initStart": 56736,
+        "initEnd": 56892.7,
+        "inferStart": 56893.6,
+        "inferEnd": 74444.3,
+        "requests": []
+      },
+      "frames": 220500
+    },
+    {
+      "id": "prod2",
+      "temp": "warm",
+      "totalMs": 62939,
+      "marks": {
+        "bootStart": 196.3,
+        "bootEnd": 484.7,
+        "modelStart": 484.7,
+        "hashStart": 46357.3,
+        "hashEnd": 46450,
+        "initStart": 46458.2,
+        "initEnd": 46618,
+        "inferStart": 46618.4,
+        "inferEnd": 62910.3,
+        "requests": []
+      },
+      "frames": 220500
+    },
+    {
+      "id": "after1",
+      "temp": "cold",
+      "totalMs": 68364,
+      "marks": {
+        "bootStart": 219.8,
+        "bootEnd": 1388.8,
+        "modelStart": 1388.9,
+        "hashStart": 52834.3,
+        "hashEnd": 52887.8,
+        "modelReady": 52732.5,
+        "ready": 72689873,
+        "cached": 0,
+        "total": 72689873,
+        "initStart": 52894.8,
+        "initEnd": 53056.2,
+        "inferStart": 53056.6,
+        "inferEnd": 68345.7,
+        "requests": [
+          {
+            "durationMs": 27197.9,
+            "transferSize": 14545125
+          },
+          {
+            "durationMs": 34586,
+            "transferSize": 14592224
+          },
+          {
+            "durationMs": 36919.7,
+            "transferSize": 14527120
+          },
+          {
+            "durationMs": 18785.3,
+            "transferSize": 14474197
+          },
+          {
+            "durationMs": 16561.6,
+            "transferSize": 14458492
+          },
+          {
+            "durationMs": 2506.6,
+            "transferSize": 94515
+          }
+        ]
+      },
+      "frames": 220500
+    },
+    {
+      "id": "after1",
+      "temp": "warm",
+      "totalMs": 16469,
+      "marks": {
+        "bootStart": 202.2,
+        "bootEnd": 476.8,
+        "modelStart": 476.8,
+        "hashStart": 881.8,
+        "hashEnd": 921.6,
+        "modelReady": 749.1,
+        "ready": 72689873,
+        "cached": 72689873,
+        "total": 72689873,
+        "initStart": 927.6,
+        "initEnd": 1076.6,
+        "inferStart": 1077,
+        "inferEnd": 16443.7,
+        "requests": []
+      },
+      "frames": 220500
+    },
+    {
+      "id": "after2",
+      "temp": "cold",
+      "totalMs": 56350,
+      "marks": {
+        "bootStart": 206.1,
+        "bootEnd": 462.5,
+        "modelStart": 462.6,
+        "hashStart": 41185.9,
+        "hashEnd": 41236.7,
+        "modelReady": 41094.9,
+        "ready": 72689873,
+        "cached": 0,
+        "total": 72689873,
+        "initStart": 41242.8,
+        "initEnd": 41403.7,
+        "inferStart": 41404.2,
+        "inferEnd": 56332.3,
+        "requests": [
+          {
+            "durationMs": 13994.9,
+            "transferSize": 14545125
+          },
+          {
+            "durationMs": 22258.1,
+            "transferSize": 14592224
+          },
+          {
+            "durationMs": 28721.6,
+            "transferSize": 14527120
+          },
+          {
+            "durationMs": 22115.7,
+            "transferSize": 14474197
+          },
+          {
+            "durationMs": 18231.9,
+            "transferSize": 14458492
+          },
+          {
+            "durationMs": 3554,
+            "transferSize": 94515
+          }
+        ]
+      },
+      "frames": 220500
+    },
+    {
+      "id": "after2",
+      "temp": "warm",
+      "totalMs": 15160,
+      "marks": {
+        "bootStart": 187.9,
+        "bootEnd": 470.4,
+        "modelStart": 470.6,
+        "hashStart": 902.5,
+        "hashEnd": 941.2,
+        "modelReady": 747.8,
+        "ready": 72689873,
+        "cached": 72689873,
+        "total": 72689873,
+        "initStart": 946.6,
+        "initEnd": 1099.2,
+        "inferStart": 1099.5,
+        "inferEnd": 15145,
+        "requests": []
+      },
+      "frames": 220500
+    },
+    {
+      "id": "old1",
+      "temp": "cold",
+      "totalMs": 44167,
+      "marks": {
+        "bootStart": 6.7,
+        "bootEnd": 13.3,
+        "modelStart": 13.3,
+        "hashStart": 28527.1,
+        "hashEnd": 28574,
+        "initStart": 28581,
+        "initEnd": 28745,
+        "inferStart": 28746.5,
+        "inferEnd": 44152.3,
+        "requests": [
+          {
+            "durationMs": 28449.4,
+            "transferSize": 16777516
+          },
+          {
+            "durationMs": 28460.9,
+            "transferSize": 16777516
+          },
+          {
+            "durationMs": 28471.7,
+            "transferSize": 16777516
+          },
+          {
+            "durationMs": 28482.1,
+            "transferSize": 16777516
+          },
+          {
+            "durationMs": 28493.5,
+            "transferSize": 16777516
+          },
+          {
+            "durationMs": 258.5,
+            "transferSize": 108581
+          }
+        ]
+      },
+      "frames": 220500
+    },
+    {
+      "id": "old1",
+      "temp": "warm",
+      "totalMs": 15903,
+      "marks": {
+        "bootStart": 5,
+        "bootEnd": 11.3,
+        "modelStart": 11.3,
+        "hashStart": 85.5,
+        "hashEnd": 119.4,
+        "initStart": 124.9,
+        "initEnd": 273.5,
+        "inferStart": 273.7,
+        "inferEnd": 15887.8,
+        "requests": [
+          {
+            "durationMs": 30.4,
+            "transferSize": 0
+          },
+          {
+            "durationMs": 31.8,
+            "transferSize": 0
+          },
+          {
+            "durationMs": 32.4,
+            "transferSize": 0
+          },
+          {
+            "durationMs": 33.8,
+            "transferSize": 0
+          },
+          {
+            "durationMs": 1.2,
+            "transferSize": 0
+          },
+          {
+            "durationMs": 35.9,
+            "transferSize": 0
+          }
+        ]
+      },
+      "frames": 220500
+    },
+    {
+      "id": "new1",
+      "temp": "cold",
+      "totalMs": 40664,
+      "marks": {
+        "bootStart": 6.2,
+        "bootEnd": 12.7,
+        "modelStart": 12.7,
+        "hashStart": 25048.2,
+        "hashEnd": 25087.7,
+        "modelReady": 24944.3,
+        "ready": 72689873,
+        "cached": 0,
+        "total": 72689873,
+        "initStart": 25093.7,
+        "initEnd": 25244.9,
+        "inferStart": 25245.3,
+        "inferEnd": 40649.3,
+        "requests": [
+          {
+            "durationMs": 14838.5,
+            "transferSize": 14545125
+          },
+          {
+            "durationMs": 14859.8,
+            "transferSize": 14527120
+          },
+          {
+            "durationMs": 14882.2,
+            "transferSize": 14592224
+          },
+          {
+            "durationMs": 9776.6,
+            "transferSize": 14474197
+          },
+          {
+            "durationMs": 9782.5,
+            "transferSize": 14458492
+          },
+          {
+            "durationMs": 86.7,
+            "transferSize": 94515
+          }
+        ]
+      },
+      "frames": 220500
+    },
+    {
+      "id": "new1",
+      "temp": "warm",
+      "totalMs": 15616,
+      "marks": {
+        "bootStart": 4.6,
+        "bootEnd": 28.2,
+        "modelStart": 28.3,
+        "hashStart": 418.8,
+        "hashEnd": 465.1,
+        "modelReady": 294.3,
+        "ready": 72689873,
+        "cached": 72689873,
+        "total": 72689873,
+        "initStart": 474.4,
+        "initEnd": 636.7,
+        "inferStart": 637,
+        "inferEnd": 15602.9,
+        "requests": []
+      },
+      "frames": 220500
+    },
+    {
+      "id": "new2",
+      "temp": "cold",
+      "totalMs": 40176,
+      "marks": {
+        "bootStart": 6.6,
+        "bootEnd": 13.2,
+        "modelStart": 13.3,
+        "hashStart": 25005.6,
+        "hashEnd": 25045.7,
+        "modelReady": 24838.5,
+        "ready": 72689873,
+        "cached": 0,
+        "total": 72689873,
+        "initStart": 25051.2,
+        "initEnd": 25206.8,
+        "inferStart": 25207.2,
+        "inferEnd": 40160.7,
+        "requests": [
+          {
+            "durationMs": 14690.7,
+            "transferSize": 14545125
+          },
+          {
+            "durationMs": 14711.8,
+            "transferSize": 14527120
+          },
+          {
+            "durationMs": 14734.2,
+            "transferSize": 14592224
+          },
+          {
+            "durationMs": 9851.9,
+            "transferSize": 14474197
+          },
+          {
+            "durationMs": 9833.9,
+            "transferSize": 14458492
+          },
+          {
+            "durationMs": 85.2,
+            "transferSize": 94515
+          }
+        ]
+      },
+      "frames": 220500
+    },
+    {
+      "id": "new2",
+      "temp": "warm",
+      "totalMs": 15534,
+      "marks": {
+        "bootStart": 4.6,
+        "bootEnd": 38.2,
+        "modelStart": 38.3,
+        "hashStart": 426.7,
+        "hashEnd": 461.9,
+        "modelReady": 299,
+        "ready": 72689873,
+        "cached": 72689873,
+        "total": 72689873,
+        "initStart": 467,
+        "initEnd": 619.9,
+        "inferStart": 620.2,
+        "inferEnd": 15520,
+        "requests": []
+      },
+      "frames": 220500
+    },
+    {
+      "id": "old2",
+      "temp": "cold",
+      "totalMs": 44238,
+      "marks": {
+        "bootStart": 6.7,
+        "bootEnd": 13.1,
+        "modelStart": 13.2,
+        "hashStart": 28673.9,
+        "hashEnd": 28717.8,
+        "initStart": 28723.8,
+        "initEnd": 28876.9,
+        "inferStart": 28877.3,
+        "inferEnd": 44222.8,
+        "requests": [
+          {
+            "durationMs": 28591.3,
+            "transferSize": 16777516
+          },
+          {
+            "durationMs": 28602.1,
+            "transferSize": 16777516
+          },
+          {
+            "durationMs": 28612.6,
+            "transferSize": 16777516
+          },
+          {
+            "durationMs": 28623.9,
+            "transferSize": 16777516
+          },
+          {
+            "durationMs": 263.5,
+            "transferSize": 108581
+          },
+          {
+            "durationMs": 28634.3,
+            "transferSize": 16777516
+          }
+        ]
+      },
+      "frames": 220500
+    },
+    {
+      "id": "old2",
+      "temp": "warm",
+      "totalMs": 15703,
+      "marks": {
+        "bootStart": 4.4,
+        "bootEnd": 13.7,
+        "modelStart": 13.7,
+        "hashStart": 83.7,
+        "hashEnd": 117.6,
+        "initStart": 123.2,
+        "initEnd": 277.5,
+        "inferStart": 277.7,
+        "inferEnd": 15687.6,
+        "requests": [
+          {
+            "durationMs": 53.6,
+            "transferSize": 0
+          },
+          {
+            "durationMs": 23.6,
+            "transferSize": 0
+          },
+          {
+            "durationMs": 30.1,
+            "transferSize": 0
+          },
+          {
+            "durationMs": 27,
+            "transferSize": 0
+          },
+          {
+            "durationMs": 1.2,
+            "transferSize": 0
+          },
+          {
+            "durationMs": 21.7,
+            "transferSize": 0
+          }
+        ]
+      },
+      "frames": 220500
+    }
+  ]
+}
