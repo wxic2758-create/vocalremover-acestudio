@@ -62,7 +62,8 @@ run_worker_first = true
 not_found_handling = "404-page"
 
 [env.production.observability]
-enabled = true
+# Auth callback URLs contain short-lived authorization codes and state.
+enabled = false
 
 [env.production.version_metadata]
 binding = "CF_VERSION_METADATA"
