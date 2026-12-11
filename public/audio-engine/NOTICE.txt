@@ -10,3 +10,6 @@ Model
   Meta Platforms, HTDemucs v4, 4-source f16 weights, converted for demucs.cpp.
   https://huggingface.co/datasets/Retrobear/demucs.cpp/tree/8f58ac0491bbea657275bcd3e38af1ab3a27bfc9
   Model SHA-256: 72b17c42d308982ddb5069bc3bf48b81a5aac4cb6516e4366c0fa7cef6df0064.
+  The converted weights dataset is marked MIT. MODEL-LICENSE.txt contains
+  the upstream Demucs license. Studio previews may serve byte-identical
+  weight segments from their own static assets.

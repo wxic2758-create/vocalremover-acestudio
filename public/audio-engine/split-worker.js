@@ -11,32 +11,36 @@ function allocate(engine, bytes, pointers) {
 }
 
 async function loadModel() {
-  const response = await fetch(MODEL_URL, {
-    cache: "force-cache",
-    credentials: "omit",
-    referrerPolicy: "no-referrer",
-    signal: AbortSignal.timeout(15 * 60 * 1000),
-  });
-  if (!response.ok) throw new Error("Audio model couldn't be downloaded");
-  if (!response.body) throw new Error("Audio model is incomplete");
   const model = new Uint8Array(MODEL_BYTES);
-  const reader = response.body.getReader();
+  const bundled = typeof BUNDLED_MODEL_PART_SIZE !== "undefined";
+  const chunkSize = bundled ? BUNDLED_MODEL_PART_SIZE : MODEL_BYTES;
+  const signal = AbortSignal.timeout(15 * 60 * 1000);
   let received = 0;
   let lastStep = -1;
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    if (received + value.length > model.byteLength) throw new Error("Audio model has the wrong size");
-    model.set(value, received);
-    received += value.length;
-    const progress = received / model.byteLength;
-    const step = Math.floor(progress * 20);
-    if (step !== lastStep) {
-      self.postMessage({ stage: "loading", progress });
-      lastStep = step;
+  async function readPart(offset) {
+    const expected = Math.min(chunkSize, MODEL_BYTES - offset);
+    const url = bundled ? "./weights-" + MODEL_SHA256.slice(0, 12) + "/" + offset + ".bin" : MODEL_URL;
+    const response = await fetch(url, { cache: "force-cache", credentials: "omit", referrerPolicy: "no-referrer", signal });
+    if (!response.ok || !response.body) throw new Error("Audio model could not be downloaded");
+    const reader = response.body.getReader();
+    let size = 0;
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (size + value.length > expected) throw new Error("Audio model has the wrong size");
+      model.set(value, offset + size);
+      size += value.length;
+      received += value.length;
+      const progress = received / MODEL_BYTES;
+      const step = Math.floor(progress * 20);
+      if (step !== lastStep) {
+        self.postMessage({ stage: "loading", progress });
+        lastStep = step;
+      }
     }
+    if (size !== expected) throw new Error("Audio model is incomplete");
   }
-  if (received !== model.byteLength) throw new Error("Audio model is incomplete");
+  await Promise.all(Array.from({ length: Math.ceil(MODEL_BYTES / chunkSize) }, (_, i) => readPart(i * chunkSize)));
   const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", model));
   const hex = Array.from(hash, (byte) => byte.toString(16).padStart(2, "0")).join("");
   if (hex !== MODEL_SHA256) throw new Error("Audio model failed its checksum");

@@ -107,7 +107,10 @@ export function permanentRedirectStatus(status) {
 //   a year, on a 304 too, since a revalidation answer replaces the cached
 //   headers.
 export function cacheControlFor(pathname, status) {
-  return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
+  if (status !== 200 && status !== 304) return null;
+  const immutable = pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")
+    || /^\/audio-engine\/weights-[0-9a-f]{12}\/\d+\.bin$/.test(pathname);
+  return immutable ? "public, max-age=31536000, immutable" : null;
 }
 
 import { contact } from './backend/contact.mjs';
