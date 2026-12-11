@@ -12,17 +12,20 @@ export function AnalyticsPreference() {
     setLocale(preferredUiLocale(navigator.languages));
     if (navigator.doNotTrack === "1" || ("globalPrivacyControl" in navigator && navigator.globalPrivacyControl)) return;
     try {
-      setEnabled(localStorage.getItem(key) === "allow");
+      const sync = () => setEnabled(localStorage.getItem(key) === "session-v2");
+      sync();
       setAvailable(true);
+      window.addEventListener("storage", sync);
+      return () => window.removeEventListener("storage", sync);
     } catch { /* Storage is disabled. */ }
   }, []);
   return <label lang={locale} dir={["ar", "he"].includes(locale) ? "rtl" : "ltr"}>
     <input type="checkbox" disabled={!available} checked={enabled} onChange={event => {
       const next = event.target.checked;
       try {
-        localStorage.setItem(key, next ? "allow" : "deny");
+        localStorage.setItem(key, next ? "session-v2" : "deny");
         setEnabled(next);
       } catch { setAvailable(false); }
-    }} /> {uiStringsFor(locale).analyticsConsent} (GA4, Microsoft Clarity)
+    }} /> {uiStringsFor(locale).analyticsConsent}
   </label>;
 }
