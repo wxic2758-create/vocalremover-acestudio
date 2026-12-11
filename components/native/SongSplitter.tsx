@@ -1,68 +1,101 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import type { ToolSpec } from "../../lib/site-config";
 import type { UiStrings } from "../../lib/ui-strings";
-import { acceptsSong, splitSong, UnreadableSong } from "../../lib/split-song";
+import {
+  acceptsSong,
+  MAX_BYTES,
+  ModelUnavailable,
+  splitSong,
+  UnreadableSong,
+  UnsupportedLength,
+} from "../../lib/split-song";
+import { StemMixer, type Mix, type Stem } from "./StemMixer";
 
-type Phase = "idle" | "reading" | "loading" | "splitting" | "success" | "error";
-type Tracks = { vocals: string; instrumental: string; filename: string };
-
-function releaseTracks(tracks: Tracks | null) {
-  if (!tracks) return;
-  URL.revokeObjectURL(tracks.vocals);
-  URL.revokeObjectURL(tracks.instrumental);
+type Phase = "example" | "idle" | "reading" | "loading" | "splitting" | "success" | "error";
+function release(mix: Mix | null) {
+  if (mix) Object.values(mix.urls).forEach((url) => URL.revokeObjectURL(url));
 }
 
-export function SongSplitter({ spec, t }: {
-  spec: Pick<ToolSpec, "title" | "inputs" | "privacyNote">;
-  t: UiStrings;
-}) {
+export function SongSplitter({ t }: { t: UiStrings }) {
   const [file, setFile] = useState<File | null>(null);
   const [phase, setPhase] = useState<Phase>("idle");
   const [progress, setProgress] = useState<number | null>(null);
   const [detail, setDetail] = useState("");
-  const [tracks, setTracks] = useState<Tracks | null>(null);
+  const [mix, setMix] = useState<Mix | null>(null);
+  const [primary, setPrimary] = useState<Stem>("instrumental");
+  const [dragging, setDragging] = useState(false);
+  const picker = useRef<HTMLInputElement>(null);
   const task = useRef<AbortController | null>(null);
-  const currentTracks = useRef<Tracks | null>(null);
-  const busy = phase === "reading" || phase === "loading" || phase === "splitting";
-
-  useEffect(() => () => {
-    task.current?.abort();
-    releaseTracks(currentTracks.current);
-  }, []);
-
-  function clearTracks() {
-    releaseTracks(currentTracks.current);
-    currentTracks.current = null;
-    setTracks(null);
-  }
-
-  function chooseSong(selected: File | null) {
-    clearTracks();
-    setProgress(null);
-    if (selected && !acceptsSong(selected)) {
-      setFile(null);
-      setPhase("error");
-      setDetail(t.songFormatError);
-      return;
-    }
-    setFile(selected);
-    setPhase("idle");
+  const currentMix = useRef<Mix | null>(null);
+  const busy = phase === "example" || phase === "reading" || phase === "loading" || phase === "splitting";
+  useEffect(
+    () => () => {
+      task.current?.abort();
+      release(currentMix.current);
+    },
+    [],
+  );
+  function reset() {
+    release(currentMix.current);
+    currentMix.current = null;
+    setMix(null);
+    setFile(null);
     setDetail("");
+    setProgress(null);
+    setPhase("idle");
   }
-
+  function choose(files: ArrayLike<File> | null) {
+    if (task.current || !files?.length) return;
+    release(currentMix.current);
+    currentMix.current = null;
+    setMix(null);
+    const next = files[0];
+    const error =
+      files.length !== 1
+        ? "Choose one song at a time."
+        : !acceptsSong(next)
+          ? t.songFormatError
+          : !next.size
+            ? "This file is empty. Choose another recording."
+            : next.size > MAX_BYTES
+              ? "This file exceeds 80 MiB. Choose a smaller recording."
+              : "";
+    setFile(error ? null : next);
+    setPhase(error ? "error" : "idle");
+    setDetail(error);
+    setProgress(null);
+  }
+  async function loadExample() {
+    if (task.current) return;
+    const controller = new AbortController();
+    task.current = controller;
+    setPhase("example");
+    setDetail("");
+    try {
+      const response = await fetch("/examples/practice-take.mp3", { signal: controller.signal });
+      if (!response.ok) throw new Error("Example unavailable");
+      const audio = await response.blob();
+      controller.signal.throwIfAborted();
+      task.current = null;
+      choose([new File([audio], "Practice take.mp3", { type: "audio/mpeg" })]);
+    } catch {
+      if (controller.signal.aborted) return;
+      task.current = null;
+      setPhase("error");
+      setDetail("The practice clip could not be loaded. Try again or choose a file.");
+    }
+  }
   function cancel() {
     task.current?.abort();
     task.current = null;
     setPhase("idle");
     setDetail(t.songCancelled);
+    setProgress(null);
   }
-
-  async function start(event: FormEvent<HTMLFormElement>) {
+  async function start(event: FormEvent) {
     event.preventDefault();
     if (!file || task.current) return;
-    clearTracks();
     const controller = new AbortController();
     task.current = controller;
     setDetail("");
@@ -71,131 +104,187 @@ export function SongSplitter({ spec, t }: {
     window.dispatchEvent(new CustomEvent("trackvocal-usage", { detail: "task_start" }));
     try {
       const result = await splitSong(file, controller.signal, (message) => {
-        if (controller.signal.aborted) return;
-        setPhase(message.stage);
-        setProgress(message.progress);
+        if (!controller.signal.aborted) {
+          setPhase(message.stage);
+          setProgress(message.progress);
+        }
       });
-      if (controller.signal.aborted) return;
-      const split = {
-        vocals: URL.createObjectURL(new Blob([result.vocals], { type: "audio/wav" })),
-        instrumental: URL.createObjectURL(new Blob([result.instrumental], { type: "audio/wav" })),
+      controller.signal.throwIfAborted();
+      const decoder = new OfflineAudioContext(2, 1, 44100);
+      const vocalBlob = new Blob([result.vocals], { type: "audio/wav" });
+      const backingBlob = new Blob([result.instrumental], { type: "audio/wav" });
+      const [vocals, instrumental] = await Promise.all([
+        decoder.decodeAudioData(result.vocals),
+        decoder.decodeAudioData(result.instrumental),
+      ]);
+      controller.signal.throwIfAborted();
+      const next = {
+        buffers: { original: result.original, vocals, instrumental },
+        urls: { vocals: URL.createObjectURL(vocalBlob), instrumental: URL.createObjectURL(backingBlob) },
         filename: file.name.replace(/\.[^.]+$/, ""),
       };
-      currentTracks.current = split;
-      setTracks(split);
+      currentMix.current = next;
+      setMix(next);
       setPhase("success");
       window.dispatchEvent(new CustomEvent("trackvocal-usage", { detail: "task_complete" }));
     } catch (error) {
       if (controller.signal.aborted) return;
       setPhase("error");
-      setDetail(error instanceof UnreadableSong ? t.songReadError : t.songEngineError);
+      setDetail(
+        error instanceof UnsupportedLength
+          ? "Choose a mono or stereo recording up to 5 minutes long."
+          : error instanceof ModelUnavailable
+            ? "The separation model could not be loaded. Check your connection and retry."
+            : error instanceof UnreadableSong
+              ? t.songReadError
+              : t.songEngineError,
+      );
     } finally {
       if (task.current === controller) task.current = null;
     }
   }
-
-  const statusText = {
-    idle: detail,
-    reading: t.songRead,
-    loading: t.songModel,
-    splitting: t.songSplit,
-    success: "",
-    error: detail,
-  }[phase];
-
+  const status =
+    phase === "example"
+      ? "Opening practice clip"
+      : phase === "reading"
+        ? t.songRead
+        : phase === "loading"
+          ? "Loading separation model"
+          : phase === "splitting"
+            ? "Separating on this device. Keep this tab open."
+            : detail;
   return (
-    <section className="vocal-tool" id="tool" aria-labelledby="tool-title" data-capability="split-song">
-      <h2 id="tool-title">{spec.title}</h2>
+    <section className="studio-panel" id="tool" aria-label="Audio workspace" data-capability="split-song">
       <form onSubmit={start}>
-        <div className="vocal-controls">
-          <div className="vocal-tool-input">
-            <label htmlFor="song-input">{spec.inputs.find(({ id }) => id === "song")?.label ?? t.songChoose}</label>
-            <input
-              id="song-input"
-              data-tool-input="song"
-              name="song"
-              type="file"
-              accept=".mp3,.wav,audio/mpeg,audio/wav"
-              aria-describedby="song-formats"
-              disabled={busy}
-              required
-              onChange={(event) => {
-                const selected = event.currentTarget.files?.[0] ?? null;
-                chooseSong(selected);
-                if (selected && !acceptsSong(selected)) event.currentTarget.value = "";
-              }}
-            />
-          </div>
-          <button type="submit" data-tool-primary="" data-operation="split-song" disabled={!file || busy}>
-            {spec.title}
-          </button>
-          {busy ? <button type="button" onClick={cancel}>{t.songCancel}</button> : null}
+        <div className="studio-mode">
+          <h2>{mix ? "Session mixer" : "Set up your session"}</h2>
+          {!mix && (
+            <fieldset disabled={busy}>
+              <legend className="sr-only">Listening mode</legend>
+              {(["instrumental", "vocals"] as const).map((key) => (
+                <label key={key}>
+                  <input
+                    type="radio"
+                    name="mode"
+                    checked={primary === key}
+                    onChange={() => setPrimary(key)}
+                  />
+                  <span>{key === "instrumental" ? "Remove vocals" : "Extract vocals"}</span>
+                </label>
+              ))}
+            </fieldset>
+          )}
         </div>
-      </form>
-      <p id="song-formats">{t.songFormats}. {spec.privacyNote}</p>
-      <div data-tool-output="" data-state={phase} aria-busy={busy}>
-        {statusText ? <p role={phase === "error" ? "alert" : "status"}>{statusText}</p> : null}
-        {phase === "loading" || phase === "splitting" ? (
-          <progress max={1} value={progress ?? undefined} aria-label={statusText} />
-        ) : null}
-        {tracks ? (
-          <div className="vocal-tracks">
-            <Track key={tracks.vocals} url={tracks.vocals} filename={tracks.filename + "-vocals.wav"}
-              title={t.vocals} playLabel={t.vocalsPlay} pauseLabel={t.vocalsPause}
-              downloadLabel={t.vocalsDownload} playbackError={t.songPlaybackError} />
-            <Track key={tracks.instrumental} url={tracks.instrumental} filename={tracks.filename + "-instrumental.wav"}
-              title={t.instrumental} playLabel={t.instrumentalPlay} pauseLabel={t.instrumentalPause}
-              downloadLabel={t.instrumentalDownload} playbackError={t.songPlaybackError} />
+        <input
+          type="file"
+          className="studio-file"
+          id="song-input"
+          ref={picker}
+          accept=".mp3,.wav"
+          tabIndex={-1}
+          disabled={busy}
+          onChange={(e) => {
+            choose(e.target.files);
+            e.target.value = "";
+          }}
+          aria-label="Choose song"
+        />
+        {!mix ? (
+          <div
+            className={"studio-drop" + (dragging ? " over" : "")}
+            onDragOver={(e) => {
+              e.preventDefault();
+              setDragging(!busy);
+            }}
+            onDragLeave={() => setDragging(false)}
+            onDrop={(e) => {
+              e.preventDefault();
+              setDragging(false);
+              choose(e.dataTransfer.files);
+            }}
+          >
+            <div className="source-icon" aria-hidden="true">
+              ♪
+            </div>
+            <div className="source-name">
+              <strong>{file ? file.name : "Drop your song here"}</strong>
+              <small>
+                {file ? (file.size / 1048576).toFixed(2) + " MiB · " : ""}MP3 or PCM WAV · 80 MiB · 5 min max
+              </small>
+            </div>
+            <button
+              className="studio-pick"
+              type="button"
+              disabled={busy}
+              onClick={() => picker.current?.click()}
+            >
+              {file ? "Change file" : "Choose file"}
+            </button>
           </div>
-        ) : null}
+        ) : (
+          <div className="studio-selected">
+            <strong>{file?.name}</strong>
+            <button type="button" onClick={reset}>
+              Clear session
+            </button>
+            <button type="button" onClick={() => picker.current?.click()}>
+              Change file
+            </button>
+          </div>
+        )}
+        {!mix && (
+          <div className="studio-run">
+            <p>
+              Local processing · Mono or stereo
+              <br />
+              <small>First use downloads an 84 MB model. Your audio stays on this device.</small>
+            </p>
+            {!file && !busy && (
+              <button type="button" onClick={() => void loadExample()}>
+                Use practice clip
+              </button>
+            )}
+            {file && !busy && (
+              <button type="button" onClick={reset}>
+                Clear file
+              </button>
+            )}
+            {busy ? (
+              <button
+                key="cancel"
+                type="button"
+                onClick={(event) => {
+                  event.preventDefault();
+                  cancel();
+                }}
+              >
+                {t.songCancel}
+              </button>
+            ) : (
+              file && (
+                <button key="separate" type="submit" className="studio-primary" data-operation="split-song">
+                  {phase === "error" ? "Retry separation" : "Separate tracks"}
+                </button>
+              )
+            )}
+          </div>
+        )}
+      </form>
+      <div data-tool-output="" data-state={phase}>
+        {status && (
+          <p role={phase === "error" ? "alert" : "status"}>
+            {status}
+            {busy && progress !== null ? " · " + Math.floor(progress * 100) + "%" : ""}
+          </p>
+        )}
+        {busy && <progress max={1} value={progress ?? undefined} aria-label={status} />}
+        {mix && (
+          <p role="status" className="sr-only">
+            Two tracks ready for playback and download.
+          </p>
+        )}
+        {mix && <StemMixer mix={mix} primary={primary} />}
       </div>
     </section>
-  );
-}
-
-function Track({ url, filename, title, playLabel, pauseLabel, downloadLabel, playbackError }: {
-  url: string;
-  filename: string;
-  title: string;
-  playLabel: string;
-  pauseLabel: string;
-  downloadLabel: string;
-  playbackError: string;
-}) {
-  const audio = useRef<HTMLAudioElement>(null);
-  const [playing, setPlaying] = useState(false);
-  const [error, setError] = useState(false);
-
-  async function togglePlayback() {
-    if (!audio.current) return;
-    if (playing) {
-      audio.current.pause();
-      return;
-    }
-    setError(false);
-    try {
-      await audio.current.play();
-    } catch {
-      setError(true);
-    }
-  }
-
-  return (
-    <div className="vocal-track">
-      <h3>{title}</h3>
-      <audio
-        src={url}
-        ref={audio}
-        preload="metadata"
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        onEnded={() => setPlaying(false)}
-      />
-      <div className="vocal-actions">
-        <button type="button" onClick={togglePlayback}>{playing ? pauseLabel : playLabel}</button>
-        <a href={url} download={filename} onClick={() => window.dispatchEvent(new CustomEvent("trackvocal-usage", { detail: "export" }))}>{downloadLabel}</a>
-      </div>
-      {error ? <p role="alert">{playbackError}</p> : null}
-    </div>
   );
 }

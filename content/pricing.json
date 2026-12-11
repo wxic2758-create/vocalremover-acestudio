@@ -1,5 +1,5 @@
 {
-  "title": "Vocalremover Acestudio | Pricing for Vocal Remover Plans",
+  "title": "TrackVocal | Pricing for Vocal Remover Plans",
   "description": "Compare Free, Rehearsal and Setlist for song splitting. See monthly and yearly prices, cloud allowances and file limits.",
   "h1": "Pricing for Vocal Remover Plans",
   "heroText": "Split a song free on your device. Rehearsal and Setlist cloud plans are coming soon.",
@@ -133,7 +133,7 @@
     "@graph": [
       {
         "@type": "Product",
-        "name": "Vocalremover Acestudio",
+        "name": "TrackVocal",
         "url": "https://site.example/pricing/",
         "description": "On-device and cloud plans for splitting songs into vocal and instrumental tracks."
       },

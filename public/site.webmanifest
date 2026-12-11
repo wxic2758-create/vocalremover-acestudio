@@ -1,6 +1,6 @@
 {
-  "name": "Vocalremover Acestudio",
-  "short_name": "Vocalremover Acestudio",
+  "name": "TrackVocal",
+  "short_name": "TrackVocal",
   "description": "Split a song into vocals and instrumental on your device. Listen to both tracks and download full WAV files without signing in.",
   "start_url": "/",
   "display": "browser",

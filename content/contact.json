@@ -1,5 +1,5 @@
 {
-  "title": "Vocalremover Acestudio | Vocal Remover Support",
+  "title": "TrackVocal | Vocal Remover Support",
   "description": "Use the support form for a split that went wrong, a billing question or a privacy request.",
   "h1": "Contact Support",
   "heroText": "Use the form on this page to write to the owner about a split, a payment or your data. Include a reply address so the owner can follow up.",
@@ -43,7 +43,7 @@
         "url": "https://site.example/contact/",
         "author": {
           "@type": "Organization",
-          "name": "Vocalremover Acestudio"
+          "name": "TrackVocal"
         }
       }
     ]

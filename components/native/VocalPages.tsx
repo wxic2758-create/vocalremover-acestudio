@@ -203,13 +203,20 @@ function Faq({ entries }: { entries: NonNullable<PageContent["faq"]> }) {
   );
 }
 
-export function VocalHome({ route, content, config }: NativeRouteProps) {
+export function VocalHome({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const spec = config.toolSpecs?.find(({ id }) => id === "split-song");
   return (
     <PageChrome config={config} pathname="/">
-      <PageIntro content={content} config={config} image={content.hero ?? plannedImage(config, route.path)} />
-      {spec ? <Container className="vocal-tool-wrap"><SongSplitter spec={spec} t={t} /></Container> : null}
+      <div className="studio-shell">
+        <Container>
+          <div className="studio-intro">
+            <div><h1>{content.h1}</h1><p>{content.heroText}</p></div>
+            <picture><source srcSet="/images/derived/listening.w480.avif" type="image/avif" /><img src="/images/derived/listening.w480.webp" alt="" width="330" height="190" /></picture>
+          </div>
+          {spec ? <SongSplitter t={t} /> : null}
+        </Container>
+      </div>
       <ArticleSections content={content} config={config} pathname="/" />
     </PageChrome>
   );

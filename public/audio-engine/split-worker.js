@@ -122,7 +122,15 @@ self.onmessage = async ({ data: { left, right, sampleRate } }) => {
     self.postMessage({ stage: "loading", progress: null });
     importScripts("./demucs_free.js");
     const engine = await libdemucs({ print() {} });
-    prepareEngine(engine, await loadModel());
+    let model;
+    try {
+      model = await loadModel();
+    } catch {
+      self.postMessage({ stage: "error", reason: "model" });
+      return;
+    }
+    prepareEngine(engine, model);
+    model = null;
 
     self.postMessage({ stage: "splitting", progress: null });
     const { vocals, instrumental } = separate(engine, left, right, sampleRate);

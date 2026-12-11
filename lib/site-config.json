@@ -1,7 +1,7 @@
 {
-  "title": "Vocalremover Acestudio | Separate Vocals and Instrumental",
+  "title": "TrackVocal | Separate Vocals and Instrumental",
   "description": "Split a song into vocals and instrumental on your device. Listen to both tracks and download full WAV files without signing in.",
-  "brandName": "Vocalremover Acestudio",
+  "brandName": "TrackVocal",
   "domain": "trackvocal.com",
   "language": "en",
   "analyticsTags": {
@@ -13,11 +13,11 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Vocalremover Acestudio | Free Vocal Remover — vocalremover、acestudio",
-      "description": "Vocalremover Acestudio splits songs into vocals and instrumental. Preview and download both full WAV tracks free on your device.",
+      "title": "TrackVocal | Vocal Remover & Acapella Extractor",
+      "description": "Remove or isolate vocals from an MP3 or PCM WAV on your device. Compare the original with both separated tracks and download stereo WAV files.",
       "index": true,
       "canonical": "/",
-      "navLabel": "Split a song",
+      "navLabel": "Studio",
       "role": "home",
       "routeArchetype": "home_tool",
       "indexPolicy": "index",
@@ -51,7 +51,7 @@
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "Vocalremover Acestudio | Pricing for Vocal Remover Plans",
+      "title": "TrackVocal | Pricing for Vocal Remover Plans",
       "description": "Compare Free, Rehearsal and Setlist for song splitting. See monthly and yearly prices, cloud allowances and file limits.",
       "index": true,
       "canonical": "/pricing/",
@@ -80,7 +80,7 @@
     {
       "path": "/about/",
       "contentKey": "about",
-      "title": "About This Vocal Remover | Vocalremover Acestudio",
+      "title": "About This Vocal Remover | TrackVocal",
       "description": "See how song separation works and how to check a result before using it for rehearsal.",
       "index": false,
       "canonical": "/about/",
@@ -108,7 +108,7 @@
     {
       "path": "/contact/",
       "contentKey": "contact",
-      "title": "Vocalremover Acestudio | Vocal Remover Support",
+      "title": "TrackVocal | Vocal Remover Support",
       "description": "Use the support form for a split that went wrong, a billing question or a privacy request.",
       "index": false,
       "canonical": "/contact/",
@@ -136,7 +136,7 @@
     {
       "path": "/privacy/",
       "contentKey": "privacy",
-      "title": "Vocalremover Acestudio | Vocal Remover Privacy Policy",
+      "title": "TrackVocal | Vocal Remover Privacy Policy",
       "description": "Find out when a song stays on your device, when it is sent to the server and how to make a privacy request.",
       "index": false,
       "canonical": "/privacy/",
@@ -164,7 +164,7 @@
     {
       "path": "/terms/",
       "contentKey": "terms",
-      "title": "Vocalremover Acestudio | Vocal Remover Terms of Use",
+      "title": "TrackVocal | Vocal Remover Terms of Use",
       "description": "Read the terms for separating songs you have permission to use and for buying cloud audio minutes.",
       "index": false,
       "canonical": "/terms/",
@@ -192,11 +192,11 @@
     {
       "path": "/refund/",
       "contentKey": "refund",
-      "title": "Vocalremover Acestudio | Refund Requests",
+      "title": "TrackVocal | Refund Requests",
       "description": "Find out how to ask for a review of a paid plan charge and what details to provide.",
       "index": false,
       "canonical": "/refund/",
-      "navLabel": "Vocalremover Acestudio | Refund Requests",
+      "navLabel": "TrackVocal | Refund Requests",
       "routeArchetype": "legal",
       "indexPolicy": "noindex",
       "routeCompositionRequired": true,
@@ -219,7 +219,7 @@
   ],
   "nav": [
     {
-      "label": "Split a song",
+      "label": "Studio",
       "href": "/"
     },
     {

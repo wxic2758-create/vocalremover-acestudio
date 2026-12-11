@@ -1,8 +1,8 @@
 {
-  "title": "About This Vocal Remover | Vocalremover Acestudio",
+  "title": "About This Vocal Remover | TrackVocal",
   "description": "See how song separation works and how to check a result before using it for rehearsal.",
   "h1": "About the Vocal Remover",
-  "heroText": "Vocalremover Acestudio is for singers who need a backing track to rehearse a song they already have.",
+  "heroText": "TrackVocal is for singers who need a backing track to rehearse a song they already have.",
   "ctas": [
     {
       "label": "Split a song",
@@ -22,7 +22,7 @@
         },
         {
           "title": "Cloud processing",
-          "body": "The paid option runs the split on a server. See [how each option handles your audio](/privacy/)."
+          "body": "Cloud plans are planned. The studio currently separates audio on your device with HTDemucs. Read [how the studio handles audio](/privacy/)."
         }
       ]
     },
@@ -51,7 +51,7 @@
         "url": "https://site.example/about/",
         "author": {
           "@type": "Organization",
-          "name": "Vocalremover Acestudio"
+          "name": "TrackVocal"
         }
       }
     ]
