@@ -18,11 +18,14 @@
   function start(id, path) {
     gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied",
       ad_user_data: "denied", ad_personalization: "denied" });
-    gtag("js", new Date());
-    gtag("config", id, { send_page_view: false, page_location: origin + path,
+    // The Google tag also initializes its linked destination as it loads.
+    // Set shared page metadata before either destination can emit a page view.
+    gtag("set", { send_page_view: false, page_location: origin + path,
       content_group: path === "/" ? "home" : path.split("/")[1],
       page_title: "TrackVocal", page_referrer: "", allow_google_signals: false,
       allow_ad_personalization_signals: false, ignore_referrer: true });
+    gtag("js", new Date());
+    gtag("config", id);
     gtag("event", "page_view");
     const tag = document.createElement("script");
     tag.src = "https://www.googletagmanager.com/gtag/js?id=" + id;

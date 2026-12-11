@@ -46,3 +46,33 @@ test("only allowlisted core events enter the frame and only public terms loads C
   assert.deepEqual(sent, ["task_start", "task_complete", "export"]);
   assert.equal(visit("/terms/", { preference: "allow" }).nodes[1].src, "https://www.clarity.ms/tag/testing");
 });
+
+test("the frame applies consent and canonical page defaults before initialization", () => {
+  const origin = "https://trackvocal.com";
+  const frameScript = readFileSync(new URL("../public/analytics-frame.js", import.meta.url), "utf8");
+  let message;
+  const parent = { postMessage() {} };
+  const loaded = [];
+  const window = { addEventListener: (_, handler) => { message = handler; } };
+  const document = {
+    createElement: () => ({}),
+    head: { append: node => loaded.push(node.src) },
+  };
+  vm.runInNewContext(frameScript, { window, parent, document });
+  const data = { id: "G-TEST", path: "/about/" };
+  message({ origin: "https://preview.example", source: parent, data });
+  assert.equal(loaded.length, 0);
+  message({ origin, source: parent, data });
+  assert.deepEqual(Array.from(window.dataLayer, command => command[0]), ["consent", "set", "js", "config", "event"]);
+  const [consent, defaults, , destination, event] = window.dataLayer;
+  assert.equal(consent[1], "default");
+  for (const key of ["analytics_storage", "ad_storage", "ad_user_data", "ad_personalization"]) {
+    assert.equal(consent[2][key], "denied");
+  }
+  assert.equal(defaults[1].page_location, origin + "/about/");
+  assert.equal(defaults[1].page_referrer, "");
+  assert.equal(defaults[1].send_page_view, false);
+  assert.equal(destination[1], data.id);
+  assert.equal(event[1], "page_view");
+  assert.deepEqual(loaded, ["https://www.googletagmanager.com/gtag/js?id=G-TEST"]);
+});
