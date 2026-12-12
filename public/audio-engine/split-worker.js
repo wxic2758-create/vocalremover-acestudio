@@ -99,8 +99,10 @@ async function loadModel(refreshNetwork) {
   async function consume() {
     while (next < parts.length) await loadPart(next++);
   }
-  // Limit concurrent connections and in-flight decompression buffers.
-  await Promise.all(Array.from({ length: Math.min(3, parts.length) }, consume));
+  // Request the tail immediately on desktops. Limit concurrent decompression
+  // and in-flight buffers on mobile, metered and memory-constrained devices.
+  const concurrency = desktop() && !navigator.connection?.saveData ? 6 : 3;
+  await Promise.all(Array.from({ length: Math.min(concurrency, parts.length) }, consume));
   if (await checksum(model) !== MODEL_SHA256) throw new Error("Reassembled model checksum mismatch");
   return model;
 }
@@ -147,7 +149,7 @@ function wav(frames, sampleRate, left, right) {
   return out;
 }
 
-function separate(engine, left, right, sampleRate) {
+async function separate(engine, left, right, sampleRate, helper = false) {
   const frames = left.length;
   if (!frames || right.length !== frames || sampleRate !== 44100) {
     throw new Error("Unsupported audio input");
@@ -164,7 +166,8 @@ function separate(engine, left, right, sampleRate) {
     const stems = Array.from({ length: 8 }, reserve);
     engine.HEAPF32.set(left, inputLeft / Float32Array.BYTES_PER_ELEMENT);
     engine.HEAPF32.set(right, inputRight / Float32Array.BYTES_PER_ELEMENT);
-    engine._modelDemixSegment(inputLeft, inputRight, frames, ...stems, 0, 0, 0, 0, 0, 0, false);
+    await engine._modelDemixSegment(inputLeft, inputRight, frames, ...stems, 0, 0, 0, 0, 0, 0, false);
+    if (helper) return;
 
     const [drumLeft, drumRight, bassLeft, bassRight, otherLeft, otherRight, vocalLeft, vocalRight] =
       stems.map((address) => new Float32Array(engine.HEAPF32.buffer, address, frames));
@@ -179,24 +182,176 @@ function separate(engine, left, right, sampleRate) {
   }
 }
 
-self.onmessage = async ({ data: { left, right, sampleRate, refreshNetwork } }) => {
+function desktop() {
+  return navigator.deviceMemory >= 8 && navigator.hardwareConcurrency >= 8 &&
+    !navigator.userAgentData?.mobile && !/Android|Mobile/i.test(navigator.userAgent);
+}
+
+const WINDOW_FRAMES = 343980;
+const STRIDE = 257985;
+const SHIFT = 22050; // first and only call per instance starts with zero offset
+
+function lanesFor(frames) {
+  // Every lane needs its own model and scratch space. Unknown memory, mobile
+  // and browsers without JS promise integration always use the original path.
+  if (!desktop() || !(navigator.deviceMemory >= 16) ||
+      typeof WINDOW_WASM === "undefined" || typeof Worker !== "function" ||
+      typeof WebAssembly.Suspending !== "function" || typeof WebAssembly.promising !== "function") return 1;
+  const count = Math.ceil((frames + SHIFT) / STRIDE);
+  // Bound duplicated full-length input, output and internal activation buffers.
+  if (frames > 44100 * 120 || (navigator.deviceMemory < 32 && frames > 44100 * 60)) return 1;
+  const limit = navigator.deviceMemory >= 32 && navigator.hardwareConcurrency >= 12 &&
+    frames <= 44100 * 60 ? 3 : 2;
+  return Math.min(count, limit);
+}
+
+async function compile(file) {
+  const response = await fetch("./" + file, { cache: "force-cache" });
+  if (!response.ok) throw new Error("Missing audio engine");
+  return WebAssembly.compile(await response.arrayBuffer());
+}
+
+async function init(module, windows) {
+  let demix;
+  const engine = await libdemucs({
+    print() {},
+    instantiateWasm(imports, receive) {
+      const instance = new WebAssembly.Instance(module, { ...imports, windows });
+      if (windows) demix = WebAssembly.promising(instance.exports.x);
+      return receive(instance);
+    },
+  });
+  if (demix) engine._modelDemixSegment = demix;
+  return engine;
+}
+
+// Each helper sees the same whole-song normalization and the same original
+// window boundaries. Transfer the unquantized result before overlap-add. Wait
+// for consumption before computing another window, bounding the queue to one.
+async function runLane({ module, model, left, right, sampleRate, lane, lanes }) {
+  self.postMessage({ stage: "started" });
+  const engine = await init(module, {
+    receive(index) { return index % lanes === lane ? 0 : -1; },
+    publish: new WebAssembly.Suspending((index, frames, address) => {
+      const samples = engine.HEAPF32.slice(address >>> 2, (address >>> 2) + frames * 8);
+      return new Promise(resolve => {
+        self.onmessage = () => resolve();
+        self.postMessage({ index, samples }, [samples.buffer]);
+      });
+    }),
+  });
+  prepareEngine(engine, model);
+  model = null;
+  await separate(engine, left, right, sampleRate, true);
+  self.close();
+}
+
+function startLane(worker, data) {
+  let deliver, started;
+  const ready = new Promise(resolve => { started = resolve; });
+  const deadline = setTimeout(() => started(false), 30000);
+  const pending = () => new Promise(resolve => { deliver = resolve; });
+  let next = pending();
+  const fail = () => { clearTimeout(deadline); started(false); deliver(null); };
+  worker.onerror = worker.onmessageerror = fail;
+  worker.onmessage = ({ data }) => {
+    if (data.stage === "started") { clearTimeout(deadline); started(true); }
+    if (data.stage === "error") fail();
+    if (data.samples) deliver(data);
+  };
+  worker.postMessage(data);
+  const take = async (index, frames) => {
+    const timeout = setTimeout(fail, 180000);
+    const packet = await next;
+    clearTimeout(timeout);
+    if (packet?.index !== index || packet.samples.length !== frames * 8 || frames > WINDOW_FRAMES)
+      throw new Error("Window unavailable");
+    next = pending();
+    worker.postMessage("continue");
+    return packet.samples;
+  };
+  return { ready, take };
+}
+
+async function parallel(module, model, left, right, sampleRate, lanes) {
+  const workers = [];
+  const peers = [];
+  const count = Math.ceil((left.length + SHIFT) / STRIDE);
   try {
-    self.postMessage({ stage: "loading", progress: null });
-    importScripts("./demucs_free.js");
-    const engine = await libdemucs({ print() {} });
-    let model;
+    for (let lane = 1; lane < lanes; lane++) {
+      const worker = new Worker(self.location.href);
+      workers.push(worker);
+      peers[lane] = startLane(worker, { module, model, left, right, sampleRate, lane, lanes });
+    }
+    let scratch;
+    const engine = await init(module, {
+      receive: new WebAssembly.Suspending(async (index, frames) => {
+        const lane = index % lanes;
+        if (!lane) return 0;
+        const samples = await peers[lane].take(index, frames);
+        engine.HEAPF32.set(samples, scratch >>> 2);
+        self.postMessage({ msg: "PROGRESS_UPDATE", data: (index + 1) / count });
+        return scratch;
+      }),
+      publish() {},
+    });
+    prepareEngine(engine, model);
+    model = null;
+    // Yield to nested worker startup before entering the blocking first pass.
+    const ready = await Promise.all(peers.slice(1).map(peer => peer.ready));
+    if (!ready.every(Boolean)) throw new Error("Worker startup failed");
+    scratch = engine._malloc(WINDOW_FRAMES * 8 * 4);
+    if (!scratch) throw new Error("Window allocation failed");
+    self.postMessage({ stage: "splitting", progress: null });
     try {
-      model = await loadModel(refreshNetwork);
+      return await separate(engine, left, right, sampleRate);
+    } finally {
+      engine._free(scratch);
+    }
+  } finally {
+    for (const worker of workers) worker.terminate();
+  }
+}
+
+function serialEngine() {
+  if (typeof SERIAL_WASM !== "undefined") return compile(SERIAL_WASM).then(module => init(module));
+  importScripts("./demucs_free.js");
+  return libdemucs({ print() {} });
+}
+
+self.onmessage = async ({ data }) => {
+  try {
+    if (data.lane) return await runLane(data);
+    const { left, right, sampleRate, refreshNetwork } = data;
+    self.postMessage({ stage: "loading", progress: null });
+    const lanes = lanesFor(left.length);
+    // Start the model and engine together only after explicit separation.
+    const runtime = lanes > 1 ? compile(WINDOW_WASM) : serialEngine();
+    let model, engine;
+    try {
+      [model, engine] = await Promise.all([loadModel(refreshNetwork), runtime.catch(() => null)]);
     } catch {
       self.postMessage({ stage: "error", reason: "model" });
       return;
     }
     self.postMessage({ stage: "initializing", progress: null });
-    prepareEngine(engine, model);
-    model = null;
-
-    self.postMessage({ stage: "splitting", progress: null });
-    const { vocals, instrumental } = separate(engine, left, right, sampleRate);
+    let result;
+    if (lanes > 1 && engine) {
+      try {
+        result = await parallel(engine, model, left, right, sampleRate, lanes);
+      } catch (error) {
+        console.warn("Using single-worker separation", error);
+        self.postMessage({ stage: "initializing", progress: null });
+      }
+    }
+    if (!result) {
+      if (lanes > 1 || !engine) engine = await serialEngine();
+      prepareEngine(engine, model);
+      model = null;
+      self.postMessage({ stage: "splitting", progress: null });
+      result = await separate(engine, left, right, sampleRate);
+    }
+    const { vocals, instrumental } = result;
     self.postMessage({ stage: "done", vocals, instrumental }, [vocals, instrumental]);
   } catch (error) {
     console.error("Demucs separation failed", error);

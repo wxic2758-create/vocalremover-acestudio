@@ -4,6 +4,9 @@ Runtime
   Sevag Hanssian, free-music-demixer v1.0.0-alpha
   https://github.com/sevagh/free-music-demixer/tree/47f5bc8d3702f48ff7425c68c16f656af7fd5a90
   demucs_free.js and demucs_free.wasm are the unmodified upstream binaries.
+  TrackVocal also packages the JS runtime in split-worker.js and generates
+  an optional windows-*.wasm variant with callbacks around the existing
+  Demucs inference window, for parallel execution on supported desktops.
   The upstream license is included in LICENSE.txt.
 
 Model

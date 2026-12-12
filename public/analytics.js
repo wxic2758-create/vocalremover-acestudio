@@ -48,6 +48,8 @@
     window.clarity = function () { (window.clarity.q ||= []).push(arguments); };
     window.clarity("consentv2", { analytics_Storage: "denied", ad_Storage: "denied" });
     const tag = document.createElement("script");
+    // Mark the extra head script explicitly async so React skips it during hydration.
+    tag.async = true;
     tag.src = "https://www.clarity.ms/tag/" + clarity;
     tag.referrerPolicy = "no-referrer";
     document.head.append(tag);

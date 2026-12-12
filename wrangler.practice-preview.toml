@@ -1,0 +1,19 @@
+name = "trackvocal-practice-3eeea76a"
+main = "worker.practice-preview.mjs"
+compatibility_date = "2026-07-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+preview_urls = false
+routes = []
+
+[assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[observability]
+enabled = false
+
+[vars]
+SHIPSITE_ENVIRONMENT = "preview"

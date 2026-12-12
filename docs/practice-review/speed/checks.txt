@@ -1,0 +1,80 @@
+TrackVocal | https://trackvocal-practice-3eeea76a.wxic2758.workers.dev/
+Rollback 8ef72ba1-d481-4956-8a57-e04c6d47cd9f
+Live     012ce2ff-2978-49ec-987e-134625053661 (100%)
+Deploy bindings: ASSETS, SHIPSITE_ENVIRONMENT=preview. No routes, noindex, nofollow.
+SHA-256 split-worker.js 264f9d783e0d29f7e223a9d92c7a8ec52fbd1bbe8d022b6091aff065307ea159
+SHA-256 windows-*.wasm da61abf6de6e2e8d01cffc7bd8ec9418d34cb52d8cf5db1147724d5fbb7b41a9
+SHA-256 assembled weights 72b17c42d308982ddb5069bc3bf48b81a5aac4cb6516e4366c0fa7cef6df0064
+Source: public/examples/think.mp3 (CC BY 3.0, Ivan Chew & Kara Square, see public/examples/credits.txt).
+Chrome 158.0.8127.108 | MP3 SHA-256 ec79355011f7ac4034e532eb3e91214badc0b240b555396d52ce5fbf3925b648
+4s WAV SHA-256 a5bbee85935655881348721e742566f9dc7b608b04ccd3b4dd04a5aa9b3f4369
+30s WAV SHA-256 7472bf94a3db26d47d61e9b300a126ae5304da07b620ee9e4a969a0cb246203a
+
+Full WAV SHA-256 (separate from PCM-only digests in timings.json). All pairs byte-identical.
+before-test after-test vocals 1c5cd749bd04128d6ee1658bfa2159ba72f637f54bb3e70c33892e18396a2149
+before-test after-test instrumental 47841fc04305842b013cc36b55c7b30ea9e7d3709c212d5b71155a8a1fcfd490
+before-mp3 after-mp3 vocals b07b6606bee7ec3490514ba2624fec86150964b55a94004c0e6898508a5f2aba
+before-mp3 after-mp3 instrumental 7213451b454bdf18cdd5b1068d03a605557a8fc2fa1b1f3cdda098e279f26271
+longbefore-long longafter-long vocals 661aa65edbaeb6fd77da2f2e683261a2ea851634b23ce269f6791174dbb87c91
+longbefore-long longafter-long instrumental a3200e986826439164f63ae222b609720f616c7681d26f3477b20c6383b9b20f
+before-test last vocals 1c5cd749bd04128d6ee1658bfa2159ba72f637f54bb3e70c33892e18396a2149
+before-test last instrumental 47841fc04305842b013cc36b55c7b30ea9e7d3709c212d5b71155a8a1fcfd490
+oldpair-pair newpair-pair vocals 0fc46fe9e120511ac6f6bfd8050d288f7dafdb83cdbcb3bc0c2c6004faace5d5
+oldpair-pair newpair-pair instrumental 641f4d2c53f244a750eba523579f2d17b4833db41e67a0d92377664e1e81f5f8
+before-mp3 fallback-mp3 vocals b07b6606bee7ec3490514ba2624fec86150964b55a94004c0e6898508a5f2aba
+before-mp3 fallback-mp3 instrumental 7213451b454bdf18cdd5b1068d03a605557a8fc2fa1b1f3cdda098e279f26271
+loop/restore 2c4ad599a424e3c6a8768a3083859657428c1061a4161bbfc5c4485e81cde791
+
+Preview Chrome | injected failure cases, excluded from timings
+Cancelled on loading, switched MP3 to WAV. Blocked weight requests, received retry UI.
+Seeded Cache Storage with real staged shards, flipped one byte at position 100 in tail.
+Retry requested only /audio-engine/weights-1312f890b3bd/83886080.bin (94215 bytes). All six cache hashes restored.
+Cross-reload cache hit. Cancelled during parallel inference. Replacement WAV completed and restored saved cue.
+1.25–3.75 loop at 35% vocal gain. Playhead 1.62 after 2.9s. Export and restore each 110250 frames.
+No horizontal overflow at 320, 390, 1440. Playback, original comparison, cue forget and reset passed.
+Optional windows WASM returned simulated 503. Used original WASM and matched both MP3 stems.
+8s WAV exercised 2 lanes. Old worker supplied locally. New worker from preview. Weights supplied locally.
+
+WebKit 26.5 | Playwright iPhone 13 emulation 390x664, not a hardware iPhone.
+Preview HTML and runtime. Intercepted weight responses using verified staged bytes. Old worker supplied locally for comparison.
+Original single-worker WASM used. Same PCM hashes before and after. MP3 PCM differs between WebKit and Chrome in both versions.
+Both runs show native placard and WebKitBlobResource console warnings on source replacement, no page exception.
+vocals 529200 1856a4059d16b6b40258ea45579c5a23e36514a76cae37f4e35bc3f11c74c418
+instrumental 529200 a9410594a03e875d6bf7d971a8daac33fb739a2fbe959da93145f7509d5ccc93
+PASS WebKit demo loop cue invite cancel replacement MP3 split play and download
+
+Pass the mic | browser QR decoding, separate recipient, simulated cancelled share and denied clipboard
+Bold https://trackvocal-practice-3eeea76a.wxic2758.workers.dev/pass-the-mic/#brave 1080 1350
+Warm https://trackvocal-practice-3eeea76a.wxic2758.workers.dev/pass-the-mic/#soft 1080 1350
+Electric https://trackvocal-practice-3eeea76a.wxic2758.workers.dev/pass-the-mic/#loud 1080 1350
+round 1 [ 1, 1 ]
+round 2 [ 1, 0.3199999928474426 ]
+round 3 [ 1, 0 ]
+Karaoke picker
+PASS
+No engine requests for demo/mixer/pass. Only same-origin GET observed on HTTPS. No invite sent.
+
+node --experimental-strip-types --test tests/*.test.mjs tests/practice.test.ts
+✔ analytics requires an opted-in anonymous visitor on a clean public production URL (4.280333ms)
+✔ only allowlisted core events enter the frame and only public terms loads Clarity (1.313917ms)
+✔ the frame applies consent and canonical page defaults before initialization (1.350917ms)
+✔ OAuth uses a one-time state cookie, PKCE, verified ID token and revocable session (26.319625ms)
+✔ rejection, invalid identity and unsafe return paths never create sessions (46.19975ms)
+✔ Worker preserves both logout cookies and response security headers (0.706417ms)
+✔ missing credentials disable sign-in and return a readable error (0.300125ms)
+✔ a cue contains only valid times and gains (0.9315ms)
+✔ the playhead wraps to A and can stop at B without rounding the selection (0.109833ms)
+✔ PCM WAV uses only the requested frames, applies levels, duplicates mono and clips (0.447666ms)
+✔ reject disguised audio, malformed M4A lengths and unsupported extensions (0.636833ms)
+✔ the optional window build preserves exports, adds exactly two imports, and rejects other builds (175.845333ms)
+✔ only eligible desktops use multiple windows, with memory and length limits (2.773083ms)
+✔ accept only the expected full, ordered float window and acknowledge consumption (0.783875ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 232.09725
+TypeScript --noEmit passed. git diff --check passed.

@@ -3,6 +3,7 @@
 import { gzipSync } from "node:zlib";
 import { createHash } from "node:crypto";
 import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
+import { windowEngine } from "./window-engine.mjs";
 
 const source = await readFile("public/audio-engine/split-worker.js", "utf8");
 const constant = name => {
@@ -43,4 +44,15 @@ for (let offset = 0; offset < bytes.length; offset += partSize) {
 // Older browsers without streaming gzip can still use the same-origin package.
 await copyFile("node_modules/fflate/umd/index.js", "dist/audio-engine/fflate-0.8.3.js");
 await copyFile("node_modules/fflate/LICENSE", "dist/audio-engine/FFLATE-LICENSE.txt");
-await writeFile("dist/audio-engine/split-worker.js", "const PACKED_MODEL = " + JSON.stringify(parts) + ";\n" + source);
+const original = await readFile("public/audio-engine/demucs_free.wasm");
+const parallel = await windowEngine(original);
+const hash = file => createHash("sha256").update(file).digest("hex").slice(0, 12);
+const runtime = await readFile("public/audio-engine/demucs_free.js", "utf8");
+const windows = "windows-" + hash(parallel) + ".wasm";
+await writeFile("dist/audio-engine/" + windows, parallel);
+const bundle = `const PACKED_MODEL = ${JSON.stringify(parts)};
+const WINDOW_WASM = "${windows}";
+const SERIAL_WASM = "demucs_free.wasm?v=${hash(original)}";
+${runtime}
+${source}`;
+await writeFile("dist/audio-engine/split-worker.js", bundle);

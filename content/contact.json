@@ -8,7 +8,7 @@
     {
       "id": "quick-checks",
       "title": "Before you write",
-      "body": "First use may need up to 84 MB for the model. Keep the tab open and use Retry separation after a connection failure. For a file error, check for mono or stereo MP3 or PCM WAV, five minutes or less and no more than 80 MiB."
+      "body": "Keep this tab open while a song separates. The first split may need up to 84 MB. Choose Retry after a network failure. Use a mono or stereo MP3, PCM WAV, FLAC or M4A, at most five minutes and 80 MiB. If a browser cannot decode an M4A or FLAC, try an unprotected MP3 or PCM WAV."
     },
     {
       "id": "message-details",

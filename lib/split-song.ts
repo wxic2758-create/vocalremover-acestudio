@@ -77,12 +77,7 @@ function runWorker(
   });
 }
 
-export async function splitSong(
-  file: File,
-  signal: AbortSignal,
-  onProgress: (progress: SplitProgress) => void,
-  refreshNetwork = false,
-) {
+export async function decodeSong(file: File, signal: AbortSignal) {
   const bytes = await file.arrayBuffer();
   signal.throwIfAborted();
   if (!isSupportedContainer(file.name, bytes)) throw new UnreadableSong();
@@ -96,6 +91,16 @@ export async function splitSong(
   signal.throwIfAborted();
 
   if (audio.duration > MAX_SECONDS || audio.numberOfChannels > 2) throw new UnsupportedLength();
+  return audio;
+}
+
+export async function splitSong(
+  file: File,
+  signal: AbortSignal,
+  onProgress: (progress: SplitProgress) => void,
+  refreshNetwork = false,
+) {
+  const audio = await decodeSong(file, signal);
   const left = new Float32Array(audio.getChannelData(0));
   const right = new Float32Array(audio.getChannelData(audio.numberOfChannels === 1 ? 0 : 1));
   const result = await runWorker(left, right, signal, onProgress, refreshNetwork);
@@ -103,11 +108,11 @@ export async function splitSong(
 }
 
 export function acceptsSong(file: File): boolean {
-  return /\.(mp3|wav)$/i.test(file.name);
+  return /\.(mp3|wav|flac|m4a)$/i.test(file.name);
 }
 
 // Browser decoders can recognize formats even when the file was renamed.
-function isSupportedContainer(name: string, bytes: ArrayBuffer) {
+export function isSupportedContainer(name: string, bytes: ArrayBuffer) {
   const data = new Uint8Array(bytes);
   if (/\.mp3$/i.test(name)) {
     return (
@@ -116,6 +121,9 @@ function isSupportedContainer(name: string, bytes: ArrayBuffer) {
     );
   }
   const view = new DataView(bytes);
+  if (/\.flac$/i.test(name)) return data.length > 8 && view.getUint32(0) === 0x664c6143;
+  if (/\.m4a$/i.test(name)) return audioOnlyMp4(view);
+  if (!/\.wav$/i.test(name)) return false;
   if (data.length < 12 || view.getUint32(0) !== 0x52494646 || view.getUint32(8) !== 0x57415645) return false;
   for (let offset = 12; offset + 8 <= data.length; ) {
     const size = view.getUint32(offset + 4, true);
@@ -129,4 +137,35 @@ function isSupportedContainer(name: string, bytes: ArrayBuffer) {
     offset = start + size + (size % 2);
   }
   return false;
+}
+
+// Only accept audio M4A. Walk the movie's track headers without trusting
+// extensions or scanning compressed samples for a coincidental signature.
+function audioOnlyMp4(view: DataView) {
+  if (view.byteLength < 16 || view.getUint32(4) !== 0x66747970) return false;
+  const branch = [0x6d6f6f76, 0x7472616b, 0x6d646961]; // moov > trak > mdia
+  let sound = false;
+  function walk(start: number, end: number, depth: number): boolean {
+    for (let i = start; i < end;) {
+      if (i + 8 > end) return false;
+      let size = view.getUint32(i);
+      const type = view.getUint32(i + 4);
+      let header = 8;
+      if (size === 1) {
+        if (i + 16 > end || view.getUint32(i + 8) !== 0) return false;
+        size = view.getUint32(i + 12);
+        header = 16;
+      } else if (!size) size = end - i;
+      if (size < header || i + size > end) return false;
+      if (depth < branch.length && type === branch[depth]) {
+        if (!walk(i + header, i + size, depth + 1)) return false;
+      } else if (depth === branch.length && type === 0x68646c72) {
+        if (size < header + 12 || view.getUint32(i + header + 8) !== 0x736f756e) return false;
+        sound = true;
+      }
+      i += size;
+    }
+    return true;
+  }
+  return walk(0, view.byteLength, 0) && sound;
 }

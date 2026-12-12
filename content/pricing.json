@@ -1,8 +1,8 @@
 {
-  "title": "TrackVocal | Pricing for Vocal Remover Plans",
-  "description": "Use local vocal separation free. Review the planned Rehearsal and Setlist options and their proposed cloud limits.",
-  "h1": "Studio pricing",
-  "heroText": "Split a song free on your device. Rehearsal and Setlist cloud plans are coming soon.",
+  "title": "TrackVocal Pricing – Free Vocal Removal and WAV Exports",
+  "description": "See what you can use for free, including full stem downloads, A/B loops and rehearsal mixes. Check supported formats and practical limits before starting.",
+  "h1": "Free from start to WAV.",
+  "heroText": "No subscription, card or sign-up. Your own device does the work, so you can keep practicing without counting credits.",
   "ctas": [
     {
       "label": "Split a song free",
@@ -13,175 +13,47 @@
   "sections": [
     {
       "id": "plans",
-      "title": "Free today. Cloud plans coming soon.",
-      "body": "Only the free local studio is available. Future plan prices are shown in US dollars.",
+      "title": "What you get for $0",
+      "body": "The local studio is the only plan available today.",
       "items": [
         {
-          "title": "Free",
-          "body": "One mono or stereo MP3 or PCM WAV, up to five minutes and 80 MiB. Separate and download both tracks on your device without an account. First use requires the model download."
+          "title": "Two full tracks",
+          "body": "Keep the whole vocal and instrumental WAV. Choose a different balance and download the mix too."
         },
         {
-          "title": "Rehearsal — Coming soon",
-          "body": "For weekly practice without tying up your device. $9.99 a month after the new-customer offer. Includes 80 audio minutes a month."
+          "title": "Practice tools",
+          "body": "Loop a passage, save a cue in this browser or sing a line with a quieter guide each time."
         },
         {
-          "title": "Rehearsal — Coming soon",
-          "body": "$99.90 a year, 80 audio minutes a month. For regular practice throughout the year."
-        },
-        {
-          "title": "Setlist — Coming soon",
-          "body": "For preparing several songs for the same rehearsal. $17.99 a month, 150 audio minutes a month."
-        },
-        {
-          "title": "Setlist — Coming soon",
-          "body": "$179.90 a year, 150 audio minutes a month. For groups preparing sets throughout the year."
+          "title": "As many takes as you need",
+          "body": "Work on one file at a time. There is no daily or monthly allowance for local runs."
         }
       ]
     },
     {
-      "id": "comparison",
-      "title": "Compare Plan Limits",
-      "body": "The planned cloud options would send submitted audio to a server and make results available for 24 hours. The current free studio runs locally. See the [privacy policy](/privacy/).",
-      "table": {
-        "caption": "Processing and file limits",
-        "columns": [
-          "Feature",
-          "Free",
-          "Rehearsal",
-          "Setlist"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Queue",
-              "No cloud queue",
-              "Standard",
-              "Priority"
-            ],
-            "recordKey": "queue",
-            "observedAt": "2026-12-05T16:13:25.621Z"
-          },
-          {
-            "cells": [
-              "Songs per submission",
-              "1",
-              "1",
-              "Up to 5"
-            ],
-            "recordKey": "songs-per-submission",
-            "observedAt": "2026-12-05T16:13:25.621Z"
-          },
-          {
-            "cells": [
-              "Cloud track length",
-              "Not applicable",
-              "Up to 8 minutes",
-              "Up to 15 minutes"
-            ],
-            "recordKey": "cloud-track-length",
-            "observedAt": "2026-12-05T16:13:25.621Z"
-          },
-          {
-            "cells": [
-              "Cloud file size",
-              "Not applicable",
-              "Up to 100 MB",
-              "Up to 200 MB"
-            ],
-            "recordKey": "cloud-file-size",
-            "observedAt": "2026-12-05T16:13:25.621Z"
-          }
-        ],
-        "lastCheckedAt": "2026-12-05T16:13:25.621Z"
-      }
-    },
-    {
-      "id": "faq",
-      "title": "Billing FAQ",
-      "body": "These billing details apply to the planned cloud subscriptions."
-    },
-    {
-      "id": "trust",
-      "title": "Checkout",
-      "body": "Checkout is closed. The free local studio requires no payment details."
+      "id": "limits",
+      "title": "Before you start",
+      "body": "Choose a mono or stereo MP3, PCM WAV, FLAC or audio-only M4A, up to 5 minutes and 80 MiB. Browser support varies by codec. The first split may download up to 84 MB. For a quick cut, use [Audio Looper](/audio-looper/) without downloading the model."
     }
   ],
   "faq": [
     {
-      "question": "How do you count cloud audio minutes?",
-      "answer": "Each input file’s duration rounds up to the next whole minute. A 3-minute, 10-second song uses 4 minutes total for both tracks. The allowance refreshes monthly on either billing option, and unused minutes do not carry over."
+      "question": "Is there a preview cutoff?",
+      "answer": "No. For supported files, both downloads cover the whole song. Only the optional demo is a short excerpt."
     },
     {
-      "question": "What if I use all my cloud minutes?",
-      "answer": "No more cloud jobs can start until your allowance refreshes. Compare Setlist if you’re on Rehearsal, or use the free device option in the meantime."
-    },
-    {
-      "question": "When does my subscription renew?",
-      "answer": "Your subscription renews monthly or yearly, depending on what you choose. Checkout shows what you’ll pay before you confirm."
-    },
-    {
-      "question": "Can I stop renewal?",
-      "answer": "Yes. Cancel before your next renewal to avoid the next charge. You keep access through the end of the period you’ve already paid for. See the [subscription terms](/terms/)."
-    },
-    {
-      "question": "How do I ask for a refund?",
-      "answer": "Read the [refund policy](/refund/) for eligibility and how to request a refund."
+      "question": "Can I buy more minutes or cloud processing?",
+      "answer": "There is no checkout or paid cloud processing today. If you hit a device limit, try a shorter recording or use a desktop browser."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Product",
-        "name": "TrackVocal",
-        "url": "https://site.example/pricing/",
-        "description": "On-device and cloud plans for splitting songs into vocal and instrumental tracks."
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How do you count cloud audio minutes?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Each input file’s duration rounds up to the next whole minute. A 3-minute, 10-second song uses 4 minutes total for both tracks. The allowance refreshes monthly on either billing option, and unused minutes do not carry over."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What if I use all my cloud minutes?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No more cloud jobs can start until your allowance refreshes. Compare Setlist if you’re on Rehearsal, or use the free device option in the meantime."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "When does my subscription renew?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Your subscription renews monthly or yearly, depending on what you choose. Checkout shows what you’ll pay before you confirm."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I stop renewal?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Cancel before your next renewal to avoid the next charge. You keep access through the end of the period you’ve already paid for. See the subscription terms."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I ask for a refund?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Read the refund policy for eligibility and how to request a refund."
-            }
-          }
-        ]
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Free from start to WAV.",
+    "url": "https://site.example/pricing/",
+    "description": "See what you can use for free, including full stem downloads, A/B loops and rehearsal mixes. Check supported formats and practical limits before starting.",
+    "about": {
+      "@id": "https://site.example/#app"
+    }
   }
 }

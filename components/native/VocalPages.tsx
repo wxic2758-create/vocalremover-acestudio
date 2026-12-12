@@ -5,6 +5,11 @@ import { imageDerivatives } from "../../lib/images";
 import { isPreviewDeployment, normalizeRoutePath, type SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { PreviewSignInNotice } from "./StudioNotices";
+import { Icon } from "./Icons";
+import { StudioNav } from "./StudioNav";
+import { ToolArt } from "./ToolArt";
+import { toolLinks } from "../../lib/studio-tools";
+import { Challenge } from "./Practice";
 import { SongSplitter } from "./SongSplitter";
 import { AccountArea } from "../AccountArea";
 import type { NativeRouteProps } from "./registry";
@@ -35,16 +40,10 @@ export function PageChrome({ config, pathname, children, showAccount = true }: {
       <header className="vocal-header">
         <Container className="vocal-header-inner">
           <a href="/" className="vocal-brand">
-            {config.brandLogo ? <img className="brand-logo" src={config.brandLogo} alt="" width="31" height="31" /> : null}
+            {config.brandLogo ? <img className="brand-logo" src={config.brandLogo} alt="" width="38" height="38" /> : null}
             <span>{config.brandName}</span>
           </a>
-          <nav aria-label={t.primaryNavigation}>
-            {config.nav.map((link) => (
-              <a key={link.href} href={link.href} aria-current={normalizeRoutePath(link.href) === pathname ? "page" : undefined}>
-                {link.label}
-              </a>
-            ))}
-          </nav>
+          <StudioNav pathname={pathname==="/"?"/":pathname+"/"}/>
           {showAccount && (isPreviewDeployment() && process.env.NEXT_PUBLIC_STUDIO_PREVIEW === "1" ? (
             <PreviewSignInNotice />
           ) : <AccountArea t={t} />)}
@@ -54,7 +53,7 @@ export function PageChrome({ config, pathname, children, showAccount = true }: {
       <footer className="vocal-footer">
         <Container className="vocal-footer-inner">
           <div>
-            <a className="vocal-brand" href="/">{config.brandName}</a>
+            <a className="vocal-brand" href="/"><img src="/brand/logo.svg" alt="" width="32" height="32"/>{config.brandName}</a>
             {config.footerNote ? <p><InlineCopy text={config.footerNote} /></p> : null}
           </div>
           {config.footerGroups?.map((group) => (
@@ -72,7 +71,7 @@ export function PageChrome({ config, pathname, children, showAccount = true }: {
 function PageActions({ content, config }: { content: PageContent; config: SiteConfig }) {
   return content.ctas.filter((cta) => !cta.action || cta.action === "link").map((cta) => (
     <a className="vocal-action" key={cta.href} href={cta.href.startsWith("#") ? cta.href : resolveHref(cta.href, config.routes)}>
-      {cta.label}
+      {cta.label}<Icon name="arrow" size={18}/>
     </a>
   ));
 }
@@ -170,6 +169,15 @@ function ArticleSections({ content, config, pathname }: { content: PageContent; 
             action={<PageActions content={content} config={config} />}
           />;
         }
+        if(section.steps?.length){
+          return <section className="steps-section" key={section.id} id={section.id}>
+            <Container><h2>{section.title}</h2>{section.body&&<p><InlineCopy text={section.body}/></p>}
+              <ol>{section.steps.map((step,i)=><li key={step.title}>
+                <span>0{i+1}</span><h3>{step.title}</h3><p><InlineCopy text={step.body}/></p>
+              </li>)}</ol>
+            </Container>
+          </section>;
+        }
         const art = section.image ?? plannedImage(config, pathname, section.id);
         const pricingPlans = pathname === "/pricing" && section.id === "plans" && section.items?.length;
         const faq = section.id === "faq" && content.faq?.length ? content.faq : null;
@@ -179,9 +187,7 @@ function ArticleSections({ content, config, pathname }: { content: PageContent; 
             {pricingPlans ? <PlanCards items={section.items ?? []} /> : <Points
               items={(section.items ?? []).map((point) => ({ title: point.title, text: <InlineCopy text={point.body} /> }))}
             />}
-            {section.steps?.length ? <Points ordered
-              items={section.steps.map((step) => ({ title: step.title, text: <InlineCopy text={step.body} /> }))}
-            /> : null}
+
             {section.table ? <SectionTable table={section.table} /> : null}
             {faq ? <Faq entries={faq} /> : null}
           </Section>
@@ -199,7 +205,7 @@ function Faq({ entries }: { entries: NonNullable<PageContent["faq"]> }) {
     <div className="vocal-faq">
       {entries.map(({ question, answer }) => (
         <details key={question}>
-          <summary>{question}</summary>
+          <summary>{question}<Icon name="plus" size={22}/></summary>
           <p><InlineCopy text={answer} /></p>
         </details>
       ))}
@@ -207,40 +213,42 @@ function Faq({ entries }: { entries: NonNullable<PageContent["faq"]> }) {
   );
 }
 
-export function VocalHome({ content, config, route }: NativeRouteProps) {
-  const pathname = normalizeRoutePath(route.path);
-  const t = uiStringsFor(config.language);
-  const spec = config.toolSpecs?.find(({ id }) => id === "split-song");
-  return (
-    <PageChrome config={config} pathname={pathname}>
-      <div className="studio-shell">
-        <Container>
-          <div className="studio-intro">
-            <div><h1>{content.h1}</h1><p>{content.heroText}</p></div>
-            <picture><source srcSet="/images/derived/listening.w480.avif" type="image/avif" /><img src="/images/derived/listening.w480.webp" alt="" width="330" height="190" /></picture>
-          </div>
-          {spec ? <SongSplitter t={t} initialStem={pathname === "/acapella-extractor" ? "vocals" : "instrumental"} /> : null}
-        </Container>
+function ToolShelf({pathname}:{pathname:string}){
+  return <section className="studio-directory" id="audio-tools" aria-labelledby="audio-tools-title">
+    <Container>
+      <div className="shelf-heading">
+        <h2 id="audio-tools-title">More audio tools</h2>
+        <a href="/pass-the-mic/">Try the singing challenge <Icon name="arrow" size={17}/></a>
       </div>
-      <section className="studio-directory" id="audio-tools" aria-labelledby="audio-tools-title">
-        <Container>
-          <h2 id="audio-tools-title">Audio tools</h2>
-          <div className="studio-tool-links">
-            {[
-              ["/", "Vocal Remover", "Compare voice and backing side by side."],
-              ["/acapella-extractor/", "Acapella Extractor", "Study the phrasing of a vocal in isolation."],
-              ["/karaoke-maker/", "Karaoke Maker", "Rehearse with backing and a quiet guide."],
-            ].map(([href, name, description]) => (
-              <a key={href} href={href} aria-current={normalizeRoutePath(href) === pathname ? "page" : undefined}>
-                <strong>{name}</strong><span>{description}</span>
-              </a>
-            ))}
-          </div>
-        </Container>
-      </section>
-      <ArticleSections content={content} config={config} pathname={pathname} />
-    </PageChrome>
-  );
+      <div className="studio-tool-links">
+        {toolLinks.filter(t=>normalizeRoutePath(t.path)!==pathname).map(({path,name,summary})=>{
+          const kind=path.split("/")[1]||"vocal-remover";
+          return <a key={path} href={path} data-tool={kind}>
+            <ToolArt kind={kind}/><Icon name="diagonal" size={22}/>
+            <strong>{name}</strong><span>{summary}</span>
+          </a>;
+        })}
+      </div>
+    </Container>
+  </section>;
+}
+
+export function VocalHome({content, config, route}: NativeRouteProps){
+  const pathname=normalizeRoutePath(route.path);
+  const t=uiStringsFor(config.language);
+  const challenge=pathname==="/pass-the-mic";
+  return <PageChrome config={config} pathname={pathname}>
+    <Container className="studio-shell">
+      {challenge?<Challenge heading={content.h1} description={content.heroText}/>:<SongSplitter t={t} path={pathname} h1={content.h1} intro={content.heroText} label={content.eyebrow||route.navLabel||"Audio studio"}/>}
+    </Container>
+    {!challenge&&<ToolShelf pathname={pathname}/>}
+    <ArticleSections content={content} config={config} pathname={pathname}/>
+    <div className="last-note"><Container>
+      <div><Icon name={challenge?"music":"mic"} size={29}/><h2>{challenge?"Make it your song.":"Pass the mic."}</h2>
+        <p>{challenge?"Set the vocal level and try three rounds with your own file.":"One hook, three rounds. See if a friend can take the last one solo."}</p></div>
+      <a href={challenge?"/karaoke-maker/":"/pass-the-mic/"} className="cta">{challenge?"Make a backing track":"Try the challenge"}<Icon name="arrow"/></a>
+    </Container></div>
+  </PageChrome>;
 }
 
 export function VocalArticle({ route, content, config }: NativeRouteProps) {
