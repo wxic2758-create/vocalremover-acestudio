@@ -1,0 +1,2107 @@
+{
+  "before": [
+    {
+      "sample": "test",
+      "mode": "cold",
+      "utc_ms": 1797053729692,
+      "env": {
+        "hw": 14,
+        "mem": 32,
+        "pre": 3.8286,
+        "transfer": 967686
+      },
+      "total": 106.9361,
+      "clicked_at": 0.0587,
+      "input_decode": 0.0049,
+      "worker_startup": 0.3112,
+      "WASM": [
+        {
+          "asset": "demucs_free.js",
+          "start": 0.4054,
+          "end": 0.6605,
+          "transfer": 64402
+        },
+        {
+          "asset": "demucs_free.wasm",
+          "start": 0.6639,
+          "end": 1.2848,
+          "transfer": 564219
+        }
+      ],
+      "parts": [
+        {
+          "offset": 0,
+          "start": 1.2942,
+          "end": 35.004,
+          "bytes": 14544825,
+          "transfer": 14545125,
+          "protocol": "h2"
+        },
+        {
+          "offset": 16777216,
+          "start": 1.2944,
+          "end": 68.099,
+          "bytes": 14591924,
+          "transfer": 14592224,
+          "protocol": "h2"
+        },
+        {
+          "offset": 33554432,
+          "start": 1.2944,
+          "end": 52.7234,
+          "bytes": 14526820,
+          "transfer": 14527120,
+          "protocol": "h2"
+        },
+        {
+          "offset": 50331648,
+          "start": 35.141,
+          "end": 87.4342,
+          "bytes": 14473897,
+          "transfer": 14474197,
+          "protocol": "h2"
+        },
+        {
+          "offset": 67108864,
+          "start": 52.8614,
+          "end": 90.2613,
+          "bytes": 14458192,
+          "transfer": 14458492,
+          "protocol": "h2"
+        },
+        {
+          "offset": 83886080,
+          "start": 68.3014,
+          "end": 82.1913,
+          "bytes": 94215,
+          "transfer": 94515,
+          "protocol": "h2"
+        }
+      ],
+      "download": 88.9671,
+      "cached_bytes": 0,
+      "loaded_at": 90.5294,
+      "model_init": 0.1878,
+      "inference": 16.2061,
+      "window_count": 1,
+      "heap_bytes": 1955004416,
+      "wav": 0.0064,
+      "to_playable": 0.0064,
+      "resources": [
+        "split-worker.js",
+        "demucs_free.js",
+        "demucs_free.wasm",
+        "0.bin",
+        "16777216.bin",
+        "33554432.bin",
+        "50331648.bin",
+        "67108864.bin",
+        "83886080.bin"
+      ],
+      "pcm": [
+        [
+          176400,
+          "00a1b2c48672d5e24a2f585cc5805d81fabe20a825f142e77d7f9a78af6b985a"
+        ],
+        [
+          176400,
+          "ae178e7a691e0f53d68d180435ed86e30c8c5a5a7e5f8965d723740ab220cd08"
+        ]
+      ]
+    },
+    {
+      "sample": "test",
+      "mode": "warm",
+      "utc_ms": 1797053837754,
+      "env": {
+        "hw": 14,
+        "mem": 32,
+        "pre": 3.8286,
+        "transfer": 967686
+      },
+      "total": 16.9216,
+      "clicked_at": 0.0584,
+      "input_decode": 0.0016,
+      "worker_startup": 0.2726,
+      "WASM": [
+        {
+          "asset": "demucs_free.js",
+          "start": 0.3471,
+          "end": 0.5901,
+          "transfer": 300
+        },
+        {
+          "asset": "demucs_free.wasm",
+          "start": 0.5928,
+          "end": 0.9598,
+          "transfer": 300
+        }
+      ],
+      "parts": [],
+      "download": 0,
+      "cached_bytes": 72689873,
+      "loaded_at": 1.427,
+      "model_init": 0.1646,
+      "inference": 15.3206,
+      "window_count": 1,
+      "heap_bytes": 1955004416,
+      "wav": 0.0055,
+      "to_playable": 0.0039,
+      "resources": [
+        "split-worker.js",
+        "demucs_free.js",
+        "demucs_free.wasm"
+      ],
+      "pcm": [
+        [
+          176400,
+          "00a1b2c48672d5e24a2f585cc5805d81fabe20a825f142e77d7f9a78af6b985a"
+        ],
+        [
+          176400,
+          "ae178e7a691e0f53d68d180435ed86e30c8c5a5a7e5f8965d723740ab220cd08"
+        ]
+      ]
+    },
+    {
+      "sample": "mp3",
+      "mode": "cold",
+      "utc_ms": 1797053860974,
+      "env": {
+        "hw": 14,
+        "mem": 32,
+        "pre": 4.0232,
+        "transfer": 967686
+      },
+      "total": 129.4968,
+      "clicked_at": 0.051,
+      "input_decode": 0.0088,
+      "worker_startup": 0.2598,
+      "WASM": [
+        {
+          "asset": "demucs_free.js",
+          "start": 0.3493,
+          "end": 0.7326,
+          "transfer": 64402
+        },
+        {
+          "asset": "demucs_free.wasm",
+          "start": 0.7371,
+          "end": 1.5073,
+          "transfer": 564219
+        }
+      ],
+      "parts": [
+        {
+          "offset": 0,
+          "start": 1.5162,
+          "end": 39.8312,
+          "bytes": 14544825,
+          "transfer": 14545125,
+          "protocol": "h2"
+        },
+        {
+          "offset": 16777216,
+          "start": 1.5164,
+          "end": 44.0714,
+          "bytes": 14591924,
+          "transfer": 14592224,
+          "protocol": "h2"
+        },
+        {
+          "offset": 33554432,
+          "start": 1.5165,
+          "end": 57.1074,
+          "bytes": 14526820,
+          "transfer": 14527120,
+          "protocol": "h2"
+        },
+        {
+          "offset": 50331648,
+          "start": 39.946,
+          "end": 72.9744,
+          "bytes": 14473897,
+          "transfer": 14474197,
+          "protocol": "h2"
+        },
+        {
+          "offset": 67108864,
+          "start": 44.186,
+          "end": 81.2532,
+          "bytes": 14458192,
+          "transfer": 14458492,
+          "protocol": "h2"
+        },
+        {
+          "offset": 83886080,
+          "start": 57.2165,
+          "end": 67.6897,
+          "bytes": 94215,
+          "transfer": 94515,
+          "protocol": "h2"
+        }
+      ],
+      "download": 79.737,
+      "cached_bytes": 0,
+      "loaded_at": 81.4105,
+      "model_init": 0.1808,
+      "inference": 47.8848,
+      "window_count": 3,
+      "heap_bytes": 1966669824,
+      "wav": 0.0125,
+      "to_playable": 0.0082,
+      "resources": [
+        "split-worker.js",
+        "demucs_free.js",
+        "demucs_free.wasm",
+        "0.bin",
+        "16777216.bin",
+        "33554432.bin",
+        "50331648.bin",
+        "67108864.bin",
+        "83886080.bin"
+      ],
+      "pcm": [
+        [
+          529200,
+          "46d087424c6aff43717805f9dba7480b860be34e2939e6f6ff5e4d9d2e34b43a"
+        ],
+        [
+          529200,
+          "4a15a41046c04404584d0c5764f92474eaa68fc7fd9b274e28f603eab1e95d89"
+        ]
+      ]
+    },
+    {
+      "sample": "mp3",
+      "mode": "warm",
+      "utc_ms": 1797053991230,
+      "env": {
+        "hw": 14,
+        "mem": 32,
+        "pre": 4.0232,
+        "transfer": 967686
+      },
+      "total": 49.3778,
+      "clicked_at": 0.042,
+      "input_decode": 0.0087,
+      "worker_startup": 0.2389,
+      "WASM": [
+        {
+          "asset": "demucs_free.js",
+          "start": 0.3023,
+          "end": 0.4939,
+          "transfer": 300
+        },
+        {
+          "asset": "demucs_free.wasm",
+          "start": 0.4965,
+          "end": 0.703,
+          "transfer": 300
+        }
+      ],
+      "parts": [],
+      "download": 0,
+      "cached_bytes": 72689873,
+      "loaded_at": 1.1418,
+      "model_init": 0.1653,
+      "inference": 48.0501,
+      "window_count": 3,
+      "heap_bytes": 1966669824,
+      "wav": 0.0127,
+      "to_playable": 0.0079,
+      "resources": [
+        "split-worker.js",
+        "demucs_free.js",
+        "demucs_free.wasm"
+      ],
+      "pcm": [
+        [
+          529200,
+          "46d087424c6aff43717805f9dba7480b860be34e2939e6f6ff5e4d9d2e34b43a"
+        ],
+        [
+          529200,
+          "4a15a41046c04404584d0c5764f92474eaa68fc7fd9b274e28f603eab1e95d89"
+        ]
+      ]
+    },
+    {
+      "sample": "test",
+      "mode": "cold",
+      "utc_ms": 1797054052020,
+      "env": {
+        "hw": 14,
+        "mem": 32,
+        "pre": 3.825,
+        "transfer": 967686
+      },
+      "total": 114.5481,
+      "clicked_at": 0.0546,
+      "input_decode": 0.0022,
+      "worker_startup": 0.2576,
+      "WASM": [
+        {
+          "asset": "demucs_free.js",
+          "start": 0.3475,
+          "end": 0.6651,
+          "transfer": 64402
+        },
+        {
+          "asset": "demucs_free.wasm",
+          "start": 0.6678,
+          "end": 1.4473,
+          "transfer": 564219
+        }
+      ],
+      "parts": [
+        {
+          "offset": 0,
+          "start": 1.4546,
+          "end": 34.5957,
+          "bytes": 14544825,
+          "transfer": 14545125,
+          "protocol": "h2"
+        },
+        {
+          "offset": 16777216,
+          "start": 1.4548,
+          "end": 63.958,
+          "bytes": 14591924,
+          "transfer": 14592224,
+          "protocol": "h2"
+        },
+        {
+          "offset": 33554432,
+          "start": 1.4548,
+          "end": 82.0304,
+          "bytes": 14526820,
+          "transfer": 14527120,
+          "protocol": "h2"
+        },
+        {
+          "offset": 50331648,
+          "start": 34.709,
+          "end": 88.8156,
+          "bytes": 14473897,
+          "transfer": 14474197,
+          "protocol": "h2"
+        },
+        {
+          "offset": 67108864,
+          "start": 64.0779,
+          "end": 97.2994,
+          "bytes": 14458192,
+          "transfer": 14458492,
+          "protocol": "h2"
+        },
+        {
+          "offset": 83886080,
+          "start": 82.1733,
+          "end": 85.3533,
+          "bytes": 94215,
+          "transfer": 94515,
+          "protocol": "h2"
+        }
+      ],
+      "download": 95.8448,
+      "cached_bytes": 0,
+      "loaded_at": 97.463,
+      "model_init": 0.1655,
+      "inference": 16.8997,
+      "window_count": 1,
+      "heap_bytes": 1955004416,
+      "wav": 0.0076,
+      "to_playable": 0.0123,
+      "resources": [
+        "split-worker.js",
+        "demucs_free.js",
+        "demucs_free.wasm",
+        "0.bin",
+        "16777216.bin",
+        "33554432.bin",
+        "50331648.bin",
+        "67108864.bin",
+        "83886080.bin"
+      ],
+      "pcm": [
+        [
+          176400,
+          "00a1b2c48672d5e24a2f585cc5805d81fabe20a825f142e77d7f9a78af6b985a"
+        ],
+        [
+          176400,
+          "ae178e7a691e0f53d68d180435ed86e30c8c5a5a7e5f8965d723740ab220cd08"
+        ]
+      ]
+    },
+    {
+      "sample": "test",
+      "mode": "warm",
+      "utc_ms": 1797054169076,
+      "env": {
+        "hw": 14,
+        "mem": 32,
+        "pre": 3.825,
+        "transfer": 967686
+      },
+      "total": 20.2139,
+      "clicked_at": 0.0456,
+      "input_decode": 0.003,
+      "worker_startup": 0.3217,
+      "WASM": [
+        {
+          "asset": "demucs_free.js",
+          "start": 0.3839,
+          "end": 0.6501,
+          "transfer": 300
+        },
+        {
+          "asset": "demucs_free.wasm",
+          "start": 0.6566,
+          "end": 0.902,
+          "transfer": 300
+        }
+      ],
+      "parts": [],
+      "download": 0,
+      "cached_bytes": 72689873,
+      "loaded_at": 1.4336,
+      "model_init": 0.1901,
+      "inference": 18.5778,
+      "window_count": 1,
+      "heap_bytes": 1955004416,
+      "wav": 0.0067,
+      "to_playable": 0.0057,
+      "resources": [
+        "split-worker.js",
+        "demucs_free.js",
+        "demucs_free.wasm"
+      ],
+      "pcm": [
+        [
+          176400,
+          "00a1b2c48672d5e24a2f585cc5805d81fabe20a825f142e77d7f9a78af6b985a"
+        ],
+        [
+          176400,
+          "ae178e7a691e0f53d68d180435ed86e30c8c5a5a7e5f8965d723740ab220cd08"
+        ]
+      ]
+    },
+    {
+      "sample": "test",
+      "mode": "cold",
+      "utc_ms": 1797054208857,
+      "env": {
+        "hw": 14,
+        "mem": 32,
+        "pre": 3.6843,
+        "transfer": 967686
+      },
+      "total": 81.0329,
+      "clicked_at": 0.0508,
+      "input_decode": 0.0017,
+      "worker_startup": 0.2645,
+      "WASM": [
+        {
+          "asset": "demucs_free.js",
+          "start": 0.3497,
+          "end": 0.7376,
+          "transfer": 64402
+        },
+        {
+          "asset": "demucs_free.wasm",
+          "start": 0.7405,
+          "end": 1.4006,
+          "transfer": 564219
+        }
+      ],
+      "parts": [
+        {
+          "offset": 0,
+          "start": 1.4048,
+          "end": 28.3095,
+          "bytes": 14544825,
+          "transfer": 14545125,
+          "protocol": "h2"
+        },
+        {
+          "offset": 16777216,
+          "start": 1.4049,
+          "end": 41.9161,
+          "bytes": 14591924,
+          "transfer": 14592224,
+          "protocol": "h2"
+        },
+        {
+          "offset": 33554432,
+          "start": 1.405,
+          "end": 31.276,
+          "bytes": 14526820,
+          "transfer": 14527120,
+          "protocol": "h2"
+        },
+        {
+          "offset": 50331648,
+          "start": 28.4357,
+          "end": 60.946,
+          "bytes": 14473897,
+          "transfer": 14474197,
+          "protocol": "h2"
+        },
+        {
+          "offset": 67108864,
+          "start": 31.3886,
+          "end": 65.2892,
+          "bytes": 14458192,
+          "transfer": 14458492,
+          "protocol": "h2"
+        },
+        {
+          "offset": 83886080,
+          "start": 42.0336,
+          "end": 55.5304,
+          "bytes": 94215,
+          "transfer": 94515,
+          "protocol": "h2"
+        }
+      ],
+      "download": 63.8844,
+      "cached_bytes": 0,
+      "loaded_at": 65.4432,
+      "model_init": 0.1688,
+      "inference": 15.4105,
+      "window_count": 1,
+      "heap_bytes": 1955004416,
+      "wav": 0.0054,
+      "to_playable": 0.005,
+      "resources": [
+        "split-worker.js",
+        "demucs_free.js",
+        "demucs_free.wasm",
+        "0.bin",
+        "16777216.bin",
+        "33554432.bin",
+        "50331648.bin",
+        "67108864.bin",
+        "83886080.bin"
+      ],
+      "pcm": [
+        [
+          176400,
+          "00a1b2c48672d5e24a2f585cc5805d81fabe20a825f142e77d7f9a78af6b985a"
+        ],
+        [
+          176400,
+          "ae178e7a691e0f53d68d180435ed86e30c8c5a5a7e5f8965d723740ab220cd08"
+        ]
+      ]
+    },
+    {
+      "sample": "test",
+      "mode": "warm",
+      "utc_ms": 1797054291198,
+      "env": {
+        "hw": 14,
+        "mem": 32,
+        "pre": 3.6843,
+        "transfer": 967686
+      },
+      "total": 17.2639,
+      "clicked_at": 0.0425,
+      "input_decode": 0.0017,
+      "worker_startup": 0.2405,
+      "WASM": [
+        {
+          "asset": "demucs_free.js",
+          "start": 0.2968,
+          "end": 0.5359,
+          "transfer": 300
+        },
+        {
+          "asset": "demucs_free.wasm",
+          "start": 0.5386,
+          "end": 0.7739,
+          "transfer": 300
+        }
+      ],
+      "parts": [],
+      "download": 0,
+      "cached_bytes": 72689873,
+      "loaded_at": 1.3146,
+      "model_init": 0.1834,
+      "inference": 15.7563,
+      "window_count": 1,
+      "heap_bytes": 1955004416,
+      "wav": 0.0059,
+      "to_playable": 0.0037,
+      "resources": [
+        "split-worker.js",
+        "demucs_free.js",
+        "demucs_free.wasm"
+      ],
+      "pcm": [
+        [
+          176400,
+          "00a1b2c48672d5e24a2f585cc5805d81fabe20a825f142e77d7f9a78af6b985a"
+        ],
+        [
+          176400,
+          "ae178e7a691e0f53d68d180435ed86e30c8c5a5a7e5f8965d723740ab220cd08"
+        ]
+      ]
+    },
+    {
+      "sample": "mp3",
+      "mode": "cold",
+      "utc_ms": 1797054312721,
+      "env": {
+        "hw": 14,
+        "mem": 32,
+        "pre": 3.8448,
+        "transfer": 967686
+      },
+      "total": 128.999,
+      "clicked_at": 0.0419,
+      "input_decode": 0.0095,
+      "worker_startup": 0.2036,
+      "WASM": [
+        {
+          "asset": "demucs_free.js",
+          "start": 0.2882,
+          "end": 0.6172,
+          "transfer": 64402
+        },
+        {
+          "asset": "demucs_free.wasm",
+          "start": 0.6206,
+          "end": 1.458,
+          "transfer": 564219
+        }
+      ],
+      "parts": [
+        {
+          "offset": 0,
+          "start": 1.4632,
+          "end": 28.5779,
+          "bytes": 14544825,
+          "transfer": 14545125,
+          "protocol": "h2"
+        },
+        {
+          "offset": 16777216,
+          "start": 1.4633,
+          "end": 46.8943,
+          "bytes": 14591924,
+          "transfer": 14592224,
+          "protocol": "h2"
+        },
+        {
+          "offset": 33554432,
+          "start": 1.4633,
+          "end": 33.5172,
+          "bytes": 14526820,
+          "transfer": 14527120,
+          "protocol": "h2"
+        },
+        {
+          "offset": 50331648,
+          "start": 28.6959,
+          "end": 71.1772,
+          "bytes": 14473897,
+          "transfer": 14474197,
+          "protocol": "h2"
+        },
+        {
+          "offset": 67108864,
+          "start": 33.6374,
+          "end": 78.0715,
+          "bytes": 14458192,
+          "transfer": 14458492,
+          "protocol": "h2"
+        },
+        {
+          "offset": 83886080,
+          "start": 47.0044,
+          "end": 60.7143,
+          "bytes": 94215,
+          "transfer": 94515,
+          "protocol": "h2"
+        }
+      ],
+      "download": 76.6083,
+      "cached_bytes": 0,
+      "loaded_at": 78.2331,
+      "model_init": 0.1683,
+      "inference": 50.5687,
+      "window_count": 3,
+      "heap_bytes": 1966669824,
+      "wav": 0.012,
+      "to_playable": 0.0169,
+      "resources": [
+        "split-worker.js",
+        "demucs_free.js",
+        "demucs_free.wasm",
+        "0.bin",
+        "16777216.bin",
+        "33554432.bin",
+        "50331648.bin",
+        "67108864.bin",
+        "83886080.bin"
+      ],
+      "pcm": [
+        [
+          529200,
+          "46d087424c6aff43717805f9dba7480b860be34e2939e6f6ff5e4d9d2e34b43a"
+        ],
+        [
+          529200,
+          "4a15a41046c04404584d0c5764f92474eaa68fc7fd9b274e28f603eab1e95d89"
+        ]
+      ]
+    },
+    {
+      "sample": "mp3",
+      "mode": "warm",
+      "utc_ms": 1797054443182,
+      "env": {
+        "hw": 14,
+        "mem": 32,
+        "pre": 3.8448,
+        "transfer": 967686
+      },
+      "total": 43.4599,
+      "clicked_at": 0.0576,
+      "input_decode": 0.0091,
+      "worker_startup": 0.273,
+      "WASM": [
+        {
+          "asset": "demucs_free.js",
+          "start": 0.3563,
+          "end": 0.6265,
+          "transfer": 300
+        },
+        {
+          "asset": "demucs_free.wasm",
+          "start": 0.6293,
+          "end": 0.9132,
+          "transfer": 300
+        }
+      ],
+      "parts": [],
+      "download": 0,
+      "cached_bytes": 72689873,
+      "loaded_at": 1.3789,
+      "model_init": 0.1633,
+      "inference": 41.9008,
+      "window_count": 3,
+      "heap_bytes": 1966669824,
+      "wav": 0.0109,
+      "to_playable": 0.006,
+      "resources": [
+        "split-worker.js",
+        "demucs_free.js",
+        "demucs_free.wasm"
+      ],
+      "pcm": [
+        [
+          529200,
+          "46d087424c6aff43717805f9dba7480b860be34e2939e6f6ff5e4d9d2e34b43a"
+        ],
+        [
+          529200,
+          "4a15a41046c04404584d0c5764f92474eaa68fc7fd9b274e28f603eab1e95d89"
+        ]
+      ]
+    },
+    {
+      "sample": "mp3",
+      "mode": "cold",
+      "utc_ms": 1797054492431,
+      "env": {
+        "hw": 14,
+        "mem": 32,
+        "pre": 4.4623,
+        "transfer": 967686
+      },
+      "total": 138.1848,
+      "clicked_at": 0.0433,
+      "input_decode": 0.0091,
+      "worker_startup": 0.4606,
+      "WASM": [
+        {
+          "asset": "demucs_free.js",
+          "start": 0.5346,
+          "end": 1.1183,
+          "transfer": 64402
+        },
+        {
+          "asset": "demucs_free.wasm",
+          "start": 1.1218,
+          "end": 3.5591,
+          "transfer": 564219
+        }
+      ],
+      "parts": [
+        {
+          "offset": 0,
+          "start": 3.5641,
+          "end": 46.1423,
+          "bytes": 14544825,
+          "transfer": 14545125,
+          "protocol": "h2"
+        },
+        {
+          "offset": 16777216,
+          "start": 3.5642,
+          "end": 71.1689,
+          "bytes": 14591924,
+          "transfer": 14592224,
+          "protocol": "h2"
+        },
+        {
+          "offset": 33554432,
+          "start": 3.5642,
+          "end": 62.1376,
+          "bytes": 14526820,
+          "transfer": 14527120,
+          "protocol": "h2"
+        },
+        {
+          "offset": 50331648,
+          "start": 46.2525,
+          "end": 85.4826,
+          "bytes": 14473897,
+          "transfer": 14474197,
+          "protocol": "h2"
+        },
+        {
+          "offset": 67108864,
+          "start": 62.2404,
+          "end": 94.896,
+          "bytes": 14458192,
+          "transfer": 14458492,
+          "protocol": "h2"
+        },
+        {
+          "offset": 83886080,
+          "start": 71.2831,
+          "end": 76.7193,
+          "bytes": 94215,
+          "transfer": 94515,
+          "protocol": "h2"
+        }
+      ],
+      "download": 91.3319,
+      "cached_bytes": 0,
+      "loaded_at": 95.044,
+      "model_init": 0.16,
+      "inference": 42.9632,
+      "window_count": 3,
+      "heap_bytes": 1966669824,
+      "wav": 0.011,
+      "to_playable": 0.0066,
+      "resources": [
+        "split-worker.js",
+        "demucs_free.js",
+        "demucs_free.wasm",
+        "0.bin",
+        "16777216.bin",
+        "33554432.bin",
+        "50331648.bin",
+        "67108864.bin",
+        "83886080.bin"
+      ],
+      "pcm": [
+        [
+          529200,
+          "46d087424c6aff43717805f9dba7480b860be34e2939e6f6ff5e4d9d2e34b43a"
+        ],
+        [
+          529200,
+          "4a15a41046c04404584d0c5764f92474eaa68fc7fd9b274e28f603eab1e95d89"
+        ]
+      ]
+    },
+    {
+      "sample": "mp3",
+      "mode": "warm",
+      "utc_ms": 1797054631540,
+      "env": {
+        "hw": 14,
+        "mem": 32,
+        "pre": 4.4623,
+        "transfer": 967686
+      },
+      "total": 45.5766,
+      "clicked_at": 0.0593,
+      "input_decode": 0.0083,
+      "worker_startup": 0.2691,
+      "WASM": [
+        {
+          "asset": "demucs_free.js",
+          "start": 0.3528,
+          "end": 0.6125,
+          "transfer": 300
+        },
+        {
+          "asset": "demucs_free.wasm",
+          "start": 0.6149,
+          "end": 0.9116,
+          "transfer": 300
+        }
+      ],
+      "parts": [],
+      "download": 0,
+      "cached_bytes": 72689873,
+      "loaded_at": 1.3685,
+      "model_init": 0.1589,
+      "inference": 44.031,
+      "window_count": 3,
+      "heap_bytes": 1966669824,
+      "wav": 0.0115,
+      "to_playable": 0.0067,
+      "resources": [
+        "split-worker.js",
+        "demucs_free.js",
+        "demucs_free.wasm"
+      ],
+      "pcm": [
+        [
+          529200,
+          "46d087424c6aff43717805f9dba7480b860be34e2939e6f6ff5e4d9d2e34b43a"
+        ],
+        [
+          529200,
+          "4a15a41046c04404584d0c5764f92474eaa68fc7fd9b274e28f603eab1e95d89"
+        ]
+      ]
+    }
+  ],
+  "after": [
+    {
+      "sample": "test",
+      "mode": "cold",
+      "utc_ms": 1797054728973,
+      "env": {
+        "hw": 14,
+        "mem": 32,
+        "pre": 5.546,
+        "transfer": 967686
+      },
+      "total": 75.4724,
+      "clicked_at": 0.0447,
+      "input_decode": 0.0018,
+      "worker_startup": 0.4247,
+      "WASM": [
+        {
+          "asset": "demucs_free.wasm",
+          "start": 0.498,
+          "end": 1.1689,
+          "transfer": 564219
+        }
+      ],
+      "parts": [
+        {
+          "offset": 0,
+          "start": 0.5006,
+          "end": 19.3179,
+          "bytes": 14544825,
+          "transfer": 14545125,
+          "protocol": "h2"
+        },
+        {
+          "offset": 16777216,
+          "start": 0.5007,
+          "end": 45.0058,
+          "bytes": 14591924,
+          "transfer": 14592224,
+          "protocol": "h2"
+        },
+        {
+          "offset": 33554432,
+          "start": 0.5008,
+          "end": 59.986,
+          "bytes": 14526820,
+          "transfer": 14527120,
+          "protocol": "h2"
+        },
+        {
+          "offset": 50331648,
+          "start": 0.5009,
+          "end": 57.5897,
+          "bytes": 14473897,
+          "transfer": 14474197,
+          "protocol": "h2"
+        },
+        {
+          "offset": 67108864,
+          "start": 0.5009,
+          "end": 32.0792,
+          "bytes": 14458192,
+          "transfer": 14458492,
+          "protocol": "h2"
+        },
+        {
+          "offset": 83886080,
+          "start": 0.501,
+          "end": 1.7042,
+          "bytes": 94215,
+          "transfer": 94515,
+          "protocol": "h2"
+        }
+      ],
+      "download": 59.4854,
+      "cached_bytes": 0,
+      "loaded_at": 60.1348,
+      "model_init": 0.1741,
+      "inference": 15.1532,
+      "window_count": 1,
+      "heap_bytes": 1955004416,
+      "wav": 0.0056,
+      "to_playable": 0.0047,
+      "resources": [
+        "split-worker.js",
+        "demucs_free.wasm",
+        "0.bin",
+        "16777216.bin",
+        "33554432.bin",
+        "50331648.bin",
+        "67108864.bin",
+        "83886080.bin"
+      ],
+      "pcm": [
+        [
+          176400,
+          "00a1b2c48672d5e24a2f585cc5805d81fabe20a825f142e77d7f9a78af6b985a"
+        ],
+        [
+          176400,
+          "ae178e7a691e0f53d68d180435ed86e30c8c5a5a7e5f8965d723740ab220cd08"
+        ]
+      ]
+    },
+    {
+      "sample": "test",
+      "mode": "warm",
+      "utc_ms": 1797054805368,
+      "env": {
+        "hw": 14,
+        "mem": 32,
+        "pre": 5.546,
+        "transfer": 967686
+      },
+      "total": 15.8275,
+      "clicked_at": 0.059,
+      "input_decode": 0.0018,
+      "worker_startup": 0.2159,
+      "WASM": [
+        {
+          "asset": "demucs_free.wasm",
+          "start": 0.2935,
+          "end": 0.2941,
+          "transfer": 0
+        }
+      ],
+      "parts": [],
+      "download": 0,
+      "cached_bytes": 72689873,
+      "loaded_at": 0.7618,
+      "model_init": 0.1554,
+      "inference": 14.9021,
+      "window_count": 1,
+      "heap_bytes": 1955004416,
+      "wav": 0.0052,
+      "to_playable": 0.003,
+      "resources": [
+        "split-worker.js",
+        "demucs_free.wasm"
+      ],
+      "pcm": [
+        [
+          176400,
+          "00a1b2c48672d5e24a2f585cc5805d81fabe20a825f142e77d7f9a78af6b985a"
+        ],
+        [
+          176400,
+          "ae178e7a691e0f53d68d180435ed86e30c8c5a5a7e5f8965d723740ab220cd08"
+        ]
+      ]
+    },
+    {
+      "sample": "mp3",
+      "mode": "cold",
+      "utc_ms": 1797054826101,
+      "env": {
+        "hw": 14,
+        "mem": 32,
+        "pre": 3.5826,
+        "transfer": 967686
+      },
+      "total": 84.3675,
+      "clicked_at": 0.0448,
+      "input_decode": 0.0085,
+      "worker_startup": 0.2358,
+      "WASM": [
+        {
+          "asset": "windows-da61abf6de6e.wasm",
+          "start": 0.3116,
+          "end": 1.1287,
+          "transfer": 564356
+        }
+      ],
+      "parts": [
+        {
+          "offset": 0,
+          "start": 0.3137,
+          "end": 18.6592,
+          "bytes": 14544825,
+          "transfer": 14545125,
+          "protocol": "h2"
+        },
+        {
+          "offset": 16777216,
+          "start": 0.3138,
+          "end": 39.9426,
+          "bytes": 14591924,
+          "transfer": 14592224,
+          "protocol": "h2"
+        },
+        {
+          "offset": 33554432,
+          "start": 0.3138,
+          "end": 67.9434,
+          "bytes": 14526820,
+          "transfer": 14527120,
+          "protocol": "h2"
+        },
+        {
+          "offset": 50331648,
+          "start": 0.3139,
+          "end": 63.9812,
+          "bytes": 14473897,
+          "transfer": 14474197,
+          "protocol": "h2"
+        },
+        {
+          "offset": 67108864,
+          "start": 0.314,
+          "end": 53.6615,
+          "bytes": 14458192,
+          "transfer": 14458492,
+          "protocol": "h2"
+        },
+        {
+          "offset": 83886080,
+          "start": 0.314,
+          "end": 1.5747,
+          "bytes": 94215,
+          "transfer": 94515,
+          "protocol": "h2"
+        }
+      ],
+      "download": 67.6297,
+      "cached_bytes": 0,
+      "loaded_at": 68.076,
+      "model_init": 0.4532,
+      "inference": 15.8177,
+      "window_count": 3,
+      "heap_bytes": 1977679872,
+      "wav": 0.0135,
+      "to_playable": 0.0071,
+      "resources": [
+        "split-worker.js",
+        "windows-da61abf6de6e.wasm",
+        "0.bin",
+        "16777216.bin",
+        "33554432.bin",
+        "50331648.bin",
+        "67108864.bin",
+        "83886080.bin",
+        "split-worker.js",
+        "split-worker.js"
+      ],
+      "pcm": [
+        [
+          529200,
+          "46d087424c6aff43717805f9dba7480b860be34e2939e6f6ff5e4d9d2e34b43a"
+        ],
+        [
+          529200,
+          "4a15a41046c04404584d0c5764f92474eaa68fc7fd9b274e28f603eab1e95d89"
+        ]
+      ]
+    },
+    {
+      "sample": "mp3",
+      "mode": "warm",
+      "utc_ms": 1797054911543,
+      "env": {
+        "hw": 14,
+        "mem": 32,
+        "pre": 3.5826,
+        "transfer": 967686
+      },
+      "total": 17.2788,
+      "clicked_at": 0.0593,
+      "input_decode": 0.0102,
+      "worker_startup": 0.306,
+      "WASM": [
+        {
+          "asset": "windows-da61abf6de6e.wasm",
+          "start": 0.393,
+          "end": 0.3953,
+          "transfer": 0
+        }
+      ],
+      "parts": [],
+      "download": 0,
+      "cached_bytes": 72689873,
+      "loaded_at": 0.7712,
+      "model_init": 0.4565,
+      "inference": 16.0295,
+      "window_count": 3,
+      "heap_bytes": 1977679872,
+      "wav": 0.0125,
+      "to_playable": 0.0091,
+      "resources": [
+        "split-worker.js",
+        "windows-da61abf6de6e.wasm",
+        "split-worker.js",
+        "split-worker.js"
+      ],
+      "pcm": [
+        [
+          529200,
+          "46d087424c6aff43717805f9dba7480b860be34e2939e6f6ff5e4d9d2e34b43a"
+        ],
+        [
+          529200,
+          "4a15a41046c04404584d0c5764f92474eaa68fc7fd9b274e28f603eab1e95d89"
+        ]
+      ]
+    },
+    {
+      "sample": "test",
+      "mode": "cold",
+      "utc_ms": 1797054935982,
+      "env": {
+        "hw": 14,
+        "mem": 32,
+        "pre": 5.8764,
+        "transfer": 967686
+      },
+      "total": 89.1788,
+      "clicked_at": 0.0433,
+      "input_decode": 0.0016,
+      "worker_startup": 0.2835,
+      "WASM": [
+        {
+          "asset": "demucs_free.wasm",
+          "start": 0.3547,
+          "end": 1.1536,
+          "transfer": 564219
+        }
+      ],
+      "parts": [
+        {
+          "offset": 0,
+          "start": 0.3568,
+          "end": 29.8889,
+          "bytes": 14544825,
+          "transfer": 14545125,
+          "protocol": "h2"
+        },
+        {
+          "offset": 16777216,
+          "start": 0.357,
+          "end": 43.7998,
+          "bytes": 14591924,
+          "transfer": 14592224,
+          "protocol": "h2"
+        },
+        {
+          "offset": 33554432,
+          "start": 0.357,
+          "end": 62.253,
+          "bytes": 14526820,
+          "transfer": 14527120,
+          "protocol": "h2"
+        },
+        {
+          "offset": 50331648,
+          "start": 0.3571,
+          "end": 73.984,
+          "bytes": 14473897,
+          "transfer": 14474197,
+          "protocol": "h2"
+        },
+        {
+          "offset": 67108864,
+          "start": 0.3571,
+          "end": 52.7813,
+          "bytes": 14458192,
+          "transfer": 14458492,
+          "protocol": "h2"
+        },
+        {
+          "offset": 83886080,
+          "start": 0.3572,
+          "end": 1.6689,
+          "bytes": 94215,
+          "transfer": 94515,
+          "protocol": "h2"
+        }
+      ],
+      "download": 73.6272,
+      "cached_bytes": 0,
+      "loaded_at": 74.1221,
+      "model_init": 0.1648,
+      "inference": 14.882,
+      "window_count": 1,
+      "heap_bytes": 1955004416,
+      "wav": 0.0055,
+      "to_playable": 0.0044,
+      "resources": [
+        "split-worker.js",
+        "demucs_free.wasm",
+        "0.bin",
+        "16777216.bin",
+        "33554432.bin",
+        "50331648.bin",
+        "67108864.bin",
+        "83886080.bin"
+      ],
+      "pcm": [
+        [
+          176400,
+          "00a1b2c48672d5e24a2f585cc5805d81fabe20a825f142e77d7f9a78af6b985a"
+        ],
+        [
+          176400,
+          "ae178e7a691e0f53d68d180435ed86e30c8c5a5a7e5f8965d723740ab220cd08"
+        ]
+      ]
+    },
+    {
+      "sample": "test",
+      "mode": "warm",
+      "utc_ms": 1797055025944,
+      "env": {
+        "hw": 14,
+        "mem": 32,
+        "pre": 5.8764,
+        "transfer": 967686
+      },
+      "total": 15.9855,
+      "clicked_at": 0.059,
+      "input_decode": 0.0021,
+      "worker_startup": 0.2353,
+      "WASM": [
+        {
+          "asset": "demucs_free.wasm",
+          "start": 0.3105,
+          "end": 0.311,
+          "transfer": 0
+        }
+      ],
+      "parts": [],
+      "download": 0,
+      "cached_bytes": 72689873,
+      "loaded_at": 0.75,
+      "model_init": 0.1637,
+      "inference": 15.0638,
+      "window_count": 1,
+      "heap_bytes": 1955004416,
+      "wav": 0.0052,
+      "to_playable": 0.0028,
+      "resources": [
+        "split-worker.js",
+        "demucs_free.wasm"
+      ],
+      "pcm": [
+        [
+          176400,
+          "00a1b2c48672d5e24a2f585cc5805d81fabe20a825f142e77d7f9a78af6b985a"
+        ],
+        [
+          176400,
+          "ae178e7a691e0f53d68d180435ed86e30c8c5a5a7e5f8965d723740ab220cd08"
+        ]
+      ]
+    },
+    {
+      "sample": "test",
+      "mode": "cold",
+      "utc_ms": 1797055050327,
+      "env": {
+        "hw": 14,
+        "mem": 32,
+        "pre": 3.8755,
+        "transfer": 967686
+      },
+      "total": 59.7176,
+      "clicked_at": 0.0626,
+      "input_decode": 0.002,
+      "worker_startup": 0.2239,
+      "WASM": [
+        {
+          "asset": "demucs_free.wasm",
+          "start": 0.3187,
+          "end": 0.7926,
+          "transfer": 564219
+        }
+      ],
+      "parts": [
+        {
+          "offset": 0,
+          "start": 0.3212,
+          "end": 14.1148,
+          "bytes": 14544825,
+          "transfer": 14545125,
+          "protocol": "h2"
+        },
+        {
+          "offset": 16777216,
+          "start": 0.3213,
+          "end": 45.5955,
+          "bytes": 14591924,
+          "transfer": 14592224,
+          "protocol": "h2"
+        },
+        {
+          "offset": 33554432,
+          "start": 0.3214,
+          "end": 26.7755,
+          "bytes": 14526820,
+          "transfer": 14527120,
+          "protocol": "h2"
+        },
+        {
+          "offset": 50331648,
+          "start": 0.3214,
+          "end": 42.4242,
+          "bytes": 14473897,
+          "transfer": 14474197,
+          "protocol": "h2"
+        },
+        {
+          "offset": 67108864,
+          "start": 0.3215,
+          "end": 37.3629,
+          "bytes": 14458192,
+          "transfer": 14458492,
+          "protocol": "h2"
+        },
+        {
+          "offset": 83886080,
+          "start": 0.3215,
+          "end": 1.5908,
+          "bytes": 94215,
+          "transfer": 94515,
+          "protocol": "h2"
+        }
+      ],
+      "download": 45.2743,
+      "cached_bytes": 0,
+      "loaded_at": 45.7471,
+      "model_init": 0.1555,
+      "inference": 13.8063,
+      "window_count": 1,
+      "heap_bytes": 1955004416,
+      "wav": 0.005,
+      "to_playable": 0.0037,
+      "resources": [
+        "split-worker.js",
+        "demucs_free.wasm",
+        "0.bin",
+        "16777216.bin",
+        "33554432.bin",
+        "50331648.bin",
+        "67108864.bin",
+        "83886080.bin"
+      ],
+      "pcm": [
+        [
+          176400,
+          "00a1b2c48672d5e24a2f585cc5805d81fabe20a825f142e77d7f9a78af6b985a"
+        ],
+        [
+          176400,
+          "ae178e7a691e0f53d68d180435ed86e30c8c5a5a7e5f8965d723740ab220cd08"
+        ]
+      ]
+    },
+    {
+      "sample": "test",
+      "mode": "warm",
+      "utc_ms": 1797055111107,
+      "env": {
+        "hw": 14,
+        "mem": 32,
+        "pre": 3.8755,
+        "transfer": 967686
+      },
+      "total": 14.6405,
+      "clicked_at": 0.0596,
+      "input_decode": 0.0017,
+      "worker_startup": 0.2236,
+      "WASM": [
+        {
+          "asset": "demucs_free.wasm",
+          "start": 0.3053,
+          "end": 0.3069,
+          "transfer": 0
+        }
+      ],
+      "parts": [],
+      "download": 0,
+      "cached_bytes": 72689873,
+      "loaded_at": 0.7329,
+      "model_init": 0.1554,
+      "inference": 13.7449,
+      "window_count": 1,
+      "heap_bytes": 1955004416,
+      "wav": 0.0047,
+      "to_playable": 0.0026,
+      "resources": [
+        "split-worker.js",
+        "demucs_free.wasm"
+      ],
+      "pcm": [
+        [
+          176400,
+          "00a1b2c48672d5e24a2f585cc5805d81fabe20a825f142e77d7f9a78af6b985a"
+        ],
+        [
+          176400,
+          "ae178e7a691e0f53d68d180435ed86e30c8c5a5a7e5f8965d723740ab220cd08"
+        ]
+      ]
+    },
+    {
+      "sample": "mp3",
+      "mode": "cold",
+      "utc_ms": 1797055133010,
+      "env": {
+        "hw": 14,
+        "mem": 32,
+        "pre": 5.7352,
+        "transfer": 967686
+      },
+      "total": 68.6757,
+      "clicked_at": 0.0493,
+      "input_decode": 0.009,
+      "worker_startup": 0.4302,
+      "WASM": [
+        {
+          "asset": "windows-da61abf6de6e.wasm",
+          "start": 0.5256,
+          "end": 1.2055,
+          "transfer": 564356
+        }
+      ],
+      "parts": [
+        {
+          "offset": 0,
+          "start": 0.528,
+          "end": 16.707,
+          "bytes": 14544825,
+          "transfer": 14545125,
+          "protocol": "h2"
+        },
+        {
+          "offset": 16777216,
+          "start": 0.528,
+          "end": 52.0863,
+          "bytes": 14591924,
+          "transfer": 14592224,
+          "protocol": "h2"
+        },
+        {
+          "offset": 33554432,
+          "start": 0.5282,
+          "end": 34.2934,
+          "bytes": 14526820,
+          "transfer": 14527120,
+          "protocol": "h2"
+        },
+        {
+          "offset": 50331648,
+          "start": 0.5282,
+          "end": 24.3237,
+          "bytes": 14473897,
+          "transfer": 14474197,
+          "protocol": "h2"
+        },
+        {
+          "offset": 67108864,
+          "start": 0.5283,
+          "end": 46.2561,
+          "bytes": 14458192,
+          "transfer": 14458492,
+          "protocol": "h2"
+        },
+        {
+          "offset": 83886080,
+          "start": 0.5283,
+          "end": 1.8657,
+          "bytes": 94215,
+          "transfer": 94515,
+          "protocol": "h2"
+        }
+      ],
+      "download": 51.5583,
+      "cached_bytes": 0,
+      "loaded_at": 52.2179,
+      "model_init": 0.4068,
+      "inference": 16.0332,
+      "window_count": 3,
+      "heap_bytes": 1977679872,
+      "wav": 0.0115,
+      "to_playable": 0.0063,
+      "resources": [
+        "split-worker.js",
+        "windows-da61abf6de6e.wasm",
+        "0.bin",
+        "16777216.bin",
+        "33554432.bin",
+        "50331648.bin",
+        "67108864.bin",
+        "83886080.bin",
+        "split-worker.js",
+        "split-worker.js"
+      ],
+      "pcm": [
+        [
+          529200,
+          "46d087424c6aff43717805f9dba7480b860be34e2939e6f6ff5e4d9d2e34b43a"
+        ],
+        [
+          529200,
+          "4a15a41046c04404584d0c5764f92474eaa68fc7fd9b274e28f603eab1e95d89"
+        ]
+      ]
+    },
+    {
+      "sample": "mp3",
+      "mode": "warm",
+      "utc_ms": 1797055202864,
+      "env": {
+        "hw": 14,
+        "mem": 32,
+        "pre": 5.7352,
+        "transfer": 967686
+      },
+      "total": 15.9848,
+      "clicked_at": 0.0606,
+      "input_decode": 0.0083,
+      "worker_startup": 0.2167,
+      "WASM": [
+        {
+          "asset": "windows-da61abf6de6e.wasm",
+          "start": 0.3013,
+          "end": 0.3026,
+          "transfer": 0
+        }
+      ],
+      "parts": [],
+      "download": 0,
+      "cached_bytes": 72689873,
+      "loaded_at": 0.6913,
+      "model_init": 0.4225,
+      "inference": 14.8546,
+      "window_count": 3,
+      "heap_bytes": 1977679872,
+      "wav": 0.0111,
+      "to_playable": 0.0053,
+      "resources": [
+        "split-worker.js",
+        "windows-da61abf6de6e.wasm",
+        "split-worker.js",
+        "split-worker.js"
+      ],
+      "pcm": [
+        [
+          529200,
+          "46d087424c6aff43717805f9dba7480b860be34e2939e6f6ff5e4d9d2e34b43a"
+        ],
+        [
+          529200,
+          "4a15a41046c04404584d0c5764f92474eaa68fc7fd9b274e28f603eab1e95d89"
+        ]
+      ]
+    },
+    {
+      "sample": "mp3",
+      "mode": "cold",
+      "utc_ms": 1797055223968,
+      "env": {
+        "hw": 14,
+        "mem": 32,
+        "pre": 3.5414,
+        "transfer": 967686
+      },
+      "total": 69.1507,
+      "clicked_at": 0.0531,
+      "input_decode": 0.0099,
+      "worker_startup": 0.2933,
+      "WASM": [
+        {
+          "asset": "windows-da61abf6de6e.wasm",
+          "start": 0.3868,
+          "end": 0.9206,
+          "transfer": 564356
+        }
+      ],
+      "parts": [
+        {
+          "offset": 0,
+          "start": 0.3935,
+          "end": 21.879,
+          "bytes": 14544825,
+          "transfer": 14545125,
+          "protocol": "h2"
+        },
+        {
+          "offset": 16777216,
+          "start": 0.3936,
+          "end": 29.8041,
+          "bytes": 14591924,
+          "transfer": 14592224,
+          "protocol": "h2"
+        },
+        {
+          "offset": 33554432,
+          "start": 0.3937,
+          "end": 51.0737,
+          "bytes": 14526820,
+          "transfer": 14527120,
+          "protocol": "h2"
+        },
+        {
+          "offset": 50331648,
+          "start": 0.3938,
+          "end": 53.3382,
+          "bytes": 14473897,
+          "transfer": 14474197,
+          "protocol": "h2"
+        },
+        {
+          "offset": 67108864,
+          "start": 0.3938,
+          "end": 38.1972,
+          "bytes": 14458192,
+          "transfer": 14458492,
+          "protocol": "h2"
+        },
+        {
+          "offset": 83886080,
+          "start": 0.3938,
+          "end": 1.619,
+          "bytes": 94215,
+          "transfer": 94515,
+          "protocol": "h2"
+        }
+      ],
+      "download": 52.9447,
+      "cached_bytes": 0,
+      "loaded_at": 53.4672,
+      "model_init": 0.411,
+      "inference": 15.2547,
+      "window_count": 3,
+      "heap_bytes": 1977679872,
+      "wav": 0.0109,
+      "to_playable": 0.0069,
+      "resources": [
+        "split-worker.js",
+        "windows-da61abf6de6e.wasm",
+        "0.bin",
+        "16777216.bin",
+        "33554432.bin",
+        "50331648.bin",
+        "67108864.bin",
+        "83886080.bin",
+        "split-worker.js",
+        "split-worker.js"
+      ],
+      "pcm": [
+        [
+          529200,
+          "46d087424c6aff43717805f9dba7480b860be34e2939e6f6ff5e4d9d2e34b43a"
+        ],
+        [
+          529200,
+          "4a15a41046c04404584d0c5764f92474eaa68fc7fd9b274e28f603eab1e95d89"
+        ]
+      ]
+    },
+    {
+      "sample": "mp3",
+      "mode": "warm",
+      "utc_ms": 1797055293828,
+      "env": {
+        "hw": 14,
+        "mem": 32,
+        "pre": 3.5414,
+        "transfer": 967686
+      },
+      "total": 16.0271,
+      "clicked_at": 0.0371,
+      "input_decode": 0.0117,
+      "worker_startup": 0.2157,
+      "WASM": [
+        {
+          "asset": "windows-da61abf6de6e.wasm",
+          "start": 0.2846,
+          "end": 0.2852,
+          "transfer": 0
+        }
+      ],
+      "parts": [],
+      "download": 0,
+      "cached_bytes": 72689873,
+      "loaded_at": 0.6961,
+      "model_init": 0.6519,
+      "inference": 14.663,
+      "window_count": 3,
+      "heap_bytes": 1977679872,
+      "wav": 0.0109,
+      "to_playable": 0.0052,
+      "resources": [
+        "split-worker.js",
+        "windows-da61abf6de6e.wasm",
+        "split-worker.js",
+        "split-worker.js"
+      ],
+      "pcm": [
+        [
+          529200,
+          "46d087424c6aff43717805f9dba7480b860be34e2939e6f6ff5e4d9d2e34b43a"
+        ],
+        [
+          529200,
+          "4a15a41046c04404584d0c5764f92474eaa68fc7fd9b274e28f603eab1e95d89"
+        ]
+      ]
+    }
+  ],
+  "localhost_before": [
+    {
+      "sample": "long",
+      "mode": "cold",
+      "utc_ms": 1797054218428,
+      "env": {
+        "hw": 14,
+        "mem": 32,
+        "pre": 0.5802,
+        "transfer": 967686
+      },
+      "total": 89.3708,
+      "clicked_at": 0.0451,
+      "input_decode": 0.0094,
+      "worker_startup": 0.0061,
+      "WASM": [
+        {
+          "asset": "demucs_free.js",
+          "start": 0.0948,
+          "end": 0.0968,
+          "transfer": 64402
+        },
+        {
+          "asset": "demucs_free.wasm",
+          "start": 0.0993,
+          "end": 0.102,
+          "transfer": 564219
+        }
+      ],
+      "parts": [
+        {
+          "offset": 0,
+          "start": 0.1059,
+          "end": 0.1287,
+          "bytes": 14544825,
+          "transfer": 14545125,
+          "protocol": "http/1.0"
+        },
+        {
+          "offset": 16777216,
+          "start": 0.1061,
+          "end": 0.1268,
+          "bytes": 14591924,
+          "transfer": 14592224,
+          "protocol": "http/1.0"
+        },
+        {
+          "offset": 33554432,
+          "start": 0.1061,
+          "end": 0.1247,
+          "bytes": 14526820,
+          "transfer": 14527120,
+          "protocol": "http/1.0"
+        },
+        {
+          "offset": 50331648,
+          "start": 0.3741,
+          "end": 0.4263,
+          "bytes": 14473897,
+          "transfer": 14474197,
+          "protocol": "http/1.0"
+        },
+        {
+          "offset": 67108864,
+          "start": 0.4151,
+          "end": 0.4274,
+          "bytes": 14458192,
+          "transfer": 14458492,
+          "protocol": "http/1.0"
+        },
+        {
+          "offset": 83886080,
+          "start": 0.4154,
+          "end": 0.4172,
+          "bytes": 94215,
+          "transfer": 94515,
+          "protocol": "http/1.0"
+        }
+      ],
+      "download": 0.3215,
+      "cached_bytes": 0,
+      "loaded_at": 0.6437,
+      "model_init": 0.1621,
+      "inference": 88.5118,
+      "window_count": 6,
+      "heap_bytes": 2122579968,
+      "wav": 0.0312,
+      "to_playable": 0.022,
+      "resources": [
+        "split-worker.js",
+        "demucs_free.js",
+        "demucs_free.wasm",
+        "0.bin",
+        "16777216.bin",
+        "33554432.bin",
+        "50331648.bin",
+        "67108864.bin",
+        "83886080.bin"
+      ],
+      "pcm": [
+        [
+          1323000,
+          "719e6526f941ae5d0a6c115ae0b0a52ff969c1d2bb1ee8bdb2c8da26b4fc3e40"
+        ],
+        [
+          1323000,
+          "cdb1b1bf8aa992d9507c780f55301eb8144fa45c3bacb1d0248a53d0d3e48b33"
+        ]
+      ]
+    }
+  ],
+  "localhost_after": [
+    {
+      "sample": "long",
+      "mode": "cold",
+      "utc_ms": 1797054318476,
+      "env": {
+        "hw": 14,
+        "mem": 32,
+        "pre": 0.5866,
+        "transfer": 967686
+      },
+      "total": 34.4597,
+      "clicked_at": 0.0472,
+      "input_decode": 0.0074,
+      "worker_startup": 0.0043,
+      "WASM": [
+        {
+          "asset": "windows-da61abf6de6e.wasm",
+          "start": 0.0897,
+          "end": 0.0915,
+          "transfer": 564356
+        }
+      ],
+      "parts": [
+        {
+          "offset": 0,
+          "start": 0.0922,
+          "end": 0.129,
+          "bytes": 14544825,
+          "transfer": 14545125,
+          "protocol": "http/1.0"
+        },
+        {
+          "offset": 16777216,
+          "start": 0.0924,
+          "end": 0.1317,
+          "bytes": 14591924,
+          "transfer": 14592224,
+          "protocol": "http/1.0"
+        },
+        {
+          "offset": 33554432,
+          "start": 0.0924,
+          "end": 0.1206,
+          "bytes": 14526820,
+          "transfer": 14527120,
+          "protocol": "http/1.0"
+        },
+        {
+          "offset": 50331648,
+          "start": 0.0924,
+          "end": 0.1234,
+          "bytes": 14473897,
+          "transfer": 14474197,
+          "protocol": "http/1.0"
+        },
+        {
+          "offset": 67108864,
+          "start": 0.0925,
+          "end": 0.1259,
+          "bytes": 14458192,
+          "transfer": 14458492,
+          "protocol": "http/1.0"
+        },
+        {
+          "offset": 83886080,
+          "start": 0.0925,
+          "end": 0.0948,
+          "bytes": 94215,
+          "transfer": 94515,
+          "protocol": "http/1.0"
+        }
+      ],
+      "download": 0.0395,
+      "cached_bytes": 0,
+      "loaded_at": 0.5564,
+      "model_init": 0.204,
+      "inference": 33.6554,
+      "window_count": 6,
+      "heap_bytes": 2133590016,
+      "wav": 0.0267,
+      "to_playable": 0.0172,
+      "resources": [
+        "split-worker.js",
+        "windows-da61abf6de6e.wasm",
+        "0.bin",
+        "16777216.bin",
+        "33554432.bin",
+        "50331648.bin",
+        "67108864.bin",
+        "83886080.bin",
+        "split-worker.js",
+        "split-worker.js"
+      ],
+      "pcm": [
+        [
+          1323000,
+          "719e6526f941ae5d0a6c115ae0b0a52ff969c1d2bb1ee8bdb2c8da26b4fc3e40"
+        ],
+        [
+          1323000,
+          "cdb1b1bf8aa992d9507c780f55301eb8144fa45c3bacb1d0248a53d0d3e48b33"
+        ]
+      ]
+    }
+  ]
+}

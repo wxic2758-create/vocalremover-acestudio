@@ -46,7 +46,9 @@ test("only allowlisted core events enter the frame and only public terms loads C
   }
   assert.equal(sent.shift().path, "/");
   assert.deepEqual(sent, ["task_start", "task_complete", "export"]);
-  assert.equal(visit("/terms/", { preference: "session-v2" }).nodes[1].src, "https://www.clarity.ms/tag/testing");
+  const clarity = visit("/terms/", { preference: "session-v2" }).nodes[1];
+  assert.equal(clarity.src, "https://www.clarity.ms/tag/testing");
+  assert.equal(clarity.async, true);
 });
 
 test("the frame applies consent and canonical page defaults before initialization", async () => {

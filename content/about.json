@@ -1,59 +1,63 @@
 {
-  "title": "About This Vocal Remover | TrackVocal",
-  "description": "See how song separation works and how to check a result before using it for rehearsal.",
-  "h1": "Inside the local studio",
-  "heroText": "TrackVocal turns a recording you already have into two synchronized tracks for listening and rehearsal.",
+  "title": "How TrackVocal Separates Music on Your Device | TrackVocal",
+  "description": "Hear a documented sample split, check the two WAV outputs and learn where on-device vocal removal works best and where it can leave artifacts.",
+  "h1": "How TrackVocal works",
+  "heroText": "Hear the same line three ways. Check a vocal split with your ears, then use the settings that fit your song.",
   "ctas": [
     {
-      "label": "Split a song",
-      "href": "/",
-      "primary": true
+      "label": "Listen to the demo",
+      "href": "/#tool"
     }
   ],
   "sections": [
     {
       "id": "method",
-      "title": "How separation works",
-      "body": "Stem separation estimates which sounds belong to the singing and which belong to the accompaniment. An MP3 or PCM WAV becomes 2 aligned tracks, vocal and instrumental, each available as a full WAV download.",
+      "title": "From one recording to two tracks",
+      "body": "TrackVocal decodes your recording in the browser at 44.1 kHz. The [HTDemucs](https://github.com/facebookresearch/demucs) model estimates vocals, drums, bass and other instruments on your device. We keep the vocal estimate and sum the other three into one backing track. Both exports are stereo 16-bit PCM WAV files.",
       "items": [
         {
-          "title": "Local processing",
-          "body": "Free use runs on your own device, with no sign-in and no count. If your browser cannot complete the split, try a recent desktop browser such as Chrome or Edge."
+          "title": "What gets downloaded?",
+          "body": "The first local split can fetch up to 84 MB of model data. Your browser can cache it. The demo plays prepared audio instead. [Audio Looper](/audio-looper/) needs only the original recording."
         },
         {
-          "title": "First split",
-          "body": "Starting separation may download up to 84 MB of model data. The browser can reuse saved weights on later visits. MP3 and PCM WAV recordings stay on this device. Use one mono or stereo file up to five minutes and 80 MiB."
+          "title": "What stays on this device?",
+          "body": "Your recording, decoded audio and exports do. Closing the tab or clearing the session releases the working tracks. If you choose Save cue, this browser remembers just the times and levels for one loop."
         }
       ]
     },
     {
-      "id": "listening-check",
-      "title": "Check the chorus",
-      "body": "In the audio preview, listen to a crowded chorus in the instrumental track. If you can still make out the words, try the track under your own singing before relying on it in rehearsal. For a cue you can sing against, open the [Karaoke Maker](/karaoke-maker/)."
+      "id": "recording",
+      "title": "Listen to the test recording",
+      "body": "Our 12-second demo uses 0:36 to 0:48 of [I Used To Think (ft Kara S)](https://ccmixter.org/files/ramblinglibrarian/59906) by Ivan Chew (2019), featuring [Focus on Love](https://ccmixter.org/files/mindmapthat/59841) by Kara Square (2019). Both are licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). TrackVocal trimmed the recording, added short fades, separated the excerpt with the browser model and encoded both previews as MP3s. Retain these credits if you reuse it.",
+      "items": [
+        {
+          "title": "A check you can repeat",
+          "body": "Play the [home demo](/#tool). Listen near 0:08 and switch between Vocals and Backing. The last few seconds give you a quieter vocal tail to check for bleed."
+        },
+        {
+          "title": "What we measured",
+          "body": "On this excerpt the two local WAV exports each contained 529,200 stereo frames at 44,100 Hz, or exactly 12 seconds. Matching lengths help align tracks in an editor. They do not measure how clean an isolated voice sounds."
+        }
+      ]
     },
     {
       "id": "scope",
-      "title": "What stays together",
-      "body": "The tool does not split the accompaniment into separate drum, bass or guitar parts."
+      "title": "Where separation gets harder",
+      "body": "A dense chorus or a voice drenched in reverb can leave a ghost of the singer on the backing track. A guitar or synth may leak through on the vocal side. Start with your best source, loop the difficult passage and compare it with the original before exporting."
     },
     {
       "id": "owner",
-      "title": "Who runs it",
-      "body": "This is an independent site run by its owner. Use the [support form](/contact/) to report a separation problem."
+      "title": "About the studio",
+      "body": "TrackVocal is an independent audio tool for singers and people learning songs by ear. The audio engine uses the [free-music-demixer runtime](https://github.com/sevagh/free-music-demixer) and [model weights](/audio-engine/NOTICE.txt). For problems, [describe what you heard](/contact/) without attaching private recordings."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "headline": "About the Vocal Remover",
-        "url": "https://site.example/about/",
-        "author": {
-          "@type": "Organization",
-          "name": "TrackVocal"
-        }
-      }
-    ]
+    "@type": "AboutPage",
+    "name": "How TrackVocal works",
+    "url": "https://site.example/about/",
+    "about": {
+      "@id": "https://site.example/#app"
+    }
   }
 }

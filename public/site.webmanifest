@@ -4,8 +4,8 @@
   "description": "Split a song into vocals and instrumental on your device. Listen to both tracks and download full WAV files without signing in.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#f5c34d",
-  "theme_color": "#f5c34d",
+  "background_color": "#f9f8f4",
+  "theme_color": "#f9f8f4",
   "icons": [
     {
       "src": "/favicon.svg",

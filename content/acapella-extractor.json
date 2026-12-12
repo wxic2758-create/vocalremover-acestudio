@@ -1,39 +1,72 @@
 {
-  "title": "Acapella Extractor | Isolate a Vocal Track | TrackVocal",
-  "description": "Hear the voice on its own. Compare phrasing with the original recording and export the vocal as a stereo WAV.",
-  "h1": "Acapella Extractor",
-  "heroText": "Hear the voice on its own. Compare phrasing with the original recording and export the vocal as a stereo WAV.",
+  "title": "Free Acapella Extractor – Isolate Vocals Online | TrackVocal",
+  "description": "Isolate the singing in a song, loop a phrase and compare it with the original. Download the full vocal track as a stereo WAV without signing up.",
+  "eyebrow": "Acapella extractor",
+  "h1": "Isolate vocals. Hear every line.",
+  "heroText": "Pull the voice out of a mix, repeat a tricky phrase and download the full vocal WAV. No sign-up needed.",
   "ctas": [],
   "sections": [
     {
-      "id": "practice-example",
-      "title": "Listen for the breath before the line",
-      "body": "Choose Use practice clip and separate the tracks. Play the vocal solo, then switch to Compare original at the same point to hear which syllables were masked by the backing."
-    },
-    {
-      "id": "audition",
-      "title": "Work with your recording",
-      "body": "Open one MP3 or PCM WAV on this device, up to five minutes and 80 MiB. Both mono and stereo inputs are supported.",
+      "id": "how-it-works",
+      "title": "How to isolate the singing",
+      "body": "",
       "steps": [
         {
-          "title": "Prepare a reference for a harmony",
-          "body": "Solo the voice and listen to the end of a phrase. Seek back with the timeline when you want to hear the entrance again."
+          "title": "Choose Extract vocals",
+          "body": "Select a song. The vocal is already set to play first. Separate both tracks in a single pass."
         },
         {
-          "title": "Take the vocal to your session",
-          "body": "Download the vocal WAV. Its start and duration match the instrumental export, so you can line both up in your editor."
+          "title": "Listen to the entrance",
+          "body": "Mark A just before a breath and B after the line. Compare the original without losing your place."
+        },
+        {
+          "title": "Keep the take",
+          "body": "Download the vocal WAV beside the voice channel. To keep only your marked phrase, solo the voice and export the loop."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "Will the vocal include harmonies and reverb?",
-      "answer": "The model estimates a single vocal stem. Backing voices and vocal effects can remain together, and a little accompaniment may be audible."
+      "question": "Can I isolate the lead singer from harmonies?",
+      "answer": "The model estimates one vocal stem. It can include lead, harmonies, backing voices and effects together."
     },
     {
-      "question": "Can I compare a quiet word in context?",
-      "answer": "Press Compare original while the mix plays. Press it again to return to the same point in your vocal audition."
+      "question": "Will the vocal line up with my original?",
+      "answer": "Both exported stems share the same starting point and duration. The engine decodes at 44.1 kHz and writes stereo PCM WAVs."
+    },
+    {
+      "question": "Can I turn this into a duet practice track?",
+      "answer": "Turn off Solo, bring up the instrumental and lower the vocals for a cue. Use the three practice rounds to let the guide disappear on the last pass."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": "https://site.example/acapella-extractor/#app",
+    "name": "Acapella extractor by TrackVocal",
+    "url": "https://site.example/acapella-extractor/",
+    "description": "Isolate the singing in a song, loop a phrase and compare it with the original. Download the full vocal track as a stereo WAV without signing up.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@id": "https://site.example/#organization"
+    },
+    "featureList": [
+      "Choose Extract vocals",
+      "Listen to the entrance",
+      "Keep the take"
+    ],
+    "browserRequirements": "JavaScript and Web Audio API, WebAssembly for AI separation"
+  },
+  "hero": {
+    "src": "/studio/social-acapella-extractor.jpg",
+    "alt": "Isolate vocals. Hear every line."
+  }
 }

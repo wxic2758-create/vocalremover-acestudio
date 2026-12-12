@@ -1,6 +1,6 @@
 {
-  "title": "TrackVocal | Separate Vocals and Instrumental",
-  "description": "Split a song into vocals and instrumental on your device. Listen to both tracks and download full WAV files without signing in.",
+  "title": "TrackVocal",
+  "description": "Free on-device vocal removal and music practice. Isolate vocals, make a backing track, loop a phrase and save WAVs without uploading audio.",
   "brandName": "TrackVocal",
   "domain": "trackvocal.com",
   "language": "en",
@@ -13,8 +13,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Vocal Remover | Separate Vocals and Backing | TrackVocal",
-      "description": "Remove or isolate vocals from an MP3 or PCM WAV on your device. Compare the original with both separated tracks and download stereo WAV files.",
+      "title": "Free AI Vocal Remover – Download Both WAVs | TrackVocal",
+      "description": "Remove vocals from a song or isolate the voice in your browser. Split MP3, WAV, FLAC or M4A into two free WAV tracks. No audio upload or sign-up.",
       "index": true,
       "canonical": "/",
       "navLabel": "Studio",
@@ -46,37 +46,61 @@
       "copyContractRef": "copy:539026f7925f2078000632513fad9d177efe5b2f8ca2d0256ce0a37797ea72a5",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-11"
+      "lastModified": "2026-12-12"
     },
     {
       "path": "/karaoke-maker/",
       "contentKey": "karaoke-maker",
-      "title": "Karaoke Maker | Prepare a Rehearsal Backing Track | TrackVocal",
-      "description": "Practice with the backing track, bring the singer in as a quiet guide and download the instrumental WAV.",
+      "title": "Free Karaoke Maker – Make a Backing Track | TrackVocal",
+      "description": "Make a karaoke backing track in your browser. Keep a little guide vocal, sing a chorus in three passes and export your practice mix as a WAV.",
       "index": true,
       "canonical": "/karaoke-maker/",
       "navLabel": "Karaoke Maker",
       "role": "tool",
       "routeArchetype": "tool",
-      "lastModified": "2026-12-11"
+      "lastModified": "2026-12-12"
     },
     {
       "path": "/acapella-extractor/",
       "contentKey": "acapella-extractor",
-      "title": "Acapella Extractor | Isolate a Vocal Track | TrackVocal",
-      "description": "Hear the voice on its own. Compare phrasing with the original recording and export the vocal as a stereo WAV.",
+      "title": "Free Acapella Extractor – Isolate Vocals Online | TrackVocal",
+      "description": "Isolate the singing in a song, loop a phrase and compare it with the original. Download the full vocal track as a stereo WAV without signing up.",
       "index": true,
       "canonical": "/acapella-extractor/",
       "navLabel": "Acapella Extractor",
       "role": "tool",
       "routeArchetype": "tool",
-      "lastModified": "2026-12-11"
+      "lastModified": "2026-12-12"
+    },
+    {
+      "path": "/audio-looper/",
+      "contentKey": "audio-looper",
+      "index": true,
+      "canonical": "/audio-looper/",
+      "navLabel": "Audio Looper",
+      "role": "tool",
+      "routeArchetype": "tool",
+      "title": "Free Audio Looper – Repeat and Export a Section | TrackVocal",
+      "description": "Set A/B points on an MP3, WAV, FLAC or M4A. Repeat the phrase and export one pass to WAV. Runs locally without a model download or sign-up.",
+      "lastModified": "2026-12-12"
+    },
+    {
+      "path": "/pass-the-mic/",
+      "contentKey": "pass-the-mic",
+      "index": true,
+      "canonical": "/pass-the-mic/",
+      "navLabel": "Pass the mic",
+      "role": "tool",
+      "routeArchetype": "tool",
+      "title": "Pass the Mic – A 36-Second Singing Challenge | TrackVocal",
+      "description": "Learn a hook in three rounds. Sing with the demo, try a quieter guide, then take the lead. Pass the challenge to a friend with no recording or account.",
+      "lastModified": "2026-12-12"
     },
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "TrackVocal | Pricing for Vocal Remover Plans",
-      "description": "Use local vocal separation free. Review the planned Rehearsal and Setlist options and their proposed cloud limits.",
+      "title": "TrackVocal Pricing – Free Vocal Removal and WAV Exports",
+      "description": "See what you can use for free, including full stem downloads, A/B loops and rehearsal mixes. Check supported formats and practical limits before starting.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -99,19 +123,19 @@
       "copyContractRef": "copy:668a1de511ed0f311ea77a542caf9ff0d836e85dbab48e1edadb8699abaa8549",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-11"
+      "lastModified": "2026-12-12"
     },
     {
       "path": "/about/",
       "contentKey": "about",
-      "title": "About This Vocal Remover | TrackVocal",
-      "description": "See how song separation works and how to check a result before using it for rehearsal.",
-      "index": false,
+      "title": "How TrackVocal Separates Music on Your Device | TrackVocal",
+      "description": "Hear a documented sample split, check the two WAV outputs and learn where on-device vocal removal works best and where it can leave artifacts.",
+      "index": true,
       "canonical": "/about/",
-      "navLabel": "About",
+      "navLabel": "How it works",
       "role": "about",
       "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
+      "indexPolicy": "index",
       "routeCompositionRequired": true,
       "compositionIdOrTemplateFamily": "route:/about/",
       "coverageMode": "inherited_template",
@@ -127,7 +151,7 @@
       "copyContractRef": "copy:11fee0ae5fae05a9c8d197c3f96d96660b9a4f24240a3dcfbefe0b825c17af22",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-11"
+      "lastModified": "2026-12-12"
     },
     {
       "path": "/contact/",
@@ -155,7 +179,7 @@
       "copyContractRef": "copy:1aaeab1b1cd6c1f043f06268a93f8bb6b1cc4f5d48f96087b44ae9e83f9c4df0",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-11"
+      "lastModified": "2026-12-12"
     },
     {
       "path": "/privacy/",
@@ -183,7 +207,7 @@
       "copyContractRef": "copy:f8544b8562015c9c3cd8bdae183cb14c3dc2b4ec3a1432fd066d40ba1c2600a0",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-11"
+      "lastModified": "2026-12-12"
     },
     {
       "path": "/terms/",
@@ -247,18 +271,30 @@
       "href": "/#audio-tools"
     },
     {
+      "label": "Pass the mic",
+      "href": "/pass-the-mic/"
+    },
+    {
+      "label": "How it works",
+      "href": "/about/"
+    },
+    {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Help",
+      "href": "/contact/"
     }
   ],
   "navGroups": [],
   "navMore": [],
   "design": {
-    "background": "#f5c34d",
-    "surface": "#fffefa",
-    "text": "#24251f",
-    "accent": "#184d43",
-    "font": "system-ui, sans-serif"
+    "background": "#f9f8f4",
+    "surface": "#f9f8f4",
+    "text": "#17161c",
+    "accent": "#5736ee",
+    "font": "DM Sans, sans-serif"
   },
   "visual": {
     "sectionSequence": [],
@@ -271,18 +307,18 @@
     "contentMeasure": 72,
     "maxWidth": 1248,
     "colors": {
-      "background": "#f5c34d",
-      "surface": "#fffefa",
-      "text": "#24251f",
-      "accent": "#184d43",
-      "secondary": "#d6e6dc",
+      "background": "#f9f8f4",
+      "surface": "#f9f8f4",
+      "text": "#17161c",
+      "accent": "#5736ee",
+      "secondary": "#dbff58",
       "gradient": {
         "angle": 150,
         "from": "#dab54c",
         "to": "#b3a04a"
       },
-      "font": "'Public Sans', sans-serif",
-      "headingFont": "'Barlow Condensed', sans-serif"
+      "font": "DM Sans, sans-serif",
+      "headingFont": "DM Sans, sans-serif"
     },
     "variantDefaults": {},
     "aestheticDirection": "",
@@ -615,7 +651,7 @@
     {
       "id": "split-song",
       "title": "Split a song",
-      "jtbd": "Separate a visitor-selected MP3 or PCM WAV song into aligned vocal and instrumental tracks that can each be previewed and downloaded as a full WAV file.",
+      "jtbd": "Separate a visitor-selected MP3, PCM WAV, FLAC or M4A into full, aligned WAVs for singing, looping and export on this device.",
       "inputs": [
         {
           "id": "song",
@@ -630,7 +666,7 @@
       ],
       "output": {
         "label": "Vocals and Instrumental",
-        "description": "After first-run model loading (about 81 MB), demucs.cpp WASM workers overlap-add HT Demucs segments and sum non-vocal stems. This may take minutes. Two full aligned PCM WAVs with separate playback and"
+        "description": "Two full 44.1 kHz stereo WAV tracks from on-device HTDemucs. Up to 84 MB for the first model load."
       },
       "acceptance": [
         {
@@ -878,11 +914,8 @@
     "billingE2E": false,
     "backendMode": "WORKER_REQUIRED"
   },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700&display=swap"
-  ],
-  "ogImage": "/images/twin-cut.png",
+  "fontLinks": [],
+  "ogImage": "/studio/social-home.jpg",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
     {
@@ -899,6 +932,14 @@
         {
           "label": "Karaoke Maker",
           "href": "/karaoke-maker/"
+        },
+        {
+          "label": "Audio Looper",
+          "href": "/audio-looper/"
+        },
+        {
+          "label": "Pass the mic",
+          "href": "/pass-the-mic/"
         },
         {
           "label": "Pricing",
@@ -932,7 +973,7 @@
       ]
     }
   ],
-  "footerNote": "This is an independent site run by its owner. Not affiliated with ACE Studio.",
+  "footerNote": "Independent tools for people who sing, play and learn by ear. Not affiliated with ACE Studio.",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [

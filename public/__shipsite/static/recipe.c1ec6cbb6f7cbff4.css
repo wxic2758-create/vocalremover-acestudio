@@ -1,0 +1,1 @@
+:root{--background:#f9f8f4;--surface:#f9f8f4;--text:#17161c;--accent:#5736ee;--secondary:#dbff58}body{margin:0;background:var(--background);color:var(--text);font:16px/1.55 'DM Sans',system-ui,sans-serif}h1,h2,h3{line-height:1.08}button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}

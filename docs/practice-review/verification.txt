@@ -1,0 +1,166 @@
+Final Cloudflare Worker
+Deployed trackvocal-practice-3eeea76a triggers (0.84 sec)
+  https://trackvocal-practice-3eeea76a.wxic2758.workers.dev
+Current Version ID: 8ef72ba1-d481-4956-8a57-e04c6d47cd9f
+
+Public Chrome WAV and saved cue (cancellation and offline model deliberately injected)
+200 noindex, nofollow
+Demo switched, no model
+Demucs separation failed NetworkError: Failed to execute 'importScripts' on 'WorkerGlobalScope': The script at 'https://trackvocal-practice-3eeea76a.wxic2758.workers.dev/audio-engi
+Cancelled, selected file retained
+Injected model failure The separation model could not load. Check your connection and retry.
+Split success 84649 ms
+last-vocals 176400 frames
+last-instrumental 176400 frames
+loop after 2.9s 1.62
+last-loop 110250 frames
+Storage {"trackvocal.practice.cue.v1":"{\"start\":1.25,\"end\":3.75,\"levels\":{\"original\":0,\"vocals\":0.35,\"instrumental\":1}}"}
+Split success 16381 ms
+last-restored 110250 frames
+Restored byte identical
+HTTPS request summary Set(1) {
+  'GET https://trackvocal-practice-3eeea76a.wxic2758.workers.dev'
+} 6 weight URLs
+PASS
+
+Earlier revision on this preview, MP3 and FLAC
+200 noindex, nofollow
+Demo switched, no model
+Demucs separation failed NetworkError: Failed to execute 'importScripts' on 'WorkerGlobalScope': The script at 'https://trackvocal-practice-3eeea76a.wxic2758.workers.dev/audio-engi
+Cancelled, selected file retained
+Injected model failure The separation model could not load. Check your connection and retry.
+Split success 125829 ms
+vocals 529200 frames
+instrumental 529200 frames
+loop after 2.9s 1.62
+loop 110250 frames
+Storage {"trackvocal.practice.cue.v1":"{\"start\":1.25,\"end\":3.75,\"levels\":{\"original\":0,\"vocals\":0.35,\"instrumental\":1}}"}
+Split success 48628 ms
+restored 110250 frames
+Restored byte identical
+Split success 17890 ms
+mobile-flac 176400 frames
+HTTPS request summary Set(1) {
+  'GET https://trackvocal-practice-3eeea76a.wxic2758.workers.dev'
+} 6 weight URLs
+PASS
+
+MP3 split, reference outputs, saved and restored loop hashes
+b07b6606bee7ec3490514ba2624fec86150964b55a94004c0e6898508a5f2aba  sample/vocals.wav
+7213451b454bdf18cdd5b1068d03a605557a8fc2fa1b1f3cdda098e279f26271  sample/instrumental.wav
+b07b6606bee7ec3490514ba2624fec86150964b55a94004c0e6898508a5f2aba  browser/vocals.wav
+7213451b454bdf18cdd5b1068d03a605557a8fc2fa1b1f3cdda098e279f26271  browser/instrumental.wav
+4e244b45b362d37bb1fbc92ca8966abe77da7000fe20249940bb987106c5d978  browser/loop.wav
+4e244b45b362d37bb1fbc92ca8966abe77da7000fe20249940bb987106c5d978  browser/restored.wav
+2c4ad599a424e3c6a8768a3083859657428c1061a4161bbfc5c4485e81cde791  browser/last-loop.wav
+2c4ad599a424e3c6a8768a3083859657428c1061a4161bbfc5c4485e81cde791  browser/last-restored.wav
+
+QR, audio and isolated recipient, native share cancellation simulated
+Bold https://trackvocal-practice-3eeea76a.wxic2758.workers.dev/pass-the-mic/#brave 1080 1350
+Warm https://trackvocal-practice-3eeea76a.wxic2758.workers.dev/pass-the-mic/#soft 1080 1350
+Electric https://trackvocal-practice-3eeea76a.wxic2758.workers.dev/pass-the-mic/#loud 1080 1350
+round 1 [ 1, 1 ]
+round 2 [ 1, 0.3199999928474426 ]
+round 3 [ 1, 0 ]
+Cancelled share payload {
+  title: 'Pass the mic · TrackVocal',
+  text: 'Let’s learn the same hook. You get a softer guide each round.',
+  url: 'https://trackvocal-practice-3eeea76a.wxic2758.workers.dev/pass-the-mic/#soft'
+}
+Karaoke picker
+PASS
+Recipient own song M4A split, vocal guide 0.25
+PASS
+
+Route, HTML, JSON-LD and looper checks
+/ social-home.204c0089.1200x630.jpg WebApplication,FAQPage,Organization,WebSite
+/karaoke-maker/ social-karaoke-maker.jpg WebApplication,FAQPage,BreadcrumbList
+/acapella-extractor/ social-acapella-extractor.jpg WebApplication,FAQPage,BreadcrumbList
+/audio-looper/ social-audio-looper.jpg WebApplication,FAQPage,BreadcrumbList
+/pass-the-mic/ social-pass-the-mic.jpg WebApplication,FAQPage,BreadcrumbList
+/pricing/ social-home.204c0089.1200x630.jpg WebPage,FAQPage,BreadcrumbList
+/about/ social-home.204c0089.1200x630.jpg AboutPage,BreadcrumbList
+/contact/ social-home.204c0089.1200x630.jpg ContactPage,BreadcrumbList
+/privacy/ social-home.204c0089.1200x630.jpg WebPage,BreadcrumbList
+/terms/ social-home.204c0089.1200x630.jpg WebPage,BreadcrumbList
+Wave loop 703880
+PASS
+Draft sitemap additions [ '/audio-looper/', '/pass-the-mic/', '/about/' ]
+PASS local production build, all original canonical paths, login markup, analytics scope, previously indexed routes retained
+
+WebKit iPhone 13 emulation - AAC M4A rejected, WAV selected next for cancellation
+WebKit { width: 390, height: 664 }
+This browser couldn’t read the audio. Try a standard MP3 or PCM WAV without copy protection.
+PASS demo, loop, cue deletion, invite and WAV cancel
+
+✔ analytics requires an opted-in anonymous visitor on a clean public production URL (4.40275ms)
+✔ only allowlisted core events enter the frame and only public terms loads Clarity (1.419166ms)
+✔ the frame applies consent and canonical page defaults before initialization (2.141208ms)
+✔ OAuth uses a one-time state cookie, PKCE, verified ID token and revocable session (40.438208ms)
+✔ rejection, invalid identity and unsafe return paths never create sessions (31.681083ms)
+✔ Worker preserves both logout cookies and response security headers (0.711125ms)
+✔ missing credentials disable sign-in and return a readable error (0.297292ms)
+✔ a cue contains only valid times and gains (0.723833ms)
+✔ the playhead wraps to A and can stop at B without rounding the selection (0.098292ms)
+✔ PCM WAV uses only the requested frames, applies levels, duplicates mono and clips (0.407667ms)
+✔ reject disguised audio, malformed M4A lengths and unsupported extensions (0.471041ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 119.787292
+
+Layout widths and track switch bottom in CSS pixels
+/ 1440 [ 1440, 635.0625, 'Remove vocals.\nKeep the music.' ]
+/ 390 [ 390, 729.4375, 'Remove vocals.\nKeep the music.' ]
+/ 320 [ 320, 716.453125, 'Remove vocals.\nKeep the music.' ]
+/ 768 [ 768, 495.234375, 'Remove vocals.\nKeep the music.' ]
+/ 1024 [ 1024, 544.390625, 'Remove vocals.\nKeep the music.' ]
+/pass-the-mic/ 1440 [ 1440, undefined, 'Pass the mic.' ]
+/pass-the-mic/ 390 [ 390, undefined, 'Pass the mic.' ]
+/pass-the-mic/ 320 [ 320, undefined, 'Pass the mic.' ]
+/pass-the-mic/ 768 [ 768, undefined, 'Pass the mic.' ]
+/pass-the-mic/ 1024 [ 1024, undefined, 'Pass the mic.' ]
+/audio-looper/ 1440 [ 1440, 635.0625, 'Loop a phrase.\nPlay it again.' ]
+/audio-looper/ 390 [ 390, 751.828125, 'Loop a phrase.\nPlay it again.' ]
+/audio-looper/ 320 [ 320, 716.453125, 'Loop a phrase.\nPlay it again.' ]
+/audio-looper/ 768 [ 768, 495.234375, 'Loop a phrase.\nPlay it again.' ]
+/audio-looper/ 1024 [ 1024, 544.390625, 'Loop a phrase.\nPlay it again.' ]
+/acapella-extractor/ 1440 [ 1440, 635.0625, 'Isolate vocals.\nHear every line.' ]
+/acapella-extractor/ 390 [ 390, 751.828125, 'Isolate vocals.\nHear every line.' ]
+/acapella-extractor/ 320 [ 320, 716.453125, 'Isolate vocals.\nHear every line.' ]
+/acapella-extractor/ 768 [ 768, 495.234375, 'Isolate vocals.\nHear every line.' ]
+/acapella-extractor/ 1024 [ 1024, 544.390625, 'Isolate vocals.\nHear every line.' ]
+/karaoke-maker/ 1440 [ 1440, 635.0625, 'Make karaoke.\nTake the lead.' ]
+/karaoke-maker/ 390 [ 390, 751.828125, 'Make karaoke.\nTake the lead.' ]
+/karaoke-maker/ 320 [ 320, 716.453125, 'Make karaoke.\nTake the lead.' ]
+/karaoke-maker/ 768 [ 768, 495.234375, 'Make karaoke.\nTake the lead.' ]
+/karaoke-maker/ 1024 [ 1024, 544.390625, 'Make karaoke.\nTake the lead.' ]
+/about/ 1440 [ 1440, undefined, 'How TrackVocal works' ]
+/about/ 390 [ 390, undefined, 'How TrackVocal works' ]
+/about/ 320 [ 320, undefined, 'How TrackVocal works' ]
+/about/ 768 [ 768, undefined, 'How TrackVocal works' ]
+/about/ 1024 [ 1024, undefined, 'How TrackVocal works' ]
+/pricing/ 1440 [ 1440, undefined, 'Free from start to WAV.' ]
+/pricing/ 390 [ 390, undefined, 'Free from start to WAV.' ]
+/pricing/ 320 [ 320, undefined, 'Free from start to WAV.' ]
+/pricing/ 768 [ 768, undefined, 'Free from start to WAV.' ]
+/pricing/ 1024 [ 1024, undefined, 'Free from start to WAV.' ]
+/contact/ 1440 [ 1440, undefined, 'Help with your session' ]
+/contact/ 390 [ 390, undefined, 'Help with your session' ]
+/contact/ 320 [ 320, undefined, 'Help with your session' ]
+/contact/ 768 [ 768, undefined, 'Help with your session' ]
+/contact/ 1024 [ 1024, undefined, 'Help with your session' ]
+/privacy/ 1440 [ 1440, undefined, 'Privacy Policy' ]
+/privacy/ 390 [ 390, undefined, 'Privacy Policy' ]
+/privacy/ 320 [ 320, undefined, 'Privacy Policy' ]
+/privacy/ 768 [ 768, undefined, 'Privacy Policy' ]
+/privacy/ 1024 [ 1024, undefined, 'Privacy Policy' ]
+/terms/ 1440 [ 1440, undefined, 'Terms of Service' ]
+/terms/ 390 [ 390, undefined, 'Terms of Service' ]
+/terms/ 320 [ 320, undefined, 'Terms of Service' ]
+/terms/ 768 [ 768, undefined, 'Terms of Service' ]
+/terms/ 1024 [ 1024, undefined, 'Terms of Service' ]

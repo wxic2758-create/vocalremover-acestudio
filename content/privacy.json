@@ -13,7 +13,7 @@
     {
       "id": "audio",
       "title": "Where your song goes",
-      "body": "The free tool processes your song on your device. Downloading model weights does not upload the song or its filename. Your browser may cache those weights between sessions. Clearing the session releases its playable tracks. Downloads you save are yours to manage."
+      "body": "The free tool processes your song on your device. Downloading model weights does not upload the song or its filename. Your browser may cache those weights between sessions. Clearing the session releases its playable tracks. Downloads you save are yours to manage. Save cue is optional. It stores one set of loop times and mix levels in this browser until replaced, forgotten or cleared. It contains no file name or audio. Challenge links and posters contain a link to a public demo and a poster style. No song, personal identifier, recording or microphone input is included."
     },
     {
       "id": "usage",
@@ -40,6 +40,6 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Privacy Policy",
-    "dateModified": "2026-12-06"
+    "dateModified": "2026-12-12"
   }
 }
