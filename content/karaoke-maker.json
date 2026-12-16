@@ -1,0 +1,72 @@
+{
+  "title": "Free Karaoke Maker – Make a Backing Track | TrackVocal",
+  "description": "Make a karaoke backing track in your browser. Keep a little guide vocal, sing a chorus in three passes and export your practice mix as a WAV.",
+  "eyebrow": "Karaoke maker",
+  "h1": "Make karaoke. Take the lead.",
+  "heroText": "Turn a song into a backing track. Keep a little of the singer for a cue, then fade them out over three practice rounds.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How to make your own karaoke track",
+      "body": "",
+      "steps": [
+        {
+          "title": "Start with a guide",
+          "body": "Separate your song. Karaoke starts with the full backing and the singer at 25% volume so you can hear the entrance."
+        },
+        {
+          "title": "Hand off the lead",
+          "body": "Set a loop around a line. Start 3 rounds plays up to 12 seconds per pass with full voice, a quiet guide, then backing only."
+        },
+        {
+          "title": "Save the version you want",
+          "body": "Download Instrumental for the whole backing. Export mix WAV includes your guide level. With A/B enabled the export contains just the loop."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does it record my singing?",
+      "answer": "No. Sing along privately. TrackVocal neither requests microphone access nor records or scores your performance."
+    },
+    {
+      "question": "Can I share the song with a friend?",
+      "answer": "Invite a friend sends them to a challenge with the licensed demo. It does not include your audio. For your own tracks, keep the WAVs on your device and check your permission before sharing anything."
+    },
+    {
+      "question": "Can I make a lyrics video?",
+      "answer": "This is an audio practice tool. It retains the original key and speed. It does not generate lyrics or video."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": "https://site.example/karaoke-maker/#app",
+    "name": "Karaoke maker by TrackVocal",
+    "url": "https://site.example/karaoke-maker/",
+    "description": "Make a karaoke backing track in your browser. Keep a little guide vocal, sing a chorus in three passes and export your practice mix as a WAV.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@id": "https://site.example/#organization"
+    },
+    "featureList": [
+      "Start with a guide",
+      "Hand off the lead",
+      "Save the version you want"
+    ],
+    "browserRequirements": "JavaScript and Web Audio API, WebAssembly for AI separation"
+  },
+  "hero": {
+    "src": "/studio/social-karaoke-maker.jpg",
+    "alt": "Make karaoke. Take the lead."
+  }
+}

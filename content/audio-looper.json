@@ -1,0 +1,72 @@
+{
+  "title": "Free Audio Looper – Repeat and Export a Section | TrackVocal",
+  "description": "Set A/B points on an MP3, WAV, FLAC or M4A. Repeat the phrase and export one pass to WAV. Runs locally without a model download or sign-up.",
+  "eyebrow": "A/B audio looper",
+  "h1": "Loop a phrase. Play it again.",
+  "heroText": "Repeat a chorus, a tricky note or a guitar solo. Save your loop as a WAV without waiting for an AI model.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How to loop part of a song",
+      "body": "",
+      "steps": [
+        {
+          "title": "Open the recording",
+          "body": "Choose a file and select Open looper. This tool plays the original audio directly on your device."
+        },
+        {
+          "title": "Set the boundaries",
+          "body": "Move the playhead to the entry and press Set A. Move to the end and press Set B. Drag the two sliders to fine-tune."
+        },
+        {
+          "title": "Keep one pass",
+          "body": "Export loop WAV saves a single copy of the selected section. Save cue remembers the timing here if you want to practice later."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I repeat a section without changing pitch?",
+      "answer": "Yes. Playback keeps the source tempo and key. It repeats between A and B until you stop it, switch off A/B loop or seek outside the region."
+    },
+    {
+      "question": "Does this also remove the vocals?",
+      "answer": "The looper plays your original recording directly. For an instrumental loop, start in Vocal Remover and use A/B loop in the separated mixer."
+    },
+    {
+      "question": "Where is my cue saved?",
+      "answer": "Save cue stores one pair of times and the mix levels on this browser. It stores no file name or audio. Reopen the same recording and select Restore, or select Forget to remove it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": "https://site.example/audio-looper/#app",
+    "name": "A/B audio looper by TrackVocal",
+    "url": "https://site.example/audio-looper/",
+    "description": "Set A/B points on an MP3, WAV, FLAC or M4A. Repeat the phrase and export one pass to WAV. Runs locally without a model download or sign-up.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@id": "https://site.example/#organization"
+    },
+    "featureList": [
+      "Open the recording",
+      "Set the boundaries",
+      "Keep one pass"
+    ],
+    "browserRequirements": "JavaScript and Web Audio API"
+  },
+  "hero": {
+    "src": "/studio/social-audio-looper.jpg",
+    "alt": "Loop a phrase. Play it again."
+  }
+}

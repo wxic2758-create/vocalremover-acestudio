@@ -1,0 +1,45 @@
+{
+  "title": "Privacy Policy — TrackVocal",
+  "description": "Privacy Policy for TrackVocal: data practices, commitments, and how to reach the operator.",
+  "h1": "Privacy Policy",
+  "heroText": "This page states the privacy policy for TrackVocal. Practices change only after this page is updated.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "data-categories",
+      "title": "Data Categories",
+      "body": "Browsing and free separation require no account or identifying information. If you contact support, you choose to share a reply address and a message. If you choose Google sign-in, the site uses your verified email and Google account identifier to create a session. A session cookie keeps you signed in."
+    },
+    {
+      "id": "audio",
+      "title": "Where your song goes",
+      "body": "The free tool processes your song on your device. Downloading model weights does not upload the song or its filename. Your browser may cache those weights between sessions. Clearing the session releases its playable tracks. Downloads you save are yours to manage. Save cue is optional. It stores one set of loop times and mix levels in this browser until replaced, forgotten or cleared. It contains no file name or audio. Challenge links and posters contain a link to a public demo and a poster style. No song, personal identifier, recording or microphone input is included."
+    },
+    {
+      "id": "usage",
+      "title": "Usage counts and security logs",
+      "body": "You can enable optional analytics below. On eligible anonymous visits to Home, About and Terms, Google Analytics can count page views using secure session cookies isolated to the current page on supported browsers. These cookies link actions within that page visit. Leaving or reloading starts a fresh measurement context. The home studio can also report separation starts, completions, downloads, plan suggestions and clicks to see plan details. Microsoft Clarity measures interactions on the public terms page only. Audio, filenames, account details and contact messages are excluded. Advertising storage and advertising personalization stay off. Your preference is saved on this device and you can withdraw it here at any time to stop measurement. A browser may retain discarded session data temporarily. The site’s security logs have a seven-day limit. Cloudflare maintains separate records."
+    },
+    {
+      "id": "cloud",
+      "title": "How usage is counted",
+      "body": "The daily count uses this browser’s local date. It stores random task references and counts locally, without an audio fingerprint. For account plans, checking access and reserving or confirming usage requires only the session, plan period, a random task reference, processing mode and number of whole minutes. Audio and filenames stay on this device."
+    },
+    {
+      "id": "account-and-messages",
+      "title": "Purchases and messages",
+      "body": "The support form asks for your email and message so the operator can reply. Support correspondence is to be deleted within 90 days after a case closes unless it is needed for a dispute. When you open checkout or manage billing, TrackVocal provides Waffo Pancake with a pseudonymous account reference and the relevant store, plan or order details. Waffo collects your payment and billing information on its own pages. Signed notifications may include a billing email and payment method information. TrackVocal stores order references, amounts, plan dates, payment outcomes and usage in Cloudflare D1 to provide access, prevent duplicate charges and handle refunds or disputes. The ledger excludes card details, raw notifications, audio and filenames."
+    },
+    {
+      "id": "requests",
+      "title": "Your privacy requests",
+      "body": "Use the [support form](/contact/) to ask about your information or request deletion. See the [terms of use](/terms/) for what you may submit for separation."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "dateModified": "2026-12-12"
+  }
+}

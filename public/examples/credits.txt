@@ -1,0 +1,13 @@
+I Used To Think (ft Kara S)
+Copyright 2019 Ivan Chew, vocals by Kara Square
+https://ccmixter.org/files/ramblinglibrarian/59906
+
+Includes a performance from Focus on Love by Kara Square, 2019
+https://ccmixter.org/files/mindmapthat/59841
+
+Both works are licensed under Creative Commons Attribution 3.0 Unported
+https://creativecommons.org/licenses/by/3.0/
+
+TrackVocal edited an excerpt from 0:36 to 0:48, applied short fades and encoded it as think.mp3. The vocal and instrumental previews were separated from that excerpt with the TrackVocal HTDemucs browser engine and encoded as MP3. If you reuse this example, include these credits and indicate your own changes. The artists do not endorse this product.
+
+practice-take.mp3 is TrackVocal's original synthetic test fixture.

@@ -1,0 +1,80 @@
+{
+  "title": "Free AI Vocal Remover – Download Both WAVs | TrackVocal",
+  "description": "Remove vocals from a song or isolate the voice in your browser. Split MP3, WAV, FLAC or M4A into two free WAV tracks. No audio upload or sign-up.",
+  "eyebrow": "Free AI vocal remover",
+  "h1": "Remove vocals. Keep the music.",
+  "heroText": "Split a song into vocals and backing in your browser. Get both WAVs free, without signing up.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How to remove vocals from a song",
+      "body": "",
+      "steps": [
+        {
+          "title": "Choose your audio",
+          "body": "Open an MP3, PCM WAV, FLAC or M4A on your device. Choose Remove vocals to hear the backing first."
+        },
+        {
+          "title": "Separate and compare",
+          "body": "Press Separate tracks. Switch to the original at the same beat to hear how much of the singer remains."
+        },
+        {
+          "title": "Take both tracks",
+          "body": "Download the full instrumental and vocal WAVs, or set a loop and export just the mix you need."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is TrackVocal free without an account?",
+      "answer": "Yes. You can split a song and save both full WAVs without signing up. The [plans page](/pricing/) explains daily counts and high-quality minutes. Each file can be up to 5 minutes and 80 MiB."
+    },
+    {
+      "question": "Where does my audio go?",
+      "answer": "It stays in your browser. Your device downloads the separation model, then processes the recording locally. Clear the session to release its tracks. Save any exports you want before closing the tab."
+    },
+    {
+      "question": "How long will the first split take?",
+      "answer": "The first run may download up to 84 MB and take several minutes. The model can be cached for later songs. The pre-separated demo lets you listen immediately without loading that model."
+    },
+    {
+      "question": "Will all the vocals disappear?",
+      "answer": "Some reverb, harmonies or instruments can bleed into the other track. Listen to the end of a loud phrase, then switch between the original and the instrumental before exporting."
+    },
+    {
+      "question": "What files work on my phone?",
+      "answer": "Try an MP3 or uncompressed PCM WAV first. FLAC and audio-only M4A need codec support in your browser. Protected music, video files and streaming links are not supported."
+    },
+    {
+      "question": "Can I also isolate drums or change the key?",
+      "answer": "TrackVocal produces one vocal and one backing track in the original key. Drums, bass and other instruments stay together."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": "https://site.example/#app",
+    "name": "TrackVocal",
+    "url": "https://site.example/",
+    "description": "Remove vocals from a song or isolate the voice in your browser. Split MP3, WAV, FLAC or M4A into two free WAV tracks. No audio upload or sign-up.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@id": "https://site.example/#organization"
+    },
+    "featureList": [
+      "Choose your audio",
+      "Separate and compare",
+      "Take both tracks"
+    ],
+    "browserRequirements": "JavaScript and Web Audio API, WebAssembly for AI separation"
+  }
+}

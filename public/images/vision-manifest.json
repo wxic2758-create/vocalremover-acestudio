@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-06T11:56:05.704Z",
+  "assets": {
+    "/images/listening.jpg": {
+      "path": "/images/listening.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "",
+      "subjectTags": [],
+      "composition": null,
+      "textDensity": null,
+      "qualityScore": null,
+      "suitableRoles": [],
+      "usage": "page",
+      "annotator": "deterministic-only",
+      "annotatedAt": "2026-12-06T11:56:05.704Z",
+      "sourceEtag": "1028cacbf461676d79fe7cc4976bc8cb"
+    },
+    "/images/live-take.jpg": {
+      "path": "/images/live-take.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "",
+      "subjectTags": [],
+      "composition": null,
+      "textDensity": null,
+      "qualityScore": null,
+      "suitableRoles": [],
+      "usage": "page",
+      "annotator": "deterministic-only",
+      "annotatedAt": "2026-12-06T11:56:05.704Z",
+      "sourceEtag": "76a59d08720a9c4b281ee5139f9d16ab"
+    },
+    "/images/singing.jpg": {
+      "path": "/images/singing.jpg",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "",
+      "subjectTags": [],
+      "composition": null,
+      "textDensity": null,
+      "qualityScore": null,
+      "suitableRoles": [],
+      "usage": "page",
+      "annotator": "deterministic-only",
+      "annotatedAt": "2026-12-06T11:56:05.704Z",
+      "sourceEtag": "79383d6797ded1e5758a63de39c9f5e0"
+    },
+    "/images/twin-cut.png": {
+      "path": "/images/twin-cut.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "",
+      "subjectTags": [],
+      "composition": null,
+      "textDensity": null,
+      "qualityScore": null,
+      "suitableRoles": [],
+      "usage": "page",
+      "annotator": "deterministic-only",
+      "annotatedAt": "2026-12-06T11:56:05.704Z",
+      "sourceEtag": "f2063c96d20bf1ea705200079b6d23d5"
+    }
+  },
+  "vision": {
+    "lastError": "Not logged in · Please run /login",
+    "lastErrorAt": "2026-12-06T11:56:05.704Z"
+  }
+}

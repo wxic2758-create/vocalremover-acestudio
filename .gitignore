@@ -1,0 +1,11 @@
+node_modules/
+.wrangler/
+dist/
+.next/
+.open-next/
+.cache/
+*.tsbuildinfo
+.dev.vars*
+.env*
+*.pem
+*.key

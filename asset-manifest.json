@@ -1,0 +1,14 @@
+{
+  "available": [
+    "/images/listening.jpg",
+    "/images/live-take.jpg",
+    "/images/singing.jpg",
+    "/images/twin-cut.png",
+    "/images/vision-manifest.json",
+    "/images/entities/queue.svg",
+    "/images/entities/songs-per-submission.svg",
+    "/images/entities/cloud-track-length.svg",
+    "/images/entities/cloud-file-size.svg"
+  ],
+  "missing": []
+}

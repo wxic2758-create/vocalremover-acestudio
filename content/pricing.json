@@ -1,0 +1,49 @@
+{
+  "title": "TrackVocal Pricing – Free, Rehearsal Pass and Pro",
+  "description": "Compare free standard splits, a one-time Rehearsal Pass and Pro. See local processing limits, full WAV downloads and how minutes work.",
+  "h1": "Plans for practice.",
+  "heroText": "Split songs on your device. Keep both full WAVs, mix your own backing and loop any section for free.",
+  "ctas": [
+    {
+      "label": "Split a song free",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Compare plans",
+      "body": "Check plan availability below. Standard splits include both full WAV downloads."
+    },
+    {
+      "id": "limits",
+      "title": "Before you start",
+      "body": "Choose a mono or stereo MP3, PCM WAV, FLAC or audio-only M4A, up to 5 minutes and 80 MiB. Browser support varies by codec. The first split may download up to 84 MB. For a quick cut, use [Audio Looper](/audio-looper/) without downloading the model."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is there a preview cutoff?",
+      "answer": "No. For supported files, both downloads cover the whole song. Only the optional demo is a short excerpt."
+    },
+    {
+      "question": "Does a failed song use minutes?",
+      "answer": "No. Only completed songs count. Canceling, retrying a failed song, replaying or downloading again costs nothing extra."
+    },
+    {
+      "question": "What happens if my minutes run out?",
+      "answer": "Use Standard for the full song, then refine a section for free. Existing downloads stay available while your session is open. Save them before leaving the page."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Plans for practice.",
+    "url": "https://site.example/pricing/",
+    "description": "Compare free standard splits, a one-time Rehearsal Pass and Pro. See local processing limits, full WAV downloads and how minutes work.",
+    "about": {
+      "@id": "https://site.example/#app"
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "title": "Pass the Mic – A 36-Second Singing Challenge | TrackVocal",
+  "description": "Learn a hook in three rounds. Sing with the demo, try a quieter guide, then take the lead. Pass the challenge to a friend with no recording or account.",
+  "eyebrow": "Singing challenge",
+  "h1": "Pass the mic.",
+  "heroText": "One hook, three rounds. Listen once, sing with a quieter guide, then take the last one solo.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How the challenge works",
+      "body": "",
+      "steps": [
+        {
+          "title": "Listen for the hook",
+          "body": "The first 12 seconds play the separated voice and backing together. Pick out the first note."
+        },
+        {
+          "title": "Join in",
+          "body": "The second pass turns the singer down. Follow the rhythm and sing as loudly as you like."
+        },
+        {
+          "title": "Take the lead",
+          "body": "The third pass leaves the backing to you. Pick a poster and invite someone to sing the same hook."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What does the invitation contain?",
+      "answer": "Only this public demo challenge and a choice of poster style. There is no account, private music, unique referral code or personal score in the link."
+    },
+    {
+      "question": "Will I be recorded?",
+      "answer": "No. You listen and sing along. Completing three playbacks earns the finish card, whether you sang or just listened."
+    },
+    {
+      "question": "Who made the music?",
+      "answer": "The demo is an edited excerpt from I Used To Think (ft Kara S) by Ivan Chew, with vocals by Kara Square. TrackVocal separated the excerpt for this challenge. The credits and CC BY 3.0 license are on our How it works page."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": "https://site.example/pass-the-mic/#app",
+    "name": "Singing challenge by TrackVocal",
+    "url": "https://site.example/pass-the-mic/",
+    "description": "Learn a hook in three rounds. Sing with the demo, try a quieter guide, then take the lead. Pass the challenge to a friend with no recording or account.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@id": "https://site.example/#organization"
+    },
+    "featureList": [
+      "Listen for the hook",
+      "Join in",
+      "Take the lead"
+    ],
+    "browserRequirements": "JavaScript and Web Audio API"
+  },
+  "hero": {
+    "src": "/studio/social-pass-the-mic.jpg",
+    "alt": "Pass the mic."
+  }
+}

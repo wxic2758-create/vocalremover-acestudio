@@ -1,0 +1,60 @@
+{
+  "title": "Terms of Service — TrackVocal",
+  "description": "Terms of Service for TrackVocal: data practices, commitments, and how to reach the operator.",
+  "h1": "Terms of Service",
+  "heroText": "This page states the terms of service for TrackVocal. Practices change only after this page is updated.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "terms",
+      "title": "Terms",
+      "body": "By using TrackVocal you agree to these terms. If you do not agree, please stop using the site. The basic tool is free and requires no account. This site is independently operated."
+    },
+    {
+      "id": "recording-rights",
+      "title": "Use recordings lawfully",
+      "body": "Only process recordings you have the right or permission to use. Separating the tracks does not grant you permission to publish, distribute or perform them."
+    },
+    {
+      "id": "limits",
+      "title": "Separation limits and misuse",
+      "body": "A model estimates the vocal and backing tracks. Parts of one may remain audible in the other, and processing time depends on your device. Unlawful use is prohibited and access may be stopped for misuse."
+    },
+    {
+      "id": "disclaimer",
+      "title": "Disclaimer and limits of liability",
+      "body": "We provide TrackVocal as is. We cannot guarantee that the model will separate the tracks completely or that the results will suit a particular purpose. Listen to the tracks before relying on them. You are responsible for how you use them. To the extent permitted by law, we are not liable for indirect losses caused by relying on the separated tracks. You keep all consumer rights that cannot legally be waived."
+    },
+    {
+      "id": "paid-use",
+      "title": "Paid audio minutes",
+      "body": "All separation runs on your device. Check [pricing](/pricing/) for availability. The $4.99 Rehearsal Pass lasts 7 days from payment, includes 30 high-quality minutes in total and never renews. Pro renews at $9.99 per month or $99.90 per year until canceled. Both Pro plans provide 80 high-quality minutes each month. Unused minutes expire at reset or when access ends. Each successful whole song uses its length rounded up to the next minute. Prices are in USD."
+    },
+    {
+      "id": "refund",
+      "title": "Refund",
+      "body": "The free tool does not charge you. When checkout is available, Waffo Pancake handles payment on its hosted page. Review applicable taxes, any currency conversion and the final amount there before paying. TrackVocal does not store your payment card details. A full refund ends access for the refunded payment. Access may be paused during a chargeback."
+    },
+    {
+      "id": "request",
+      "title": "Ask for a review",
+      "body": "Use the [support form](/contact/) with your account email, charge date, amount and receipt reference. Explain why you are requesting a refund, such as seeing two charges for one purchase."
+    },
+    {
+      "id": "eligibility",
+      "title": "Refund eligibility",
+      "body": "Sending a request does not guarantee a refund. Nothing on this page limits any refund rights you have under applicable law."
+    },
+    {
+      "id": "renewal",
+      "title": "Future renewals",
+      "body": "Refund requests concern previous charges. To stop future renewals, sign in with the purchasing account, open [pricing](/pricing/) and choose Manage billing. Cancel before the next renewal. You keep access through the paid term unless payment is reversed."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Service",
+    "dateModified": "2026-12-12"
+  }
+}
