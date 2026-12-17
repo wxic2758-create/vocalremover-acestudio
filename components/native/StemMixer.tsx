@@ -1,5 +1,6 @@
 "use client";
 
+import { usage } from '../../lib/plans/access';
 import {useEffect,useRef,useState} from "react";
 import {clock, cueKey, full, readCue, renderWave, type Cue, type Range, type Sources, type Stem} from "../../lib/practice";
 import { type Quality } from "../../lib/split-song";
@@ -26,7 +27,7 @@ export type Mix = {
 };
 const stems:Stem[]=["instrumental","vocals"];
 const title={instrumental:"Instrumental",vocals:"Vocals"};
-const exportEvent=()=>window.dispatchEvent(new CustomEvent("trackvocal-usage",{detail:"export"}));
+const exportEvent=()=>usage("export");
 
 export function StemMixer({mix,primary,karaoke=false,commit}:{
   mix:Mix;primary:Stem;karaoke?:boolean;commit:(mix:Mix,patch:Patch,undo:boolean)=>void;
