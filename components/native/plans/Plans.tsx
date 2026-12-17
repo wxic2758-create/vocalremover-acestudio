@@ -1,5 +1,6 @@
 "use client";
 
+import {consented} from '../../../lib/conversion';
 import {useEffect,useState} from "react";
 import {catalog as c, saving, usd} from "../../../lib/plans/catalog.mjs";
 import type {Access} from "../../../lib/plans/access";
@@ -14,13 +15,17 @@ function Action({state,sku,studio}:{state:Access;sku:"pass"|"monthly"|"yearly";s
     return <strong className="plan-later">{current?"Current plan":"Available after this plan ends"}</strong>;
   }
   if(!state.checkout)return <strong className="plan-later">Not on sale</strong>;
-  if(!state.signedIn)return <a className="cta" href="/api/auth/google/start?returnTo=%2Fpricing%2F"
+  if(!state.signedIn)return <a data-count-buy={sku} className="cta" href="/api/auth/google/start?returnTo=%2Fpricing%2F"
     target={studio?"_blank":undefined} rel="noopener">Sign in to buy</a>;
   if(state.blocked || state.pending && state.pending!==sku)
     return <span className="plan-later">Check your existing order first</span>;
-  return <form action="/api/billing/checkout" method="post" target={studio?"_blank":"_self"} rel="noopener">
-    <input type="hidden" name="sku" value={sku}/>
-    <button className="cta" type="submit">{state.pending?"Resume checkout":sku==="pass"?"Get the pass":"Subscribe "+sku}
+  return <form onSubmit={e=>{
+      const measurement=e.currentTarget.querySelector<HTMLInputElement>('[name="measure"]');
+      if(measurement){ measurement.disabled=!consented(); measurement.value=navigator.webdriver?'probe':'allow-v1'; }
+    }} action="/api/billing/checkout"  method="post" target={studio?"_blank":"_self"} rel="noopener">
+    <input type="hidden" name="measure" disabled />
+    <input type="hidden" name="sku"  value={sku}/>
+    <button data-count-buy={sku} className="cta" type="submit">{state.pending?"Resume checkout":sku==="pass"?"Get the pass":"Subscribe "+sku}
       <Icon name="arrow" size={18}/></button>
   </form>;
 }
@@ -94,7 +99,7 @@ export function Plans({back,access}:{back?:()=>void;access?:Access}) {
       </div>
     </div>
     <div className="plan-grid">
-      {plans.map(({name,icon,price,period,intro,features,detail},i)=><article className="vocal-plan" key={name}>
+      {plans.map(({name,icon,price,period,intro,features,detail},i)=><article data-count-offer={i===1?"pass":i===2?(annual?"yearly":"monthly"):undefined} className="vocal-plan" key={name}>
         <h2><Icon name={icon} size={22}/>{name}</h2>
         <p>{intro}</p>
         <div className="plan-price" aria-live={i===2?"polite":undefined}><strong>{price}</strong> {period}</div>

@@ -67,7 +67,7 @@ export function Suggestion({reason,view}:{reason:Reason;view:Access}) {
       reason==="daily"?(view.enforce?"Today’s standard splits are used or in progress. Your existing WAVs are still available. New splits reset at local midnight.":"You’ve reached today’s count. You can keep splitting for free."):
       reason==="minutes"?"Not enough minutes. Use Standard and refine a section for free.":
       planRequired(view)?"Full-song high quality needs a plan. Standard includes both WAVs and section edits.":"Full-song high quality is free until plans open."}
-    {canUpgrade&&<> <a href="/pricing/" onClick={()=>usage("plan_interest")}>
+    {canUpgrade&&<> <a data-count-offer="pro" data-count-moment="limit" data-count-buy="pro" href="/pricing/" onClick={()=>usage("plan_interest")}>
       {pro?"See Pro · "+usd(c.monthly)+"/month":"See the "+c.passDays+"-day pass · "+usd(c.pass)}</a></>}
     {!view.checkout&&canUpgrade&&<small> · Not on sale</small>}
   </div>;

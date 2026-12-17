@@ -125,7 +125,7 @@ function normalize(event, order) {
 // The SDK uses the registered platform key for ONE configured environment.
 // The isolated receiver also pseudonymizes identifiers after verification.
 // Neither the verifier nor its key can be provided by an HTTP caller.
-export async function receive(db, cfg, raw, headers, verify = verifyWebhook) {
+export async function receive(db, cfg, raw, headers, verify = verifyWebhook, confirmed) {
   let event;
   const signature = headers.get("x-waffo-signature");
   try {
@@ -166,6 +166,7 @@ export async function receive(db, cfg, raw, headers, verify = verifyWebhook) {
       .bind(cfg.scope,type,id).first();
     check(prior?.ref === order.ref);
   }
+  if (confirmed) await confirmed(db,cfg,order,type,f.period);
   return 200;
 }
 

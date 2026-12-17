@@ -25,6 +25,7 @@ export function AnalyticsPreference() {
       try {
         localStorage.setItem(key, next ? "session-v2" : "deny");
         setEnabled(next);
+        window.dispatchEvent(new Event('trackvocal-consent'));
       } catch { setAvailable(false); }
     }} /> {uiStringsFor(locale).analyticsConsent}
   </label>;

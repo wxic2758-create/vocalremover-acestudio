@@ -1,3 +1,4 @@
+import {consented,conversion} from '../conversion';
 import {daily, type Count} from "./daily";
 import {planRequired} from "./quality";
 import type {Quality} from "../split-song";
@@ -36,11 +37,12 @@ export async function snapshot():Promise<Access> {
 }
 
 export function usage(detail:"task_start"|"task_complete"|"export"|"plan_prompt"|"plan_interest") {
-  window.dispatchEvent(new CustomEvent("trackvocal-usage",{detail}));
+  if(detail==='task_start'||detail==='task_complete'||detail==='export') conversion(detail,{mode:'split'});
+  window.dispatchEvent(new CustomEvent("trackvocal-usage" ,{detail}));
 }
 
 async function post(action:string, job:string, fields={}) {
-  const response=await fetch(endpoint,{...options,method:"POST",headers:{"Content-Type":"application/json"},
+  const response=await fetch(endpoint,{...options,method:"POST",headers:{"Content-Type":"application/json",...(action==="complete"&&consented()?{"X-Conversion-Consent":"allow-v1"}:{})},
     signal:AbortSignal.timeout(5000),keepalive:true,body:JSON.stringify({action,job,...fields})});
   if (!response.ok || (await response.json()).ok!==true) throw new AccessError("Couldn’t confirm this plan. Check your balance or use Standard.");
 }

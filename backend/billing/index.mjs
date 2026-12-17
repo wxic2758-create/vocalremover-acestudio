@@ -1,3 +1,4 @@
+import {started,used,confirmed} from '../conversion.mjs';
 import { read } from "./body.mjs";
 import { accountSession, originAllowed } from "../auth.mjs";
 import { config, clientFor, checkout, portal, hookPath, skus, verifyTarget } from "./pancake.mjs";
@@ -37,7 +38,7 @@ export async function billing(request, env, adapter = {}) {
   try {
     if (pathname === hookPath) {
       if (media !== "application/json") return json(415);
-      const status = await receive(env.DB,cfg,await read(request,64 * 1024),request.headers,adapter.verify);
+      const status = await receive(env.DB,cfg,await read(request,64 * 1024),request.headers,adapter.verify,confirmed);
       return json(status, { ok: status === 200 });
     }
     // no-referrer can strip Origin on a native form navigation. Only accept
@@ -65,6 +66,7 @@ export async function billing(request, env, adapter = {}) {
       try { input = JSON.parse(raw); } catch { return json(400); }
       if (!allowedFields(input)) return json(400);
       const ok = await meter(env.DB,s,now,input);
+      if(ok && input.action==='complete' && cfg.mode==='prod' && s.grant) await used(request,env.DB,s.ref,s.grant.sku);
       return json(ok ? 200 : 409, { ok });
     }
     if (media !== "application/x-www-form-urlencoded") return json(415);
@@ -74,6 +76,8 @@ export async function billing(request, env, adapter = {}) {
       const client = clientFor(cfg.merchant,env.TV_WAFFO_PRIVATE_KEY,cfg.mode,adapter.transport);
       return redirect(await portal(client,cfg,account));
     }
+    const measure=params.getAll('measure').length===1?params.get('measure'):null;
+    if(measure==='probe'||measure==='allow-v1') params.delete('measure');
     const sku = params.get("sku");
     if (!cfg.checkout || params.size !== 1 || !skus.includes(sku)) return json(400);
     const client = clientFor(cfg.merchant,env.TV_WAFFO_PRIVATE_KEY,cfg.mode,adapter.transport);
@@ -83,6 +87,7 @@ export async function billing(request, env, adapter = {}) {
     if (!order) return redirect("/pricing/?checkout=check");
     const session = await checkout(client,cfg,order);
     if (!await attachSession(env.DB,order,session)) return redirect("/pricing/?checkout=check");
+    if(measure==='probe'||measure==='allow-v1') await started(request,env.DB,cfg,order,measure==='probe');
     return redirect(session.url);
   } catch (error) {
     if (error instanceof Rejected) return json(400);

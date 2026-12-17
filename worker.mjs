@@ -1,3 +1,4 @@
+import { events as recordConversion } from './backend/conversion.mjs';
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -119,6 +120,7 @@ import { billing } from './backend/billing/index.mjs';
 
 export default {
   async fetch(request, env) {
+    if (new URL(request.url).pathname === '/api/_site/events') return recordConversion(request,env);
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const url = new URL(request.url);
