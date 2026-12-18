@@ -4,21 +4,37 @@
   const origin = "https://trackvocal.com";
   const paths = ["/", "/about/", "/terms/"];
   const preference = "trackvocal.analytics";
+  const googlePreference = "trackvocal.ga4";
   function allowed() {
     try {
       return location.origin === origin && paths.includes(location.pathname) &&
         !location.search && !location.hash && !document.referrer &&
         !document.cookie.split(";").some(item => item.trim() === "tv_session_hint=1") &&
-        navigator.doNotTrack !== "1" && !navigator.globalPrivacyControl &&
-        localStorage.getItem(preference) === "session-v2";
+        !/^(1|yes)$/i.test(navigator.doNotTrack || "") && !navigator.globalPrivacyControl;
     } catch { return false; }
+  }
+  function choice() {
+    try {
+      const saved = localStorage.getItem(googlePreference);
+      return saved ?? (localStorage.getItem(preference) === "session-v2" ? "on" : localStorage.getItem(preference) === null ? null : "off");
+    } catch { return "off"; }
+  }
+  function optedIn() {
+    try { return localStorage.getItem(preference) === "session-v2"; }
+    catch { return false; }
   }
   if (!allowed()) return;
   let frame;
   let stopped = false;
   const queue = [];
   let ready = false;
-  if ("credentialless" in HTMLIFrameElement.prototype && /^G-[A-Z0-9]+$/.test(ga4 || "")) {
+  async function startGoogle() {
+    if (choice() === "off" || !("credentialless" in HTMLIFrameElement.prototype) || !/^G-[A-Z0-9]+$/.test(ga4 || "")) return;
+    const response = await fetch("/api/ga4-permission", {
+      method: "HEAD", cache: "no-store", credentials: "same-origin", referrerPolicy: "no-referrer", redirect: "error",
+    }).catch(() => null);
+    if (stopped || !allowed() || response?.status !== 204 || response.headers.get("X-GA4-Available") !== "1" ||
+        !(choice() === "on" || (choice() === null && response.headers.get("X-GA4-Default") === "1"))) return;
     const frameOrigin = "https://shipsite-site-prj-7b4de2fe-73d-vocalremover-ac.wxic2758.workers.dev";
     frame = document.createElement("iframe");
     frame.hidden = true;
@@ -37,14 +53,15 @@
       for (const name of queue.splice(0)) frame.contentWindow.postMessage(name, frameOrigin);
     });
     window.addEventListener("trackvocal-usage", e => {
-      if (stopped || !allowed() || !["task_start", "task_complete", "export", "plan_prompt", "plan_interest"].includes(e.detail)) return;
+      if (stopped || !allowed() || !optedIn() || !["task_start", "task_complete", "export", "plan_prompt", "plan_interest"].includes(e.detail)) return;
       if (ready) frame.contentWindow.postMessage(e.detail, frameOrigin);
       else queue.push(e.detail);
     });
     document.documentElement.append(frame);
   }
   // The legal page contains only static public copy, without uploads, forms or accounts.
-  if (location.pathname === "/terms/" && /^[a-z0-9]+$/.test(clarity || "")) {
+  void startGoogle();
+  if (optedIn() && location.pathname === "/terms/" && /^[a-z0-9]+$/.test(clarity || "")) {
     window.clarity = function () { (window.clarity.q ||= []).push(arguments); };
     window.clarity("consentv2", { analytics_Storage: "denied", ad_Storage: "denied" });
     const tag = document.createElement("script");
@@ -59,12 +76,13 @@
     stopped = true;
     queue.length = 0;
     frame?.remove();
-    if (window.clarity) location.reload();
   }
   function refresh(e) {
-    if ((e.key === preference && e.newValue !== "session-v2") || !allowed()) stop();
+    if (choice() === "off" || !allowed()) stop();
+    if (window.clarity && (!allowed() || !optedIn())) location.reload();
   }
   window.addEventListener("storage", refresh);
+  window.addEventListener("trackvocal-consent", refresh);
   window.addEventListener("hashchange", refresh);
   window.addEventListener("popstate", refresh);
   window.addEventListener("focus", refresh);

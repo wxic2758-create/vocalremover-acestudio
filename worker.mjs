@@ -117,6 +117,7 @@ export function cacheControlFor(pathname, status) {
 import { contact } from './backend/contact.mjs';
 import { auth } from './backend/auth.mjs';
 import { billing } from './backend/billing/index.mjs';
+import { ga4Permission } from './lib/ga4-permission.mjs';
 
 export default {
   async fetch(request, env) {
@@ -124,6 +125,16 @@ export default {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const url = new URL(request.url);
+    if (url.origin === 'https://trackvocal.com' && url.pathname === '/api/ga4-permission' &&
+        !url.search && request.method === 'HEAD' && env.SHIPSITE_ENVIRONMENT === 'production') {
+      const { available, defaultAllowed } = ga4Permission(request);
+      const signedIn = /(?:^|;\s*)(?:__Host-)?tv_session(?:_hint)?=/.test(request.headers.get('Cookie') || '');
+      return new Response(null, { status: 204, headers: {
+        'Cache-Control': 'private, no-store',
+        'X-GA4-Available': available && !signedIn ? '1' : '0',
+        'X-GA4-Default': defaultAllowed && !signedIn ? '1' : '0',
+      } });
+    }
     if (url.hostname.toLowerCase() === "www.trackvocal.com") {
       return new Response(null, {
         status: httpsRedirectStatus(request.method),

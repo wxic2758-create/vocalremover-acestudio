@@ -4,7 +4,7 @@ import test from "node:test";
 import vm from "node:vm";
 
 const script = readFileSync(new URL("../public/analytics.js", import.meta.url), "utf8");
-function visit(path = "/", options = {}) {
+async function visit(path = "/", options = {}) {
   const nodes = [];
   const handlers = {};
   const document = {
@@ -16,25 +16,35 @@ function visit(path = "/", options = {}) {
   vm.runInNewContext(script, {
     HTMLIFrameElement: { prototype: options.unsupported ? {} : { credentialless: true } },
     document, location: new URL(path, options.origin || "https://trackvocal.com"),
-    navigator: options.navigator || {}, localStorage: { getItem: () => options.preference },
+    navigator: options.navigator || {},
+    localStorage: { getItem: key => key === 'trackvocal.analytics' ? options.preference ?? null : null },
+    fetch: async () => new Response(null, { status: 204, headers: {
+      'X-GA4-Available': options.serverBlocked ? '0' : '1',
+      'X-GA4-Default': options.regionRequiresConsent ? '0' : '1',
+    } }),
     window: { addEventListener: (name, fn) => { handlers[name] = fn; } },
   });
+  await new Promise(resolve => setImmediate(resolve));
   return { nodes, handlers };
 }
 
-test("analytics requires an opted-in anonymous visitor on a clean public production URL", () => {
+test("default GA4 is limited to eligible anonymous visitors on a clean public production URL", async () => {
   for (const path of ["/contact/", "/api/auth/google/callback?code=private", "/privacy/", "/profile/", "/pricing/", "/?authError=denied", "/#private"]) {
-    assert.equal(visit(path, { preference: "session-v2" }).nodes.length, 0);
+    assert.equal((await visit(path, { preference: "session-v2" })).nodes.length, 0);
   }
-  for (const options of [{ preference: "allow" }, { unsupported: true }, { preference: null }, { preference: "deny" }, { origin: "https://preview.example" },
+  for (const options of [{ preference: "allow" }, { unsupported: true }, { preference: null, regionRequiresConsent: true },
+    { preference: "deny" }, { serverBlocked: true }, { origin: "https://preview.example" },
     { cookie: "tv_session_hint=1" }, { navigator: { globalPrivacyControl: true } },
     { navigator: { doNotTrack: "1" } }, { referrer: "https://example.com/private" }]) {
-    assert.equal(visit("/", { preference: "session-v2", ...options }).nodes.length, 0);
+    assert.equal((await visit("/", { preference: "session-v2", ...options })).nodes.length, 0);
   }
+  const firstVisit = await visit("/terms/");
+  assert.equal(firstVisit.nodes.length, 1);
+  assert.match(firstVisit.nodes[0].src, /\/usage-frame$/);
 });
 
-test("only allowlisted core events enter the frame and only public terms loads Clarity", () => {
-  const { nodes, handlers } = visit("/", { preference: "session-v2" });
+test("only allowlisted core events enter the frame and only opted-in public terms loads Clarity", async () => {
+  const { nodes, handlers } = await visit("/", { preference: "session-v2" });
   assert.equal(nodes.length, 1);
   const sent = [];
   nodes[0].contentWindow.postMessage = value => sent.push(value);
@@ -46,7 +56,7 @@ test("only allowlisted core events enter the frame and only public terms loads C
   }
   assert.equal(sent.shift().path, "/");
   assert.deepEqual(sent, ["task_start", "task_complete", "plan_prompt", "plan_interest", "export"]);
-  const clarity = visit("/terms/", { preference: "session-v2" }).nodes[1];
+  const clarity = (await visit("/terms/", { preference: "session-v2" })).nodes[0];
   assert.equal(clarity.src, "https://www.clarity.ms/tag/testing");
   assert.equal(clarity.async, true);
 });

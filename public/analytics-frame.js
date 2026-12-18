@@ -39,7 +39,7 @@
       allow_ad_personalization_signals: false, ignore_referrer: true });
     gtag("js", new Date());
     gtag("config", id);
-    gtag("event", "page_view");
+    gtag("event", "page_view", { send_to: id });
     const tag = document.createElement("script");
     tag.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
     document.head.append(tag);
