@@ -2,6 +2,7 @@
 
 import {useEffect,useRef,useState} from "react";
 import {acceptsSong,decodeSong,MAX_BYTES,type Quality} from "../../../lib/split-song";
+import {downloadStem} from "../../../lib/download-stem";
 import {decodeStem,pair,replaceSection} from "../../../lib/refine";
 import {Queue,type QueueState} from "../../../lib/plans/queue";
 import {type Access, AccessError,usage} from "../../../lib/plans/access";
@@ -114,7 +115,7 @@ export function BatchStudio({files,access,primary,karaoke,clear,back}:{
   }
   if(mixer)return <div className="active-session" data-state="success">
     <div className="session-head">
-      <h1>{mixer.mix.filename}</h1>
+      <h1 data-clarity-mask="true">{mixer.mix.filename}</h1>
       <button type="button" className="flat" onClick={()=>setMixer(null)}><Icon name="back"/>Back to songs</button>
     </div>
     <StemMixer mix={mixer.mix} primary={primary} karaoke={karaoke} commit={(source,edit,undo)=>{
@@ -153,13 +154,17 @@ export function BatchStudio({files,access,primary,karaoke,clear,back}:{
         const bad=invalid(file);
         const blocked=highBlocked(row,view) || quality==="standard" && freeBlocked(view);
         return <li key={i} data-state={bad?"invalid":state}>
-          <div><h2>{i+1}. {file.name}</h2>
-            <p role="status">{bad?"Choose a supported, nonempty file up to 80 MiB.":
+          <div><h2 data-clarity-mask="true">{i+1}. {file.name}</h2>
+            <p role="status" data-clarity-mask="true">{bad?"Choose a supported, nonempty file up to 80 MiB.":
               note|| (result?"Both WAVs ready":state==="cancelled"?"Canceled · no usage":state==="waiting"?"Waiting":"")}</p>
           </div>
           {!bad&&(result?<div className="actions">
-            {pair.map(key=><a className="flat" key={key} href={result.urls[key]} download={result.filename+"-"+key+".wav"}
-              onClick={()=>usage("export")}><Icon name="download" size={16}/>{key==="vocals"?"Vocals":"Instrumental"} WAV</a>)}
+            {pair.map(key=><a className="flat" key={key} href={result.urls[key]} data-clarity-mask="true"
+              onClick={event=>{
+                event.preventDefault();
+                downloadStem(result.urls[key],result.filename+"-"+key+".wav");
+                usage("export");
+              }}><Icon name="download" size={16}/>{key==="vocals"?"Vocals":"Instrumental"} WAV</a>)}
             <button type="button" className="text-link" disabled={working} onClick={()=>void open(i)}>Open mixer</button>
           </div>:<div className="actions">
             <select aria-label={"Quality for song "+(i+1)} disabled={working} value={quality}

@@ -83,9 +83,9 @@ export function AccountArea({ t: initial }: { t: UiStrings }) {
     <div lang={locale || undefined} dir={locale === "ar" || locale === "he" ? "rtl" : "ltr"} className="vocal-account" data-shipsite-account={account.status}>
       {account.status === "signed-in" ? (
         <details className="vocal-account-menu">
-          <summary aria-label={`${t.authAccount}: ${display}`}><span className="vocal-account-avatar" aria-hidden="true">{display.charAt(0).toUpperCase()}</span><span className="vocal-account-name">{display}</span></summary>
+          <summary aria-label={t.authAccount} data-clarity-mask="true"><span className="vocal-account-avatar" aria-hidden="true">{display.charAt(0).toUpperCase()}</span><span className="vocal-account-name">{display}</span></summary>
           <div className="vocal-account-panel">
-            <p>{account.user.email}</p>
+            <p data-clarity-mask="true">{account.user.email}</p>
             <button type="button" data-shipsite-sign-out="true" disabled={busy} onClick={() => void signOut()}>{t.authSignOut}</button>
           </div>
         </details>

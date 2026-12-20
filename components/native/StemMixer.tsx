@@ -1,6 +1,7 @@
 "use client";
 
 import { usage } from '../../lib/plans/access';
+import { downloadStem } from '../../lib/download-stem';
 import {useEffect,useRef,useState} from "react";
 import {clock, cueKey, full, readCue, renderWave, type Cue, type Range, type Sources, type Stem} from "../../lib/practice";
 import { type Quality } from "../../lib/split-song";
@@ -201,7 +202,11 @@ export function StemMixer({mix,primary,karaoke=false,commit}:{
             <input type="range" aria-label={title[key]+" volume"} min="0" max="1" step=".01" value={volume[key]} onChange={e=>adjust(key,Number(e.target.value))}/>
             <span>{Math.round(volume[key]*100)}%</span>
           </label>
-          <a className="stem-download" href={mix.urls[key]} aria-label={"Download "+key+" WAV"} download={mix.filename+"-"+key+".wav"} onClick={()=>{if(!mix.demo)exportEvent();}}>
+          <a className="stem-download" href={mix.urls[key]} aria-label={"Download "+key+" WAV"} data-clarity-mask="true" onClick={event=>{
+            event.preventDefault();
+            downloadStem(mix.urls[key],mix.filename+"-"+key+".wav");
+            if(!mix.demo)exportEvent();
+          }}>
             <Icon name="download" size={17}/>WAV
           </a>
         </div>)}

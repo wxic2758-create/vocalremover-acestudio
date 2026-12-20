@@ -24,7 +24,7 @@ type Phase = "example" | "idle" | "reading" | "loading" | "initializing" | "spli
 function FileAudio({file}:{file:File}){
   const [url,setUrl]=useState("");
   useEffect(()=>{const src=URL.createObjectURL(file);setUrl(src);return ()=>URL.revokeObjectURL(src);},[file]);
-  return url?<audio aria-label="Listen to selected audio" controls preload="metadata" src={url}/>:null;
+  return url?<audio data-clarity-mask="true" aria-label="Listen to selected audio" controls preload="metadata" src={url}/>:null;
 }
 function FirstFive({clip,primary,quality}:{clip:SplitPreview;primary:Stem;quality:Quality}){
   const [stem,setStem]=useState(primary);
@@ -48,7 +48,7 @@ function FirstFive({clip,primary,quality}:{clip:SplitPreview;primary:Stem;qualit
         {key==="vocals"?"Vocals":"Instrumental"}
       </label>)}
     </div>
-    <audio ref={player} controls controlsList="nodownload" aria-label={`Preview ${stem}`}/>
+    <audio ref={player} data-clarity-mask="true" controls controlsList="nodownload" aria-label={`Preview ${stem}`}/>
   </div>;
 }
 export function SongSplitter({ t, path, h1, intro, label }: {t:UiStrings;path:string;h1:string;intro:string;label:string}) {
@@ -242,7 +242,7 @@ export function SongSplitter({ t, path, h1, intro, label }: {t:UiStrings;path:st
         <div className="session-head">
           <div>
             <p className="overline"><Icon name="wave" size={19}/>{mix?.demo?"Pre-separated demo":label}</p>
-            <h1 ref={heading} tabIndex={-1}>{mix?mix.filename:busy&&!file?"Demo mix":file?.name}</h1>
+            <h1 ref={heading} tabIndex={-1} data-clarity-mask="true">{mix?mix.filename:busy&&!file?"Demo mix":file?.name}</h1>
             {file&&<p className="file-details">{file.name.split(".").pop()?.toUpperCase()} · {megabytes(file.size)}{mix?" · "+clock(mix.buffers.original.duration,true):""}</p>}
           </div>
           {!busy&&<div className="actions">

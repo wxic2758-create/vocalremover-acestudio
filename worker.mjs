@@ -125,6 +125,14 @@ export default {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const url = new URL(request.url);
+    if (url.origin === 'https://trackvocal.com' && url.pathname === '/api/clarity-permission' &&
+        !url.search && request.method === 'HEAD' && env.SHIPSITE_ENVIRONMENT === 'production') {
+      const { available, defaultAllowed } = ga4Permission(request);
+      return new Response(null, { status: available ? 204 : 404, headers: {
+        'Cache-Control': 'private, no-store',
+        'X-Clarity-Region': available && defaultAllowed ? 'default' : 'consent',
+      } });
+    }
     if (url.origin === 'https://trackvocal.com' && url.pathname === '/api/ga4-permission' &&
         !url.search && request.method === 'HEAD' && env.SHIPSITE_ENVIRONMENT === 'production') {
       const { available, defaultAllowed } = ga4Permission(request);

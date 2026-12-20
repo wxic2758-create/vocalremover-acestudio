@@ -11,18 +11,25 @@ export function AnalyticsPreference() {
   const key = "trackvocal.analytics";
   useEffect(() => {
     setLocale(preferredUiLocale(navigator.languages));
-    if (navigator.doNotTrack === "1" || ("globalPrivacyControl" in navigator && navigator.globalPrivacyControl)) return;
     try {
       const sync = () => {
         const saved = localStorage.getItem(key);
         const google = localStorage.getItem("trackvocal.ga4");
-        setEnabled(saved === "session-v2");
         setGoogleOff(google === "off" || (google === null && saved !== null && saved !== "session-v2"));
+        const privacySignal = [navigator.doNotTrack, (window as Window & { doNotTrack?: string }).doNotTrack]
+          .some(value => value === "1" || value === "yes") ||
+          (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
+        setAvailable(!privacySignal || saved === "session-v2");
+        setEnabled(saved === "session-v2" ||
+          (!privacySignal && saved === null && document.documentElement.dataset.siteReplayRegion === "default"));
       };
       sync();
-      setAvailable(true);
       window.addEventListener("storage", sync);
-      return () => window.removeEventListener("storage", sync);
+      window.addEventListener("trackvocal-replay-ready", sync);
+      return () => {
+        window.removeEventListener("storage", sync);
+        window.removeEventListener("trackvocal-replay-ready", sync);
+      };
     } catch { /* Storage is disabled. */ }
   }, []);
   return <><label lang={locale} dir={["ar", "he"].includes(locale) ? "rtl" : "ltr"}>
@@ -30,6 +37,7 @@ export function AnalyticsPreference() {
       const next = event.target.checked;
       try {
         localStorage.setItem(key, next ? "session-v2" : "deny");
+        localStorage.setItem("trackvocal.clarity-consent-v3", next ? "granted" : "denied");
         if (!next) {
           localStorage.setItem("trackvocal.ga4", "off");
           setGoogleOff(true);
