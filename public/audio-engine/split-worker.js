@@ -1,4 +1,6 @@
 /* The local Demucs worker. Only the public model is fetched. */
+const MODEL_IDLE_MS = 25_000;
+const MODEL_RETRY_DELAYS = [700, 1_700];
 const MODEL_BYTES = 83_994_361;
 const MODEL_SHA256 = "72b17c42d308982ddb5069bc3bf48b81a5aac4cb6516e4366c0fa7cef6df0064";
 
@@ -19,16 +21,62 @@ async function readBytes(response, size, progress) {
   const bytes = new Uint8Array(size);
   const reader = response.body.getReader();
   let offset = 0;
-  while (true) {
-    const { value, done } = await reader.read();
-    if (done) break;
-    if (offset + value.length > size) throw new Error("Model length mismatch");
-    bytes.set(value, offset);
-    offset += value.length;
-    progress(offset);
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      if (!value.length) continue;
+      if (offset + value.length > size) throw new Error("Model length mismatch");
+      bytes.set(value, offset);
+      offset += value.length;
+      progress(offset);
+    }
+  } catch (error) {
+    void reader.cancel().catch(() => {});
+    throw error;
+  } finally {
+    reader.releaseLock();
   }
   if (offset !== size) throw new Error("Model download incomplete");
   return bytes;
+}
+
+async function downloadPart(url, part, reload, signal, progress) {
+  for (let attempt = 0; ; attempt++) {
+    signal.throwIfAborted();
+    const controller = new AbortController();
+    const abort = () => controller.abort();
+    signal.addEventListener("abort", abort, { once: true });
+    let idle;
+    const touch = () => {
+      clearTimeout(idle);
+      idle = setTimeout(abort, MODEL_IDLE_MS);
+    };
+    touch();
+    try {
+      const response = await fetch(url, {
+        cache: reload || attempt > 0 ? "reload" : "force-cache",
+        credentials: "omit", referrerPolicy: "no-referrer", signal: controller.signal,
+      });
+      touch();
+      const bytes = await readBytes(response, part.bytes, size => {
+        touch();
+        progress(size);
+      });
+      clearTimeout(idle);
+      if (await checksum(bytes) !== part.hash) throw new Error("Model checksum mismatch");
+      signal.throwIfAborted();
+      return bytes;
+    } catch (error) {
+      if (signal.aborted || attempt === MODEL_RETRY_DELAYS.length) throw error;
+      progress(0);
+    } finally {
+      clearTimeout(idle);
+      signal.removeEventListener("abort", abort);
+      abort();
+    }
+    await new Promise(resolve => setTimeout(resolve, MODEL_RETRY_DELAYS[attempt]));
+  }
 }
 
 async function loadModel(refreshNetwork) {
@@ -40,7 +88,7 @@ async function loadModel(refreshNetwork) {
   const saved = parts.map(() => false);
   let lastStep = -1;
   const model = new Uint8Array(MODEL_BYTES);
-  const signal = AbortSignal.timeout(15 * 60 * 1000);
+  const job = new AbortController();
   let cache;
   try { cache = await caches.open("trackvocal-weights-v1"); } catch { /* Optional storage. */ }
 
@@ -73,11 +121,7 @@ async function loadModel(refreshNetwork) {
       }
     }
     if (!bytes) {
-      const response = await fetch(url, {
-        cache: stored || refreshNetwork ? "reload" : "force-cache", credentials: "omit", referrerPolicy: "no-referrer", signal,
-      });
-      bytes = await readBytes(response, part.bytes, size => report(index, size));
-      if (await checksum(bytes) !== part.hash) throw new Error("Model checksum mismatch");
+      bytes = await downloadPart(url, part, stored || refreshNetwork, job.signal, size => report(index, size));
       try { await cache?.put(key, new Response(bytes)); } catch { /* Quota or private mode. */ }
     }
     // Unshuffle directly into the final model. Do not hold a full second
@@ -107,10 +151,19 @@ async function loadModel(refreshNetwork) {
 
   let next = 0;
   async function consume() {
-    while (next < parts.length) await loadPart(next++);
+    while (next < parts.length) {
+      job.signal.throwIfAborted();
+      await loadPart(next++);
+    }
   }
   const concurrency = desktop() && !navigator.connection?.saveData ? 3 : 1;
-  await Promise.all(Array.from({ length: Math.min(concurrency, parts.length) }, consume));
+  const deadline = setTimeout(() => job.abort(), 15 * 60 * 1000);
+  try {
+    await Promise.all(Array.from({ length: Math.min(concurrency, parts.length) }, consume));
+  } finally {
+    clearTimeout(deadline);
+    job.abort();
+  }
   if (await checksum(model) !== MODEL_SHA256) throw new Error("Reassembled model checksum mismatch");
   return model;
 }
