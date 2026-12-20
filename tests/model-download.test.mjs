@@ -15,7 +15,7 @@ const fixture = worker.replace(/^const MODEL_BYTES = .*;$/m, "const MODEL_BYTES 
   .replace(/^const MODEL_SHA256 = .*;$/m, 'const MODEL_SHA256 = "' + sha256(raw) + '";');
 const responseHeaders = bytes => ({ "Content-Length": bytes.length });
 
-async function downloadHarness(t, respond) {
+async function downloadHarness(t, respond, navigator = { hardwareConcurrency: 2, userAgent: "Mobile" }) {
   const attempts = [0, 0];
   const entries = new Map();
   const server = createServer((request, response) => {
@@ -31,7 +31,7 @@ async function downloadHarness(t, respond) {
   const load = runInNewContext(fixture + "\nloadModel", {
     PACKED_MODEL: manifest,
     self: { location: { origin }, postMessage() {} },
-    navigator: { hardwareConcurrency: 2, userAgent: "Mobile" },
+    navigator,
     caches: { open: async () => ({
       match: async key => entries.get(key)?.clone(),
       put: async (key, response) => { entries.set(key, response); },
@@ -88,3 +88,23 @@ test("persistent failure stops and a new run reuses only verified parts", { time
   assert.deepEqual(harness.attempts, [1, 4]);
   assert.equal(harness.entries.size, 2);
 });
+
+for (const [label, capabilities, parallel] of [
+  ["eligible phone", { hardwareConcurrency: 8 }, 2],
+  ["data saving", { hardwareConcurrency: 8, deviceMemory: 8, connection: { saveData: true } }, 1],
+  ["low memory", { hardwareConcurrency: 8, deviceMemory: 2 }, 1],
+  ["slow connection", { hardwareConcurrency: 8, connection: { effectiveType: "2g" } }, 1],
+]) {
+  test(label + " bounds simultaneous model requests", { timeout: 2500 }, async t => {
+    let active = 0;
+    let peak = 0;
+    const harness = await downloadHarness(t, (_index, _attempt, response, bytes) => {
+      peak = Math.max(peak, ++active);
+      response.on("finish", () => { active--; });
+      setTimeout(() => response.writeHead(200, responseHeaders(bytes)).end(bytes), 100);
+      return true;
+    }, { userAgent: "Mobile", ...capabilities });
+    await harness.load();
+    assert.equal(peak, parallel);
+  });
+}
