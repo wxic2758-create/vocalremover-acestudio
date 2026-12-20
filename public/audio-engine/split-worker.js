@@ -156,7 +156,7 @@ async function loadModel(refreshNetwork) {
       await loadPart(next++);
     }
   }
-  const concurrency = desktop() && !navigator.connection?.saveData ? 3 : 1;
+  const concurrency = modelConcurrency();
   const deadline = setTimeout(() => job.abort(), 15 * 60 * 1000);
   try {
     await Promise.all(Array.from({ length: Math.min(concurrency, parts.length) }, consume));
@@ -257,6 +257,18 @@ async function separate(engine, left, right, sampleRate, consume, skip = 0) {
 function desktop() {
   return navigator.deviceMemory >= 8 && navigator.hardwareConcurrency >= 8 &&
     !navigator.userAgentData?.mobile && !/Android|Mobile/i.test(navigator.userAgent);
+}
+
+function modelConcurrency() {
+  const connection = navigator.connection;
+  if (connection?.saveData) return 1;
+  if (desktop()) return 3;
+  const memory = navigator.deviceMemory;
+  const slowLink = connection?.effectiveType === "2g" || connection?.effectiveType === "slow-2g";
+  // One extra part overlaps CDN response latency without running three
+  // compressed buffers and cache writes on a phone.
+  if (navigator.hardwareConcurrency >= 4 && (memory === undefined || memory >= 4) && !slowLink) return 2;
+  return 1;
 }
 
 const WINDOW_FRAMES = 343980;
