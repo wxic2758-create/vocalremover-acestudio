@@ -13,15 +13,15 @@
       "steps": [
         {
           "title": "Start with a guide",
-          "body": "Separate your song. Karaoke starts with the full backing and the singer at 25% volume so you can hear the entrance."
+          "body": "Separate your song. Vocals start at 25% over full backing. Turn them down if you just need a cue for your entrance."
         },
         {
           "title": "Hand off the lead",
-          "body": "Set a loop around a line. Start 3 rounds plays up to 12 seconds per pass with full voice, a quiet guide, then backing only."
+          "body": "Set A/B around a chorus. Start 3 rounds plays up to 12 seconds per pass with full voice, a quiet guide, then backing only."
         },
         {
           "title": "Save the version you want",
-          "body": "Download Instrumental for the whole backing. Export mix WAV includes your guide level. With A/B enabled the export contains just the loop."
+          "body": "Use Instrumental WAV for backing. Keep the guide with Export mix WAV (A/B off) or save only the chorus with Export loop WAV (A/B on)."
         }
       ]
     }
