@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type DragEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type DragEvent, type ReactNode } from "react";
 import type { StudioStart } from "./studio-start";
 import { useStudioNotices } from "./StudioNotices";
 import { formatMessage, formatNumber, type UiStrings } from "../../lib/ui-strings";
@@ -79,6 +79,15 @@ export function SongSplitter({ t, path, h1, intro, label }: {t:UiStrings;path:st
   const {view}=access;
   const high=quality==="high";
   const minutes=useMinutes(high&&!mix&&!busy&&!songs.length?file:null);
+  const setup=useRef<HTMLDivElement>(null);
+  useLayoutEffect(()=>{
+    // Reveal the reason for “Use Standard” above the dock when quality changes.
+    if(high&&access.ready){
+      const card=setup.current;
+      const note=card?.querySelector(".suggestion")??card?.querySelector(".usage-estimate");
+      note?.scrollIntoView({block:"nearest"});
+    }
+  },[high,access.ready,minutes]);
   const full=!view.grant && view.count?.remaining===0;
   const blocked=!single && (!access.ready || (high ? minutes<=0 || (view.grant?
     view.grant.remaining<minutes:planRequired(view)) : view.enforce && (full||!view.count)));
@@ -252,17 +261,23 @@ export function SongSplitter({ t, path, h1, intro, label }: {t:UiStrings;path:st
         </div>
         {!single&&!busy&&<Balance view={view} ready={access.ready}/>}
         {mix?<>{message}<p className="sr-only" role="status">{single?"Audio ready.":"Two tracks ready for playback and download."}</p><StemMixer mix={mix} commit={commit} primary={primary} karaoke={karaoke}/></>:
-        <div className="setup">
+        <div className="setup" ref={setup}>
           {busy?<div className="preparing">
             <span className="loading-record" aria-hidden="true"><Icon name="disk" size={46}/></span>
             {message}
             {transfer?.retrying&&<small>Retrying with less memory. The selected quality stays the same.</small>}
-            <progress max={1} value={transfer?.progress??undefined} aria-label={feedback}/>
+            {(!file||single)&&<progress max={1} value={transfer?.progress??undefined} aria-label={feedback}/>}
             {phase==="loading"&&transfer?.total?<small lang={locale} dir={dir}>{formatMessage(messages.modelReadyBytes,{ready:megabytes(transfer.ready??0),total:megabytes(transfer.total)})}
               {transfer.fromCache?" · "+formatMessage(messages.modelCachedBytes,{size:megabytes(transfer.fromCache)}):""}</small>:null}
-            {phase==="splitting"&&transfer?.progress!=null&&<small>{Math.floor(transfer.progress*100)}%</small>}
             {phase==="splitting"&&clip&&<FirstFive clip={clip} primary={primary} quality={quality}/>}
-            <button type="button" aria-keyshortcuts="Escape" className="flat" onClick={cancel}>{t.songCancel}</button>
+            <SplitAction enabled={!!file&&!single} processing>
+              {file&&!single&&<div className="split-meter">
+                <span>{phase==="loading"?"Loading model":phase==="splitting"?"Separating tracks":"Preparing audio"}
+                  {transfer?.progress!=null&&` · ${Math.floor(transfer.progress*100)}%`}</span>
+                <progress max={1} value={transfer?.progress??undefined} aria-label={feedback}/>
+              </div>}
+              <button type="button" aria-keyshortcuts="Escape" className="flat" onClick={cancel}>{t.songCancel}</button>
+            </SplitAction>
           </div>:<>
             {file&&<FileAudio file={file}/>}
             {file&&/\.(flac|m4a)$/i.test(file.name)&&<small>Playback and decoding depend on your browser’s codec support. If needed, try MP3 or PCM WAV.</small>}
@@ -290,11 +305,13 @@ export function SongSplitter({ t, path, h1, intro, label }: {t:UiStrings;path:st
               <Suggestion view={view} reason={high?(view.grant?"minutes":"high"):"daily"}/>}
             <div className="start-row">
               {single?<small>Set two points and loop the original audio. No AI model needed.</small>:<small lang={locale} dir={dir}>{messages.modelFirstUse}</small>}
+              <SplitAction enabled={!!file&&!single}>
               {blocked&&high?<button type="button" className="cta" onClick={()=>setQuality("standard")}>Use Standard</button>:
               blocked&&full&&view.enforce?(previous?
                 <button type="button" className="cta" onClick={previous}>Return to your WAVs</button>:
                 <button type="button" className="flat" onClick={()=>{setFile(null);void start(true);}}>Try mixer free</button>):
               <button type="button" disabled={blocked} className="cta" data-operation={single?"loop-audio":"split-song"} onClick={()=>void start()}>{phase==="error"?"Retry":single?"Open looper":"Separate tracks"}<Icon name="arrow"/></button>}
+              </SplitAction>
             </div>
             {message}
           </>}
@@ -303,4 +320,36 @@ export function SongSplitter({ t, path, h1, intro, label }: {t:UiStrings;path:st
     </div>
     </>}
   </section>;
+}
+
+// Keep a stable slot in the setup card so that moving the single live control
+// never changes the geometry used to decide when it can return.
+function SplitAction({enabled,processing=false,children}:{
+  enabled:boolean; processing?:boolean; children:ReactNode;
+}){
+  const slot=useRef<HTMLDivElement>(null);
+  const [floating,setFloating]=useState(false);
+  useLayoutEffect(()=>{
+    const anchor=slot.current;
+    if(!enabled||!anchor)return;
+    const phone=window.matchMedia("(max-width: 760px), (pointer: coarse) and (max-height: 540px)");
+    const update=()=>{
+      const rect=anchor.getBoundingClientRect();
+      setFloating(phone.matches||rect.top<0||rect.bottom>window.innerHeight);
+    };
+    update();
+    const observer=new IntersectionObserver(update,{threshold:1});
+    observer.observe(anchor);
+    window.addEventListener("resize",update);
+    phone.addEventListener("change",update);
+    return ()=>{
+      observer.disconnect();
+      window.removeEventListener("resize",update);
+      phone.removeEventListener("change",update);
+    };
+  },[enabled]);
+  if(!enabled)return <>{children}</>;
+  return <div ref={slot} className="split-slot" data-processing={processing}>
+    <div className="split-action" data-floating={floating}>{children}</div>
+  </div>;
 }
