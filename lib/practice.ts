@@ -1,3 +1,4 @@
+import type {DemoId} from "./demoSongs";
 export type Stem = "instrumental" | "vocals";
 export type Track = Stem | "original";
 export type Sources = {original: AudioBuffer} & Partial<Record<Stem, AudioBuffer>>;
@@ -77,23 +78,25 @@ export function renderWave(source: Sources, levels: Levels, range: Range) {
   return new Blob(parts,{type:"audio/wav"});
 }
 
-// Only the three public demo buffers are shared. The mixer gets a new
+// Keep only the latest public song decoded. The mixer gets a new
 // container so editing or replacing a stem cannot change the preview.
-const samples:Partial<Record<Track,AudioBuffer>>={};
-export async function demoTrack(t:Track,signal:AbortSignal):Promise<AudioBuffer> {
+let cachedSong:DemoId="think";
+let samples:Partial<Record<Track,AudioBuffer>>={};
+export async function demoTrack(t:Track,signal:AbortSignal,song:DemoId="think"):Promise<AudioBuffer> {
   signal.throwIfAborted();
+  if(song!==cachedSong){cachedSong=song;samples={};}
   const cached=samples[t];
   if(cached)return cached;
-  const response=await fetch("/examples/think"+(t==="original"?"":"-"+t)+".mp3",{signal, credentials:"omit"});
+  const response=await fetch("/examples/"+song+(t==="original"?"":"-"+t)+".mp3",{signal, credentials:"omit"});
   if(!response.ok)throw new Error("Sample unavailable");
   const audio=await new OfflineAudioContext(2,1,44100).decodeAudioData(await response.arrayBuffer());
   signal.throwIfAborted();
-  samples[t]=audio;
+  if(cachedSong===song)samples[t]=audio;
   return audio;
 }
 
-export async function demoSources(signal: AbortSignal): Promise<Required<Sources>> {
-  const [original, instrumental, vocals]=await Promise.all(tracks.map(t=>demoTrack(t,signal)));
+export async function demoSources(signal: AbortSignal,song:DemoId="think"): Promise<Required<Sources>> {
+  const [original, instrumental, vocals]=await Promise.all(tracks.map(t=>demoTrack(t,signal,song)));
   signal.throwIfAborted();
   return {original,instrumental,vocals};
 }

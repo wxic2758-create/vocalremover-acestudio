@@ -6,20 +6,45 @@ import {usePlayer} from "./usePlayer";
 import {Icon} from "./Icons";
 import envelopes from "../../lib/demo-peaks.json";
 
-export function Credit() {
-  return <a className="credit" href="/about/#recording" target="_blank" rel="noopener noreferrer">Ivan Chew ft. Kara Square · CC BY 3.0<Icon name="diagonal" size={12}/></a>;
+import {demoSongs,type DemoId} from "../../lib/demoSongs";
+import peaks from "../../lib/playlist-peaks.json";
+
+export function Credit({song="think"}:{song?:DemoId}) {
+  if(song!=="think")return <span className="credit">TrackVocal · Synth vocals</span>;
+  return <a className="credit" title="Ivan Chew ft. Kara Square · CC BY 3.0" href="/about/#recording" target="_blank" rel="noopener noreferrer">Ivan Chew ft. Kara Square<span className="demo-license"> · CC BY 3.0</span><Icon name="diagonal" size={12}/></a>;
 }
 
-export function DemoDeck({open,first="original",single=false,firstContext}:{open:()=>void; first?:Track;single?:boolean;firstContext:RefObject<AudioContext|null>}){
+export function DemoDeck({songIndex,selectSong,open,first="original",single=false,firstContext}:{songIndex:number;selectSong?:(index:number)=>void;open:()=>void; first?:Track;single?:boolean;firstContext:RefObject<AudioContext|null>}){
   const [track,setTrack]=useState<Track>(first);
   const {pause, playing, position, play, unlock, error, jump}=usePlayer(featured[track]);
   const [loading,setLoading]=useState(false);
   const [problem,setProblem]=useState(false);
   const audio=useRef<Partial<Sources>>({});
   const request=useRef<AbortController|null>(null);
-  const duration=audio.current[track]?.duration??12;
+  const song=demoSongs[songIndex];
+  const duration=audio.current[track]?.duration??song.seconds;
+  const waveform=song.id==="think"?envelopes:peaks[song.id];
+  function skip(direction:number){
+    if(!selectSong)return;
+    const index=(songIndex+direction+demoSongs.length)%demoSongs.length;
+    const resume=playing||loading;
+    request.current?.abort();
+    request.current=null;
+    pause();jump(0);
+    audio.current={};
+    setProblem(false);
+    selectSong(index);
+    if(resume)void start(track,demoSongs[index].id);
+  }
+  function skipButton(direction:number){
+    return <button type="button" className="skip-song" data-start="skip" aria-label={direction<0?"Previous song":"Next song"} onClick={()=>skip(direction)}>
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+        <path transform={direction<0?"translate(24 0) scale(-1 1)":undefined} d="M5 5.7Q5 4 6.5 5L16 11.2Q17 12 16 12.8L6.5 19Q5 20 5 18.3ZM17.5 5H20V19H17.5Z"/>
+      </svg>
+    </button>;
+  }
   useEffect(()=>()=>{request.current?.abort();},[]);
-  async function start(selected?:Track){
+  async function start(selected?:Track,id:DemoId=song.id){
     if(playing&&!selected){pause();return;}
     const next=selected??track;
     if(playing&&audio.current[next]){setTrack(next);return;}
@@ -31,13 +56,13 @@ export function DemoDeck({open,first="original",single=false,firstContext}:{open
     try{
       const prepared=firstContext.current;
       firstContext.current=null;
-      const [,buffer]=await Promise.all([unlock(prepared),demoTrack(next,controller.signal)]);
+      const [,buffer]=await Promise.all([unlock(prepared),demoTrack(next,controller.signal,id)]);
       if(controller.signal.aborted)return;
       audio.current[next]=buffer;
       setTrack(next);
       await play(audio.current,{range:{start:0,end:buffer.duration},initialLevels:featured[next]});
     }catch{ if(!controller.signal.aborted)setProblem(true); }
-    finally{request.current=null;setLoading(false);}
+    finally{if(request.current===controller){request.current=null;setLoading(false);}}
   }
   const percent=position/duration*100;
   return <div className="poster">
@@ -53,25 +78,28 @@ export function DemoDeck({open,first="original",single=false,firstContext}:{open
       <svg className="spark small" viewBox="0 0 100 100" fill="currentColor"><path d="M50 0C55 36 63 44 100 50 63 56 55 64 50 100 45 64 37 56 0 50 37 44 45 36 50 0Z"/></svg>
     </div>
     <section className="demo-deck" aria-label="Listen to a real separation">
-      <div className="deck-head">
+      <div className={selectSong?"deck-head playlist-head":"deck-head"}>
         <button data-start="play" aria-label={loading?"Cancel demo":playing?"Pause demo":"Play demo"} onClick={()=>loading?request.current?.abort():void start()} className="round-play" type="button">
           {loading?<span className="wait-dot"/>:<Icon name={playing?"pause":"play"} size={22}/>}
         </button>
-        <div className="deck-info">
-          <div><strong>I Used To Think</strong><span>Demo</span></div>
-          <Credit/>
+        <div className="deck-info" aria-live="polite" aria-atomic="true">
+          <div><strong>{song.title}</strong><span>{selectSong?song.genre:"Demo"}</span></div>
+          <Credit song={song.id}/>
         </div>
-        <output aria-live="off">{clock(position)} <span>/ {clock(duration)}</span></output>
+        {selectSong?<div className="song-nav">{skipButton(-1)}{skipButton(1)}</div>:<output aria-live="off">{clock(position)} <span>/ {clock(duration)}</span></output>}
       </div>
+      <div className={selectSong?"song-time":undefined}>
       <label className="mini-wave">
         <svg viewBox="0 0 360 44" preserveAspectRatio="none" aria-hidden="true">
-          {envelopes[track].map((h,i)=><rect key={i} x={i*3.6} y={(44-h)/2} width="2.45" rx="1.2" height={h} fill={i<percent?"var(--accent)":"#b9b3d4"}/>)}
+          {waveform[track].map((h,i)=><rect key={i} x={i*3.6} y={(44-h)/2} width="2.45" rx="1.2" height={h} fill={i<percent?"var(--accent)":"#b9b3d4"}/>)}
         </svg>
         <input aria-label="Demo position" aria-valuetext={clock(position,true)} type="range" step=".01" min={0} max={duration} value={position} onChange={e=>{
           const t=Number(e.target.value);
           jump(t); if(playing&&audio.current)void play(audio.current,{range:{start:0,end:duration}},t);
         }}/>
       </label>
+      {selectSong&&<output aria-live="off">{clock(position)} / {clock(duration)}</output>}
+      </div>
       <div className="deck-switch">
         {([tracks[0],tracks[2],tracks[1]] as const).map(t=><button key={t} data-start="play" type="button" disabled={loading} aria-pressed={track===t} onClick={()=>void start(t)}><Icon name={t==="vocals"?"mic":t==="instrumental"?"music":"wave"} size={16}/>{t==="original"?"Original":t==="instrumental"?"Backing":"Vocals"}</button>)}
       </div>

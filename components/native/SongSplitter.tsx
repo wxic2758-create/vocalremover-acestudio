@@ -7,6 +7,7 @@ import { formatMessage, formatNumber, type UiStrings } from "../../lib/ui-string
 import {acceptsSong, decodeSong, MAX_BYTES, ModelUnavailable, type SplitPreview, type SplitProgress, type Quality, UnreadableSong, UnsupportedLength} from "../../lib/split-song";
 import {clock, cueKey, demoSources, featured, readCue, renderWave, type Cue} from "../../lib/practice";
 import { StemMixer, type Mix, type Stem } from "./StemMixer";
+import {demoSongs} from "../../lib/demoSongs";
 import { DemoDeck } from "./DemoDeck";
 import { Icon } from "./Icons";
 import { decodeStem, pair, replaceSection, type Patch, type WaveFiles } from "../../lib/refine";
@@ -54,6 +55,8 @@ function FirstFive({clip,primary,quality}:{clip:SplitPreview;primary:Stem;qualit
 export function SongSplitter({ t, path, h1, intro, label }: {t:UiStrings;path:string;h1:string;intro:string;label:string}) {
   const {locale,messages,dir}=useStudioNotices();
   const megabytes=(bytes:number)=>formatNumber(bytes/1e6,locale,{style:"unit",unit:"megabyte",maximumFractionDigits:1});
+  const [songIndex,setSongIndex]=useState(0);
+  const song=demoSongs[songIndex];
   const single=path==="/audio-looper",karaoke=path==="/karaoke-maker";
   const [file,setFile]=useState<File|null>(null);
   const [quality,setQuality]=useState<Quality>("standard");
@@ -162,14 +165,14 @@ export function SongSplitter({ t, path, h1, intro, label }: {t:UiStrings;path:st
     const controller=task.current=new AbortController();
     const {signal}=controller;
     setStatus("");setTransfer(null);setPhase(demo?"example":"reading");focusStudio();
-    const filename=demo?"I Used To Think":file!.name.replace(/\.[^.]+$/,"");
+    const filename=demo?song.title:file!.name.replace(/\.[^.]+$/,"");
     let next:Mix|undefined;
     try{
       if(demo){
-        const source=await demoSources(signal);
+        const source=await demoSources(signal,song.id);
         signal.throwIfAborted();
         const span={start:0,end:source.original.duration};
-        next={buffers:single?{original:source.original}:source,urls:{},filename,demo:true};
+        next={buffers:single?{original:source.original}:source,urls:{},filename,demo:true,demoId:song.id};
         if(!single) {
           const files = {} as WaveFiles;
           for (const stem of pair) {
@@ -246,7 +249,7 @@ export function SongSplitter({ t, path, h1, intro, label }: {t:UiStrings;path:st
           {cue&&<div className="cue-hint"><Icon name="save" size={16}/>Saved cue {clock(cue.start,true)} – {clock(cue.end,true)}. Reopen your recording to restore it.
             <button type="button" className="text-link" onClick={()=>{try{localStorage.removeItem(cueKey);setCue(null);}catch{setStatus("Your browser has disabled storage.");}}}>Forget</button></div>}
         </div>
-        <DemoDeck single={single} firstContext={firstContext} open={()=>void start(true)} first={path==="/acapella-extractor"?"vocals":karaoke?"instrumental":"original"}/>
+        <DemoDeck songIndex={songIndex} selectSong={path==="/"?setSongIndex:undefined} single={single} firstContext={firstContext} open={()=>void start(true)} first={path==="/acapella-extractor"?"vocals":karaoke?"instrumental":"original"}/>
       </div>:<div className="active-session">
         <div className="session-head">
           <div>
