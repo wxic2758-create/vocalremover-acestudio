@@ -6,8 +6,9 @@ import wabtFactory from "wabt";
 import { tileDecoder } from "./tile-engine.mjs";
 import { normalizeEngine } from "./normalize-engine.mjs";
 import { attentionEngine } from "./attention-engine.mjs";
+import { matrixEngine } from "./matrix-engine.mjs";
 
-export async function windowEngine(bytes, { parallel = true, preview = false } = {}) {
+export async function windowEngine(bytes, { parallel = true, preview = false, matrix = false } = {}) {
   const pinned = "7a273398b3c3804d9ffaa10ec8c3baefe724afeb1d21aba44f2b887c3d7829e6";
   if (createHash("sha256").update(bytes).digest("hex") !== pinned)
     throw new Error("Unrecognized Demucs build. Review the window ABI.");
@@ -40,12 +41,16 @@ export async function windowEngine(bytes, { parallel = true, preview = false } =
         local.get $l19 i32.load offset=72 local.get $l40 local.get $l116 local.get $l115 call $first
       end`);
   }
-  function binary() {
-    const patched = wabt.parseWat("demucs-windows.wat", wat);
+  function binary(source = wat) {
+    const patched = wabt.parseWat("demucs-windows.wat", source);
     patched.validate();
     const result = patched.toBinary({}).buffer;
     patched.destroy();
     return result;
+  }
+  if (matrix) {
+    const { leader, helper } = matrixEngine(wat);
+    return { leader: binary(leader), helper: binary(helper) };
   }
   if (!parallel) return binary();
 

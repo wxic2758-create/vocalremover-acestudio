@@ -315,7 +315,102 @@ async function compile(file) {
   return WebAssembly.compile(await response.arrayBuffer());
 }
 
-async function init(module, windows, preview = false) {
+function supportsMatrixPeer() {
+  return (!!navigator.userAgentData?.mobile || /Android|Mobile/i.test(navigator.userAgent)) &&
+    navigator.hardwareConcurrency >= 4 &&
+    (navigator.deviceMemory === undefined || navigator.deviceMemory >= 4) &&
+    typeof MATRIX_WASM !== "undefined" && typeof MATRIX_KERNEL !== "undefined" &&
+    typeof Worker === "function" && typeof WebAssembly.Suspending === "function" &&
+    typeof WebAssembly.promising === "function";
+}
+
+function matrixPeer(getEngine) {
+  let worker, ready = false, stopped = false, pending, buffer, settle;
+  const started = new Promise(resolve => { settle = resolve; });
+  const stop = () => {
+    stopped = true;
+    ready = false;
+    worker?.terminate();
+    settle(false);
+    pending?.resolve(null);
+  };
+  // The serial kernel is available during initialization and after failure.
+  void compile(MATRIX_KERNEL).then(module => {
+    if (stopped) return;
+    worker = new Worker("./matrix-worker.js");
+    worker.onerror = event => { event.preventDefault(); stop(); };
+    worker.onmessageerror = stop;
+    worker.onmessage = ({ data }) => {
+      if (data === "ready") {
+        ready = true;
+        settle(true);
+      } else pending?.resolve(data);
+    };
+    worker.postMessage(module);
+  }).catch(stop);
+
+  function start(out, a, b, rows, depth, columns) {
+    // Small products spend less time in WASM than in round trips.
+    if (!ready || (rows & 3) || (columns & 7) || rows * depth * columns < 18_000_000) return 0;
+    const half = columns / 2;
+    const aLength = rows * depth;
+    const cOffset = aLength + half * depth;
+    const bytes = (cOffset + rows * half) * Float32Array.BYTES_PER_ELEMENT;
+    if (bytes > 8 * 1024 * 1024) return 0;
+
+    try {
+      if (!buffer || buffer.byteLength < bytes) buffer = new ArrayBuffer(bytes);
+      const packet = new Float32Array(buffer);
+      const { HEAPF32: heap, HEAPU32: words } = getEngine();
+      const stride = words[(out + 4) >>> 2];
+      const base = (words[out >>> 2] >>> 2) + half * stride;
+      packet.set(heap.subarray(a >>> 2, (a >>> 2) + aLength));
+      packet.set(heap.subarray((b >>> 2) + half * depth, (b >>> 2) + columns * depth), aLength);
+      for (let column = 0; column < half; column++) {
+        const offset = base + column * stride;
+        packet.set(heap.subarray(offset, offset + rows), cOffset + column * rows);
+      }
+      let resolve;
+      const result = new Promise(done => { resolve = done; });
+      pending = { result, resolve, rows, half, cOffset, stride, base, bytes };
+      worker.postMessage({ buffer, rows, depth, columns: half }, [buffer]);
+      return half;
+    } catch {
+      stop();
+      pending = undefined;
+      return 0;
+    }
+  }
+
+  const join = new WebAssembly.Suspending(async () => {
+    const { result, rows, half, cOffset, stride, base, bytes } = pending;
+    const timer = setTimeout(stop, 5000);
+    buffer = await result;
+    clearTimeout(timer);
+    pending = undefined;
+    if (!(buffer instanceof ArrayBuffer) || buffer.byteLength < bytes) {
+      stop();
+      return 0;
+    }
+
+    const samples = new Float32Array(buffer);
+    const heap = getEngine().HEAPF32;
+    for (let column = 0; column < half; column++) {
+      const offset = cOffset + column * rows;
+      heap.set(samples.subarray(offset, offset + rows), base + column * stride);
+    }
+    return 1;
+  });
+  async function wait() {
+    // A synchronous serial invocation cannot receive the ready event midway.
+    const timer = setTimeout(stop, 2000);
+    try { return await started && ready; }
+    finally { clearTimeout(timer); }
+  }
+  return { imports: { start, join }, wait, stop };
+}
+
+async function init(module, windows, preview = false, matrix) {
   let demix;
   const audition = {
     first(...args) {
@@ -330,8 +425,8 @@ async function init(module, windows, preview = false) {
   const engine = await libdemucs({
     print() {},
     instantiateWasm(imports, receive) {
-      const instance = new WebAssembly.Instance(module, { ...imports, windows, audition });
-      if (windows) demix = WebAssembly.promising(instance.exports.x);
+      const instance = new WebAssembly.Instance(module, { ...imports, windows, audition, matrix });
+      if (windows || matrix) demix = WebAssembly.promising(instance.exports.x);
       return receive(instance);
     },
   });
@@ -568,32 +663,47 @@ async function run(job) {
       left.length !== right.length || left.length > 44100 * 300 || sampleRate !== 44100 ||
       !["standard", "high"].includes(quality)) throw new Error("Invalid separation request");
   const lanes = job.compact ? 1 : lanesFor(left.length);
+  let engine;
+  const matrix = lanes === 1 && !job.compact && supportsMatrixPeer() ? matrixPeer(() => engine) : null;
   job.preview = !!job.preview && left.length > STRIDE && (quality === "high" || countWindows(left.length) > lanes);
   job.compact ||= !desktop() || navigator.deviceMemory < 16;
   self.postMessage({ stage: "loading", progress: null });
-  const runtime = compile(lanes > 1 ? WINDOW_WASM : SERIAL_WASM).catch(() => null);
-  let model;
+  const runtime = compile(lanes > 1 ? WINDOW_WASM : matrix ? MATRIX_WASM : SERIAL_WASM).catch(() => null);
   try {
-    model = await loadModel(refreshNetwork);
-  } catch {
-    self.postMessage({ stage: "error", reason: "model" });
-    return;
+    let model;
+    try {
+      model = await loadModel(refreshNetwork);
+    } catch {
+      self.postMessage({ stage: "error", reason: "model" });
+      return;
+    }
+    self.postMessage({ stage: "initializing", progress: null, lanes });
+    const module = await runtime;
+    let result;
+    if (lanes > 1 && module) {
+      // The page retains the original audio for a compact retry if the leader fails.
+      result = await parallel(module, model, job, lanes);
+    } else {
+      if (matrix && module && await matrix.wait()) {
+        try {
+          engine = await init(module, undefined, job.preview, matrix.imports);
+        } catch {
+          matrix.stop();
+        }
+      }
+      if (!engine) {
+        const compact = !matrix && lanes === 1 && module ? module : await compile(SERIAL_WASM);
+        engine = await init(compact, undefined, job.preview);
+      }
+      prepareEngine(engine, model);
+      model.buffer.transfer?.(0);
+      model = null;
+      result = await splitBlocks(engine, job, { lanes: 1 });
+    }
+    self.postMessage({ stage: "done", ...result }, [result.vocals, result.instrumental]);
+  } finally {
+    matrix?.stop();
   }
-  self.postMessage({ stage: "initializing", progress: null, lanes });
-  const module = await runtime;
-  let result;
-  if (lanes > 1 && module) {
-    // A failed leader should be discarded in its entirety before retrying.
-    // The page owns the original AudioBuffer and starts a fresh serial worker.
-    result = await parallel(module, model, job, lanes);
-  } else {
-    const engine = await init(lanes > 1 || !module ? await compile(SERIAL_WASM) : module, undefined, job.preview);
-    prepareEngine(engine, model);
-    model.buffer.transfer?.(0);
-    model = null;
-    result = await splitBlocks(engine, job, { lanes: 1 });
-  }
-  self.postMessage({ stage: "done", ...result }, [result.vocals, result.instrumental]);
 }
 
 self.onmessage = async ({ data }) => {

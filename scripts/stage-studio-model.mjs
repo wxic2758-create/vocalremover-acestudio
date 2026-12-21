@@ -47,15 +47,22 @@ await copyFile("node_modules/fflate/LICENSE", "dist/audio-engine/FFLATE-LICENSE.
 const original = await readFile("public/audio-engine/demucs_free.wasm");
 const parallel = await windowEngine(original, { preview: true });
 const serial = await windowEngine(original, { parallel: false, preview: true });
+const matrix = await windowEngine(original, { parallel: false, preview: true, matrix: true });
 const hash = file => createHash("sha256").update(file).digest("hex").slice(0, 12);
 const runtime = await readFile("public/audio-engine/demucs_free.js", "utf8");
 const windows = "windows-" + hash(parallel) + ".wasm";
 const compact = "compact-" + hash(serial) + ".wasm";
+const mobile = "matrix-" + hash(matrix.leader) + ".wasm";
+const kernel = "product-" + hash(matrix.helper) + ".wasm";
 await writeFile("dist/audio-engine/" + windows, parallel);
+await writeFile("dist/audio-engine/" + mobile, matrix.leader);
+await writeFile("dist/audio-engine/" + kernel, matrix.helper);
 await writeFile("dist/audio-engine/" + compact, serial);
 const bundle = `const PACKED_MODEL = ${JSON.stringify(parts)};
 const WINDOW_WASM = "${windows}";
 const SERIAL_WASM = "${compact}";
+const MATRIX_WASM = "${mobile}";
+const MATRIX_KERNEL = "${kernel}";
 ${runtime}
 ${source}`;
 await writeFile("dist/audio-engine/split-worker.js", bundle);
