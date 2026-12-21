@@ -243,8 +243,7 @@ function pageConfig(config: SiteConfig): SiteConfig {
 }
 
 export function PageRenderer({ route, content, config, locale }: { route: Route; content: PageContent; config: SiteConfig; locale?: SiteLocale }) {
-  const canonicalPath = config.routes.find((r) => r.path === route.path)?.canonical ?? route.path;
-  const canonical = absoluteSiteUrl(canonicalPath);
+  const canonical = absoluteSiteUrl(route.canonical || route.path);
   // hreflang cluster for this page: empty on single-language sites and on
   // pages no locale translated, so those emit no alternate markup at all.
   const alternates = hreflangAlternates(route.path);
@@ -376,14 +375,13 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   return (
     <html lang={pageLanguage}>
       <head>
-        {/* charset, viewport, title and description come from Next metadata
+        {/* charset, viewport, title, description and robots come from Next metadata
             (generateMetadata, same fallback chain as pageTitle/pageDescription);
             emitting them here too doubled every one of them (2026-10-10). */}
         <meta name="shipsite-version" content={deployedVersionId} />
         {route.path==="/" && <link rel="preload" as="font" href="/fonts/dm-sans.woff2" type="font/woff2" crossOrigin="anonymous"/>}
         <link rel="canonical" href={canonical} />
         {alternates.map((alt) => <link key={alt.hrefLang} rel="alternate" hrefLang={alt.hrefLang} href={alt.href} />)}
-        <meta name="robots" content={preview ? "noindex, nofollow" : route.index ? "index, follow" : "noindex, follow"} />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />

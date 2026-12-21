@@ -166,7 +166,8 @@ export default {
         },
       });
     }
-    const refundAlias = url.pathname === "/refund/" && (request.method === "GET" || request.method === "HEAD");
+    const refundAlias = (url.pathname === "/refund" || url.pathname === "/refund/") &&
+      (request.method === "GET" || request.method === "HEAD");
     const response = refundAlias
       ? Response.redirect(new URL(`/terms/${url.search}#refund`, url.origin), 308)
       : url.pathname === '/api/_site/contact' ? await contact(request, env)
@@ -186,12 +187,19 @@ export default {
     // names an honest type and the 404 stays diagnosable as a 404.
     if (!headers.has("Content-Type")) headers.set("Content-Type", "text/plain; charset=utf-8");
     const preview = env.SHIPSITE_ENVIRONMENT === "preview";
-    if (env.SHIPSITE_ENVIRONMENT === "billing-test") headers.set("X-Robots-Tag", "noindex, nofollow");
-    if (!preview && headers.get("Content-Type").toLowerCase().startsWith("text/html")) {
+    const html = headers.get("Content-Type").toLowerCase().startsWith("text/html");
+    const api = url.pathname === "/api" || url.pathname.startsWith("/api/");
+    const errorReturn = url.searchParams.has("authError") ||
+      ((url.pathname === "/pricing" || url.pathname === "/pricing/") && url.searchParams.has("checkout"));
+    if (errorReturn) headers.set("Cache-Control", "private, no-store");
+    if (preview || env.SHIPSITE_ENVIRONMENT === "billing-test" || api || errorReturn ||
+        (html && url.hostname !== "trackvocal.com")) {
+      headers.set("X-Robots-Tag", "noindex, nofollow");
+    }
+    if (!preview && html) {
       // Keep the CDN from adding its automatic analytics beacon outside the site's consent flow.
       headers.append("Cache-Control", "no-transform");
     }
-    if (preview) headers.set("X-Robots-Tag", "noindex, nofollow");
     headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com ${usageOrigin}/usage-frame; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");

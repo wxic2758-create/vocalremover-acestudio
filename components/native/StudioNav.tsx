@@ -16,8 +16,9 @@ export function StudioNav({pathname}:{pathname:string}){
     document.addEventListener("keydown",escape);
     return ()=>{document.removeEventListener("pointerdown",close);document.removeEventListener("focusin",close);document.removeEventListener("keydown",escape);};
   },[open]);
+  const activePath=pathname.endsWith("/")?pathname:`${pathname}/`;
   const items=[["/pass-the-mic/","Pass the mic"],["/about/","How it works"],["/pricing/","Pricing"],["/contact/","Help"]];
-  const links=items.map(([href,title])=><a key={href} href={href} aria-current={href===pathname?"page":undefined} onClick={()=>setOpen(false)}>{title}</a>);
+  const links=items.map(([href,title])=><a key={href} href={href} aria-current={href===activePath?"page":undefined} onClick={()=>setOpen(false)}>{title}</a>);
   return <nav ref={nav} className="site-nav" aria-label="Main navigation">
     <button ref={toggle} aria-expanded={open} aria-controls="all-tools" type="button" onClick={()=>setOpen(!open)}>
       <span className="tools-label">Audio tools <Icon name="down" size={14}/></span>
@@ -26,7 +27,7 @@ export function StudioNav({pathname}:{pathname:string}){
     <div className="quick-links">{links}</div>
     <div className="all-tools" id="all-tools" hidden={!open}>
       {toolLinks.map(({path,name,summary,icon})=>
-        <a href={path} key={path} aria-current={path===pathname?"page":undefined} onClick={()=>setOpen(false)}>
+        <a href={path} key={path} aria-current={path===activePath?"page":undefined} onClick={()=>setOpen(false)}>
           <Icon name={icon}/><span><strong>{name}</strong><small>{summary}</small></span>
         </a>)}
       <div className="mobile-links">{links}</div>

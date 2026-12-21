@@ -158,12 +158,12 @@
       "contentKey": "contact",
       "title": "TrackVocal | Vocal Remover Support",
       "description": "Use the support form for a split that went wrong, a billing question or a privacy request.",
-      "index": false,
+      "index": true,
       "canonical": "/contact/",
       "navLabel": "Contact",
       "role": "contact",
       "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
+      "indexPolicy": "index",
       "routeCompositionRequired": true,
       "compositionIdOrTemplateFamily": "route:/contact/",
       "coverageMode": "inherited_template",
@@ -243,7 +243,7 @@
       "title": "TrackVocal | Refund Requests",
       "description": "Find out how to ask for a review of a paid plan charge and what details to provide.",
       "index": false,
-      "canonical": "/refund/",
+      "canonical": "/terms/",
       "navLabel": "TrackVocal | Refund Requests",
       "routeArchetype": "legal",
       "indexPolicy": "noindex",
@@ -968,7 +968,7 @@
         },
         {
           "label": "Refunds",
-          "href": "/refund/"
+          "href": "/terms/#refund"
         }
       ]
     }
