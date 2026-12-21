@@ -1,17 +1,17 @@
 "use client";
 
 import {useEffect,useRef,useState,type RefObject} from "react";
-import {clock,demoTrack,featured,tracks,type Sources,type Track} from "../../lib/practice";
+import {clock,demoSources,demoTrack,featured,tracks,type Sources,type Track} from "../../lib/practice";
 import {usePlayer} from "./usePlayer";
 import {Icon} from "./Icons";
 import envelopes from "../../lib/demo-peaks.json";
 
-import {demoSongs,type DemoId} from "../../lib/demoSongs";
+import {demoSongs,practiceSong,type DemoId} from "../../lib/demoSongs";
 import peaks from "../../lib/playlist-peaks.json";
 
 export function Credit({song="think"}:{song?:DemoId}) {
-  if(song!=="think")return <span className="credit">TrackVocal · Synth vocals</span>;
-  return <a className="credit" title="Ivan Chew ft. Kara Square · CC BY 3.0" href="/about/#recording" target="_blank" rel="noopener noreferrer">Ivan Chew ft. Kara Square<span className="demo-license"> · CC BY 3.0</span><Icon name="diagonal" size={12}/></a>;
+  const credit=song==="kings"?"Stefan Kartenberg":song==="harmony"?"Radioontheshelf":"Ivan Chew ft. Kara Square";
+  return <a className="credit" title={credit+" · CC BY 3.0"} href="/about/#recording" target="_blank" rel="noopener noreferrer">{credit}<span className="demo-license"> · CC BY 3.0</span><Icon name="diagonal" size={12}/></a>;
 }
 
 export function DemoDeck({songIndex,selectSong,open,first="original",single=false,firstContext}:{songIndex:number;selectSong?:(index:number)=>void;open:()=>void; first?:Track;single?:boolean;firstContext:RefObject<AudioContext|null>}){
@@ -21,7 +21,7 @@ export function DemoDeck({songIndex,selectSong,open,first="original",single=fals
   const [problem,setProblem]=useState(false);
   const audio=useRef<Partial<Sources>>({});
   const request=useRef<AbortController|null>(null);
-  const song=demoSongs[songIndex];
+  const song=selectSong?demoSongs[songIndex]:practiceSong;
   const duration=audio.current[track]?.duration??song.seconds;
   const waveform=song.id==="think"?envelopes:peaks[song.id];
   function skip(direction:number){
@@ -56,13 +56,24 @@ export function DemoDeck({songIndex,selectSong,open,first="original",single=fals
     try{
       const prepared=firstContext.current;
       firstContext.current=null;
-      const [,buffer]=await Promise.all([unlock(prepared),demoTrack(next,controller.signal,id)]);
+      // Start the three aligned stems on one audio clock. A/B switching
+      // subsequently changes gains only, without restarting playback.
+      const [,buffers]=await Promise.all([unlock(prepared),selectSong
+        ? demoSources(controller.signal,id)
+        : demoTrack(next,controller.signal,id).then(buffer=>({[next]:buffer}))]);
       if(controller.signal.aborted)return;
-      audio.current[next]=buffer;
+      Object.assign(audio.current,buffers);
+      const buffer=audio.current[next]!;
       setTrack(next);
       await play(audio.current,{range:{start:0,end:buffer.duration},initialLevels:featured[next]});
     }catch{ if(!controller.signal.aborted)setProblem(true); }
     finally{if(request.current===controller){request.current=null;setLoading(false);}}
+  }
+  function rewind(){
+    const from=Math.max(0,position-5);
+    jump(from);
+    if(playing)void play(audio.current,{range:{start:0,end:duration}},from);
+    else void start(track);
   }
   const percent=position/duration*100;
   return <div className="poster">
@@ -83,7 +94,7 @@ export function DemoDeck({songIndex,selectSong,open,first="original",single=fals
           {loading?<span className="wait-dot"/>:<Icon name={playing?"pause":"play"} size={22}/>}
         </button>
         <div className="deck-info" aria-live="polite" aria-atomic="true">
-          <div><strong>{song.title}</strong><span>{selectSong?song.genre:"Demo"}</span></div>
+          <div><strong>{song.title}</strong><span>{selectSong?(songIndex+1)+" / "+demoSongs.length:"Demo"}</span></div>
           <Credit song={song.id}/>
         </div>
         {selectSong?<div className="song-nav">{skipButton(-1)}{skipButton(1)}</div>:<output aria-live="off">{clock(position)} <span>/ {clock(duration)}</span></output>}
@@ -103,6 +114,12 @@ export function DemoDeck({songIndex,selectSong,open,first="original",single=fals
       <div className="deck-switch">
         {([tracks[0],tracks[2],tracks[1]] as const).map(t=><button key={t} data-start="play" type="button" disabled={loading} aria-pressed={track===t} onClick={()=>void start(t)}><Icon name={t==="vocals"?"mic":t==="instrumental"?"music":"wave"} size={16}/>{t==="original"?"Original":t==="instrumental"?"Backing":"Vocals"}</button>)}
       </div>
+      {selectSong&&<div className="compare-note">
+        <span>Switch tracks at the same point</span>
+        <button type="button" onClick={rewind} disabled={loading||position<=0} aria-label="Replay the last 5 seconds">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 .5 6"/></svg>5s
+        </button>
+      </div>}
       {(problem||error)&&<p role="alert">{error||"The demo could not load. Press play to retry."}</p>}
     </section>
     <button type="button" className="demo-link" data-start="mixer" onClick={open}>Open demo in the {single?"looper":"mixer"} <Icon name="arrow" size={16}/></button>
