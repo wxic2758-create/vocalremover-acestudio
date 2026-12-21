@@ -1,9 +1,8 @@
+// Keep the 12-second practice exercise aligned with its own recorded take.
+export const practiceSong = {id:"think",title:"I Used To Think",seconds:12} as const;
 export const demoSongs = [
-  {id:"think", title:"I Used To Think", genre:"Pop", seconds:12},
-  {id:"halo", title:"Halo", genre:"Female pop", seconds:8},
-  {id:"dusk", title:"Dusk", genre:"Male pop", seconds:8},
-  {id:"ember", title:"Ember", genre:"Rock", seconds:8},
-  {id:"prism", title:"Prism", genre:"Dance", seconds:8},
-  {id:"lilac", title:"Lilac", genre:"Piano ballad", seconds:8},
+  {id:"love",title:"I Used To Think",seconds:45},
+  {id:"kings",title:"3 Kings",seconds:45},
+  {id:"harmony",title:"Skinny Thin",seconds:45},
 ] as const;
-export type DemoId = typeof demoSongs[number]["id"];
+export type DemoId = typeof demoSongs[number]["id"] | typeof practiceSong.id;

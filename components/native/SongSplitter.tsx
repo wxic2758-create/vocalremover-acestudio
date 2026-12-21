@@ -7,7 +7,7 @@ import { formatMessage, formatNumber, type UiStrings } from "../../lib/ui-string
 import {acceptsSong, decodeSong, MAX_BYTES, ModelUnavailable, type SplitPreview, type SplitProgress, type Quality, UnreadableSong, UnsupportedLength} from "../../lib/split-song";
 import {clock, cueKey, demoSources, featured, readCue, renderWave, type Cue} from "../../lib/practice";
 import { StemMixer, type Mix, type Stem } from "./StemMixer";
-import {demoSongs} from "../../lib/demoSongs";
+import {demoSongs,practiceSong} from "../../lib/demoSongs";
 import { DemoDeck } from "./DemoDeck";
 import { Icon } from "./Icons";
 import { decodeStem, pair, replaceSection, type Patch, type WaveFiles } from "../../lib/refine";
@@ -56,7 +56,7 @@ export function SongSplitter({ t, path, h1, intro, label }: {t:UiStrings;path:st
   const {locale,messages,dir}=useStudioNotices();
   const megabytes=(bytes:number)=>formatNumber(bytes/1e6,locale,{style:"unit",unit:"megabyte",maximumFractionDigits:1});
   const [songIndex,setSongIndex]=useState(0);
-  const song=demoSongs[songIndex];
+  const song=path==="/"?demoSongs[songIndex]:practiceSong;
   const single=path==="/audio-looper",karaoke=path==="/karaoke-maker";
   const [file,setFile]=useState<File|null>(null);
   const [quality,setQuality]=useState<Quality>("standard");

@@ -12,4 +12,12 @@ TrackVocal edited an excerpt from 0:36 to 0:48, applied short fades and encoded 
 
 practice-take.mp3 is TrackVocal's original synthetic test fixture.
 
-Halo, Dusk, Ember, Prism and Lilac are original TrackVocal compositions with synthesized wordless vocals. The vocals and instrumental examples are actual outputs of the browser separation engine.
+Homepage excerpts, CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+love — I Used To Think, 0:36–1:21, Ivan Chew ft. Kara Square (see above).
+kings — 3 Kings by Stefan Kartenberg ft. Admiral Bob, 0:18–1:03
+https://ccmixter.org/files/JeffSpeed68/71569
+Includes 3 Funky Kings by Admiral Bob https://ccmixter.org/files/admiralbob77/64415
+harmony — Skinny Thin by Radioontheshelf ft. Apoxode & Salt & Pepper, 1:30–2:15
+https://ccmixter.org/files/Radioontheshelf/71001
+Includes a sample from Apoxode https://ccmixter.org/files/Apoxode/58439
+Each excerpt was trimmed, faded, loudness-normalized, separated using TrackVocal HTDemucs, and MP3 encoded. Keep the credits and license when reusing. No endorsement implied.
