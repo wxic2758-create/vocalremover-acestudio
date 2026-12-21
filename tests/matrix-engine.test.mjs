@@ -43,10 +43,11 @@ function fixture(memory, rows, depth, columns, stride = rows + 4) {
 }
 
 const supportsJSPI = typeof WebAssembly.Suspending === "function" && typeof WebAssembly.promising === "function";
-for (const [label, mode, rows, depth, columns] of [
-  ["successful helper with a depth remainder", "success", 48, 75, 64],
-  ["failed helper restores the other half", "failure", 64, 128, 48],
-  ["serial fallback for an unsupported shape", "serial", 31, 77, 15],
+for (const [label, mode, rows, depth, columns, split] of [
+  ["successful helper with a depth remainder", "success", 48, 75, 64, 32],
+  ["successful helpers with uneven tiles", "success", 48, 75, 64, 24],
+  ["failed helper restores the other columns", "failure", 64, 128, 48, 16],
+  ["serial fallback for an unsupported shape", "serial", 31, 77, 15, 0],
 ]) {
   test(label, { skip: !supportsJSPI }, async () => {
     const expected = fixture(serial.memory, rows, depth, columns);
@@ -54,8 +55,8 @@ for (const [label, mode, rows, depth, columns] of [
     const result = new Uint8Array(serial.memory.buffer).slice(expected.c, expected.end);
     const external = Object.fromEntries(WebAssembly.Module.imports(leaderModule)
       .filter(({ module }) => module === "a").map(({ name }) => [name, () => 0]));
-    let instance, input, waiting, joins = 0;
-    const half = columns / 2;
+    let instance, input, joins = 0;
+    const waiting = [];
     instance = new WebAssembly.Instance(leaderModule, {
       a: external,
       audition: { first() {} },
@@ -63,29 +64,35 @@ for (const [label, mode, rows, depth, columns] of [
         start(out, a, b, m, k, n) {
           assert.deepEqual([out, a, b, m, k, n], [0, input.a, input.b, rows, depth, columns]);
           if (mode === "serial") return 0;
-          if (mode === "success") {
+          for (let offset = split; offset < columns; offset += split) {
+            const width = Math.min(split, columns - offset);
             const peer = new WebAssembly.Instance(compiled(helper)).exports;
-            const slot = fixture(peer.memory, rows, depth, half, rows);
+            const slot = fixture(peer.memory, rows, depth, width, rows);
             const from = new Float32Array(instance.exports.s.buffer);
             const to = new Float32Array(peer.memory.buffer);
             to.set(from.subarray(a / 4, b / 4), slot.a / 4);
-            to.set(from.subarray(b / 4 + half * depth, input.c / 4), slot.b / 4);
-            for (let j = 0; j < half; j++) {
-              const start = input.c / 4 + (half + j) * input.stride;
+            const packed = b / 4 + offset * depth;
+            to.set(from.subarray(packed, packed + width * depth), slot.b / 4);
+            for (let j = 0; j < width; j++) {
+              const start = input.c / 4 + (offset + j) * input.stride;
               to.set(from.subarray(start, start + rows), slot.c / 4 + j * rows);
             }
-            peer.product(0, slot.a, slot.b, rows, depth, half);
-            waiting = to.subarray(slot.c / 4, slot.end / 4);
+            peer.product(0, slot.a, slot.b, rows, depth, width);
+            waiting.push({ offset, width, samples: to.subarray(slot.c / 4, slot.end / 4) });
+            // This tile finished, but a different helper failed before joining.
+            if (mode === "failure") break;
           }
-          return half;
+          return split;
         },
         join: new WebAssembly.Suspending(async () => {
           joins++;
-          if (!waiting) return 0;
+          if (mode === "failure") return 0;
           const actual = new Float32Array(instance.exports.s.buffer);
-          for (let j = 0; j < half; j++) {
-            actual.set(waiting.subarray(j * rows, (j + 1) * rows),
-              input.c / 4 + (half + j) * input.stride);
+          for (const { offset, width, samples } of waiting) {
+            for (let j = 0; j < width; j++) {
+              actual.set(samples.subarray(j * rows, (j + 1) * rows),
+                input.c / 4 + (offset + j) * input.stride);
+            }
           }
           return 1;
         }),

@@ -324,87 +324,139 @@ function supportsMatrixPeer() {
     typeof WebAssembly.promising === "function";
 }
 
-function matrixPeer(getEngine) {
-  let worker, ready = false, stopped = false, pending, buffer, settle;
+function matrixPeerLimit(frames) {
+  // Longer jobs amortize helper startup. With an absent memory hint retain
+  // the existing single helper even if the browser reports many cores.
+  if (frames < 30 * 44100 || navigator.deviceMemory < 8 ||
+      navigator.deviceMemory === undefined || navigator.hardwareConcurrency < 8) return 1;
+  return navigator.deviceMemory >= 16 && navigator.hardwareConcurrency >= 12 ? 3 : 2;
+}
+
+function matrixPeer(getEngine, limit) {
+  const peers = [];
+  let stopped = false, pending, settle;
   const started = new Promise(resolve => { settle = resolve; });
+
+  function close(peer) {
+    peer.ready = false;
+    peer.closed = true;
+    peer.worker.terminate();
+    peer.resolve?.(null);
+    if (peers.length === limit && peers.every(entry => entry.closed)) settle(false);
+  }
   const stop = () => {
     stopped = true;
-    ready = false;
-    worker?.terminate();
     settle(false);
-    pending?.resolve(null);
+    peers.forEach(close);
   };
-  // The serial kernel is available during initialization and after failure.
+
+  // All helpers share the compiled module. Each owns only a reusable tile.
   void compile(MATRIX_KERNEL).then(module => {
     if (stopped) return;
-    worker = new Worker("./matrix-worker.js");
-    worker.onerror = event => { event.preventDefault(); stop(); };
-    worker.onmessageerror = stop;
-    worker.onmessage = ({ data }) => {
-      if (data === "ready") {
-        ready = true;
-        settle(true);
-      } else pending?.resolve(data);
-    };
-    worker.postMessage(module);
+    for (let i = 0; i < limit; i++) {
+      const worker = new Worker("./matrix-worker.js");
+      const peer = { worker, ready: false };
+      peers.push(peer);
+      worker.onerror = event => { event.preventDefault(); close(peer); };
+      worker.onmessageerror = () => close(peer);
+      worker.onmessage = ({ data }) => {
+        if (data === "ready") {
+          peer.ready = true;
+          settle(true);
+        } else peer.resolve?.(data);
+      };
+      worker.postMessage(module);
+    }
   }).catch(stop);
 
   function start(out, a, b, rows, depth, columns) {
-    // Small products spend less time in WASM than in round trips.
-    if (!ready || (rows & 3) || (columns & 7) || rows * depth * columns < 18_000_000) return 0;
-    const half = columns / 2;
+    const work = rows * depth * columns;
+    if (work < 18_000_000 || (rows & 3) || (columns & 7)) return 0;
+    const available = peers.filter(peer => peer.ready);
+    if (!available.length) return 0;
+    const groups = columns / 4;
+    // An extra trip is worthwhile only on larger products. Keep alignment
+    // with Eigen's groups of four packed columns.
+    const extraWork = limit > 2 ? 22_000_000 : 32_000_000;
+    const count = Math.min(available.length, 1 + Math.floor((work - 18_000_000) / extraWork),
+      Math.max(1, Math.floor(groups / 2) - 1));
+    if (!count) return 0;
+    const local = Math.ceil(groups / (count + 1)) * 4;
     const aLength = rows * depth;
-    const cOffset = aLength + half * depth;
-    const bytes = (cOffset + rows * half) * Float32Array.BYTES_PER_ELEMENT;
-    if (bytes > 8 * 1024 * 1024) return 0;
+    const tiles = [];
+    for (let offset = local; offset < columns; offset += local) {
+      const width = Math.min(local, columns - offset);
+      const cOffset = aLength + width * depth;
+      const bytes = (cOffset + rows * width) * Float32Array.BYTES_PER_ELEMENT;
+      if (bytes > 8 * 1024 * 1024) return 0;
+      tiles.push({ peer: available[tiles.length], offset, width, cOffset, bytes });
+    }
 
     try {
-      if (!buffer || buffer.byteLength < bytes) buffer = new ArrayBuffer(bytes);
-      const packet = new Float32Array(buffer);
       const { HEAPF32: heap, HEAPU32: words } = getEngine();
       const stride = words[(out + 4) >>> 2];
-      const base = (words[out >>> 2] >>> 2) + half * stride;
-      packet.set(heap.subarray(a >>> 2, (a >>> 2) + aLength));
-      packet.set(heap.subarray((b >>> 2) + half * depth, (b >>> 2) + columns * depth), aLength);
-      for (let column = 0; column < half; column++) {
-        const offset = base + column * stride;
-        packet.set(heap.subarray(offset, offset + rows), cOffset + column * rows);
+      const base = words[out >>> 2] >>> 2;
+      const input = heap.subarray(a >>> 2, (a >>> 2) + aLength);
+      for (const tile of tiles) {
+        const { peer, offset, width, cOffset, bytes } = tile;
+        if (!peer.buffer || peer.buffer.byteLength < bytes) peer.buffer = new ArrayBuffer(bytes);
+        const packet = new Float32Array(peer.buffer);
+        const destination = base + offset * stride;
+        const right = (b >>> 2) + offset * depth;
+        packet.set(input);
+        packet.set(heap.subarray(right, right + width * depth), aLength);
+        if (stride === rows) packet.set(heap.subarray(destination, destination + width * rows), cOffset);
+        else for (let column = 0; column < width; column++) {
+          const source = destination + column * stride;
+          packet.set(heap.subarray(source, source + rows), cOffset + column * rows);
+        }
+        tile.result = new Promise(resolve => { peer.resolve = resolve; });
+        peer.worker.postMessage({ buffer: peer.buffer, rows, depth, columns: width }, [peer.buffer]);
       }
-      let resolve;
-      const result = new Promise(done => { resolve = done; });
-      pending = { result, resolve, rows, half, cOffset, stride, base, bytes };
-      worker.postMessage({ buffer, rows, depth, columns: half }, [buffer]);
-      return half;
+      pending = { tiles, rows, stride, base };
+      return local;
     } catch {
       stop();
-      pending = undefined;
       return 0;
     }
   }
 
   const join = new WebAssembly.Suspending(async () => {
-    const { result, rows, half, cOffset, stride, base, bytes } = pending;
-    const timer = setTimeout(stop, 5000);
-    buffer = await result;
-    clearTimeout(timer);
+    const { tiles, rows, stride, base } = pending;
+    const timeout = setTimeout(() => tiles.forEach(({ peer }) => close(peer)), 5000);
+    const replies = tiles.length === 1 ? [await tiles[0].result] : await Promise.all(tiles.map(tile => tile.result));
+    clearTimeout(timeout);
     pending = undefined;
-    if (!(buffer instanceof ArrayBuffer) || buffer.byteLength < bytes) {
-      stop();
-      return 0;
+    let complete = true;
+    for (let i = 0; i < tiles.length; i++) {
+      const { peer, bytes } = tiles[i];
+      const buffer = replies[i];
+      if (!(buffer instanceof ArrayBuffer) || buffer.byteLength < bytes) {
+        close(peer);
+        complete = false;
+      } else peer.buffer = buffer;
     }
+    // The native fallback starts at the first remote column. Leave the
+    // destination intact unless all tiles arrived, so it can add them once.
+    if (!complete) return 0;
 
-    const samples = new Float32Array(buffer);
     const heap = getEngine().HEAPF32;
-    for (let column = 0; column < half; column++) {
-      const offset = cOffset + column * rows;
-      heap.set(samples.subarray(offset, offset + rows), base + column * stride);
+    for (const { peer, offset, width, cOffset } of tiles) {
+      const samples = new Float32Array(peer.buffer);
+      const destination = base + offset * stride;
+      if (stride === rows) heap.set(samples.subarray(cOffset, cOffset + width * rows), destination);
+      else for (let column = 0; column < width; column++) {
+        const source = cOffset + column * rows;
+        heap.set(samples.subarray(source, source + rows), destination + column * stride);
+      }
     }
     return 1;
   });
+
   async function wait() {
-    // A synchronous serial invocation cannot receive the ready event midway.
+    // Wait for the first helper only. More can join after the song starts.
     const timer = setTimeout(stop, 2000);
-    try { return await started && ready; }
+    try { return await started && peers.some(peer => peer.ready); }
     finally { clearTimeout(timer); }
   }
   return { imports: { start, join }, wait, stop };
@@ -664,7 +716,8 @@ async function run(job) {
       !["standard", "high"].includes(quality)) throw new Error("Invalid separation request");
   const lanes = job.compact ? 1 : lanesFor(left.length);
   let engine;
-  const matrix = lanes === 1 && !job.compact && supportsMatrixPeer() ? matrixPeer(() => engine) : null;
+  const matrix = lanes === 1 && !job.compact && supportsMatrixPeer()
+    ? matrixPeer(() => engine, matrixPeerLimit(left.length)) : null;
   job.preview = !!job.preview && left.length > STRIDE && (quality === "high" || countWindows(left.length) > lanes);
   job.compact ||= !desktop() || navigator.deviceMemory < 16;
   self.postMessage({ stage: "loading", progress: null });
