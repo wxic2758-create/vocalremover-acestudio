@@ -16,7 +16,7 @@ function Action({state,sku,studio}:{state:Access;sku:"pass"|"monthly"|"yearly";s
   }
   if(!state.checkout)return <strong className="plan-later">Not on sale</strong>;
   if(!state.signedIn)return <a data-count-buy={sku} className="cta" href="/api/auth/google/start?returnTo=%2Fpricing%2F"
-    target={studio?"_blank":undefined} rel="noopener">Sign in to buy</a>;
+    target={studio?"_blank":undefined} rel="noopener nofollow">Sign in to buy</a>;
   if(state.blocked || state.pending && state.pending!==sku)
     return <span className="plan-later">Check your existing order first</span>;
   return <form onSubmit={e=>{

@@ -90,7 +90,7 @@ export function AccountArea({ t: initial }: { t: UiStrings }) {
           </div>
         </details>
       ) : account.status === "signed-out" && account.ready ? (
-        <a className="vocal-account-sign-in" data-shipsite-google-login="true" href={`/api/auth/google/start?returnTo=${encodeURIComponent(returnTo())}`}>{t.authSignIn}</a>
+        <a className="vocal-account-sign-in" data-shipsite-google-login="true" rel="nofollow" href={`/api/auth/google/start?returnTo=${encodeURIComponent(returnTo())}`}>{t.authSignIn}</a>
       ) : (
         <button className="vocal-account-sign-in" type="button" disabled data-shipsite-google-login="true">{account.status === "loading" ? t.authSignIn : t.authUnavailable}</button>
       )}
