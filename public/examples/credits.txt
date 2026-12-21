@@ -11,3 +11,5 @@ https://creativecommons.org/licenses/by/3.0/
 TrackVocal edited an excerpt from 0:36 to 0:48, applied short fades and encoded it as think.mp3. The vocal and instrumental previews were separated from that excerpt with the TrackVocal HTDemucs browser engine and encoded as MP3. If you reuse this example, include these credits and indicate your own changes. The artists do not endorse this product.
 
 practice-take.mp3 is TrackVocal's original synthetic test fixture.
+
+Halo, Dusk, Ember, Prism and Lilac are original TrackVocal compositions with synthesized wordless vocals. The vocals and instrumental examples are actual outputs of the browser separation engine.

@@ -25,6 +25,7 @@ export type Mix = {
   quality?: Quality;
   filename:string;
   demo?:boolean;
+  demoId?:import("../../lib/demoSongs").DemoId;
 };
 const stems:Stem[]=["instrumental","vocals"];
 const title={instrumental:"Instrumental",vocals:"Vocals"};
@@ -237,7 +238,7 @@ export function StemMixer({mix,primary,karaoke=false,commit}:{
         <button type="button" className="text-link" onClick={restore}>Restore</button>
         <button type="button" className="text-link" onClick={forget}>Forget</button>
       </div>}
-      {mix.demo&&<div className="song-by"><span>Edited demo · </span><Credit/></div>}
+      {mix.demo&&<div className="song-by"><span>Edited demo · </span><Credit song={mix.demoId}/></div>}
       {notice&&<p role="status" className="mix-notice">{notice}</p>}
       {player.error&&<p role="alert">{player.error}</p>}
     </div>
