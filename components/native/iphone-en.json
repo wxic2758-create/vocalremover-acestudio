@@ -1,0 +1,60 @@
+{
+  "contact": {
+    "id": "iphone",
+    "title": "TrackVocal for iPhone",
+    "body": "Tap Choose audio, then select a WAV, MP3 or M4A file in Files that the app can read. Tap Separate tracks and wait for the separation to finish.",
+    "items": [
+      {
+        "title": "Compare the tracks",
+        "body": "Start playback and switch between Original, Vocals and Instrumental. Playback stays at the same position in the song, so you can compare the same passage without starting over."
+      },
+      {
+        "title": "Export and save each track",
+        "body": "Under Export WAV, tap the share icon next to Vocals or Instrumental. Choose Save to Files and pick a folder, or share the track with another app. Repeat for the other track. Save both files before choosing another song."
+      },
+      {
+        "title": "No sound",
+        "body": "Make sure playback is running and turn up the volume on your iPhone. Check whether sound is going to the phone speaker, Bluetooth headphones or another audio output. Switch to Original to see if the passage is silent in the source file."
+      },
+      {
+        "title": "Protected or unreadable files",
+        "body": "If the app cannot open a protected file, choose an unprotected WAV, MP3 or M4A file that you obtained legally and that the app can read."
+      },
+      {
+        "title": "Not enough storage",
+        "body": "Check Settings > General > iPhone Storage. Free up space on your iPhone for the working files and exported tracks, then try again."
+      },
+      {
+        "title": "Vocals or instruments bleed into the other track",
+        "body": "Separation cannot always isolate overlapping sounds or reverb. Compare the same passage in Original, Vocals and Instrumental. If you have a cleaner, higher-quality source file, try separating that version instead."
+      },
+      {
+        "title": "Get help with the iPhone app",
+        "body": "Include your iPhone model, iOS version, app version and the steps to reproduce the problem. Tell us what you expected and what happened instead. Please do not send recordings. Read our [Privacy Policy](/privacy/) for details about how your audio and support messages are handled."
+      }
+    ]
+  },
+  "privacy": {
+    "id": "iphone-privacy",
+    "title": "TrackVocal for iPhone",
+    "body": "You can separate tracks in the native iPhone app without signing in. The app processes audio locally on your iPhone. It does not upload your audio to TrackVocal to separate tracks.",
+    "items": [
+      {
+        "title": "Temporary files and separated tracks",
+        "body": "The app stores temporary working files and separation results in its cache on your iPhone. It tries to clear these files when the app starts and when you choose another song. Cleanup is not guaranteed, so some files may remain in the cache."
+      },
+      {
+        "title": "Files, iCloud and exported copies",
+        "body": "When you choose audio in Files, iCloud or another storage provider may need to download the selected file to your iPhone. When you export a track and save or share it, you and the destination service control the resulting copies. Clearing the app’s cache does not remove those copies."
+      },
+      {
+        "title": "Website and support links",
+        "body": "Links to the TrackVocal website and support pages open in your browser without attaching your audio. The website privacy policy below applies to the pages you visit."
+      },
+      {
+        "title": "Support messages and privacy requests",
+        "body": "If you contact support by email or through the form, TrackVocal receives the reply address and message you choose to provide. You can make a privacy request without signing in using the [support form](/contact/) or the email address below."
+      }
+    ]
+  }
+}
