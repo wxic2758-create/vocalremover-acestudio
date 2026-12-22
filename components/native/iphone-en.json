@@ -9,8 +9,20 @@
         "body": "Start playback and switch between Original, Vocals and Instrumental. Playback stays at the same position in the song, so you can compare the same passage without starting over."
       },
       {
+        "title": "Find a saved song",
+        "body": "After separation, look for Saved in My Projects. Tap it or the folder icon at the top of the screen. Search by project name, then tap a project to play Original, Vocals or Instrumental without separating the song again. Choosing a different song or restarting the app keeps saved projects."
+      },
+      {
+        "title": "Rename or delete a project",
+        "body": "In My Projects, tap the three dots beside a song. Choose Rename to change its name in the list, or Delete and confirm to remove the project and its tracks. The original file and copies you exported are unaffected. The list shows how much space the audio uses."
+      },
+      {
+        "title": "If a project is not saved",
+        "body": "Free up space and tap Retry save. If you cannot save, export both tracks before switching songs or leaving the app. Earlier versions kept temporary results only. You can import a file you previously saved in Files."
+      },
+      {
         "title": "Export and save each track",
-        "body": "Under Export WAV, tap the share icon next to Vocals or Instrumental. Choose Save to Files and pick a folder, or share the track with another app. Repeat for the other track. Save both files before choosing another song."
+        "body": "Under Export WAV, tap the share icon next to Vocals or Instrumental. Choose Save to Files and pick a folder, or share the track with another app. Repeat for the other track. Export a copy of any track you want to keep outside the app."
       },
       {
         "title": "No sound",
@@ -40,8 +52,12 @@
     "body": "You can separate tracks in the native iPhone app without signing in. The app processes audio locally on your iPhone. It does not upload your audio to TrackVocal to separate tracks.",
     "items": [
       {
-        "title": "Temporary files and separated tracks",
-        "body": "The app stores temporary working files and separation results in its cache on your iPhone. It tries to clear these files when the app starts and when you choose another song. Cleanup is not guaranteed, so some files may remain in the cache."
+        "title": "My Projects on this iPhone",
+        "body": "After a successful separation, TrackVocal automatically saves a decoded copy of the source audio, the vocal and instrumental tracks, the project name, date, duration and waveform data in the app’s private storage. These projects stay on this iPhone when you switch songs or restart the app. TrackVocal does not sync them to an account and marks the project folder for exclusion from device backups."
+      },
+      {
+        "title": "Removing local audio",
+        "body": "In My Projects, tap the three dots beside a project, choose Delete and confirm. Deleting the app also removes its local projects. Export any tracks you want to keep first. Temporary processing files are kept separately in the app cache. The app attempts to clear them when you switch songs or restart."
       },
       {
         "title": "Files, iCloud and exported copies",
