@@ -44,6 +44,8 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   '/karaoke-maker/': VocalHome,
   '/audio-looper/': VocalHome,
   '/pass-the-mic/': VocalHome,
+  '/vocal-pitch-correction/': VocalHome,
+  '/vocal-enhancer/': VocalHome,
   '/pricing/': VocalArticle,
   '/about/': VocalArticle,
   '/contact/': ContactPage,

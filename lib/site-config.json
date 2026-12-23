@@ -73,6 +73,30 @@
       "lastModified": "2026-12-12"
     },
     {
+      "path": "/vocal-pitch-correction/",
+      "contentKey": "vocal-pitch-correction",
+      "title": "Free Online Vocal Pitch Correction – Auto-Pitch Tune | TrackVocal",
+      "description": "Tune off-key singing or dial in classic hard-tuned vocals right in your browser. Free online auto-pitch vocal correction with key detection, pitch curve view and WAV export. No upload or sign-up.",
+      "index": true,
+      "canonical": "/vocal-pitch-correction/",
+      "navLabel": "Vocal Pitch Correction",
+      "role": "tool",
+      "routeArchetype": "tool",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/vocal-enhancer/",
+      "contentKey": "vocal-enhancer",
+      "title": "Free Vocal Enhancer – Clean Noise & Polish Voice Online | TrackVocal",
+      "description": "Remove background hum, cut room mud, tame harsh sibilance and balance vocal loudness in your browser. Free online vocal enhancer with studio presets, A/B bypass and WAV export.",
+      "index": true,
+      "canonical": "/vocal-enhancer/",
+      "navLabel": "Vocal Enhancer",
+      "role": "tool",
+      "routeArchetype": "tool",
+      "lastModified": "2026-12-23"
+    },
+    {
       "path": "/audio-looper/",
       "contentKey": "audio-looper",
       "index": true,
@@ -928,6 +952,14 @@
         {
           "label": "Acapella Extractor",
           "href": "/acapella-extractor/"
+        },
+        {
+          "label": "Vocal Pitch Correction",
+          "href": "/vocal-pitch-correction/"
+        },
+        {
+          "label": "Vocal Enhancer",
+          "href": "/vocal-enhancer/"
         },
         {
           "label": "Karaoke Maker",

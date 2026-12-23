@@ -11,11 +11,14 @@ import { ToolArt } from "./ToolArt";
 import { toolLinks } from "../../lib/studio-tools";
 import { Challenge } from "./Practice";
 import { SongSplitter } from "./SongSplitter";
+import { PitchCorrectionTool } from "./PitchCorrectionTool";
+import { VocalEnhancerTool } from "./VocalEnhancerTool";
 import { studioStart } from "./studio-start";
 import { AccountArea } from "../AccountArea";
 import type { NativeRouteProps } from "./registry";
 import "./vocal-pages.css";
 import "./audio-edit.css";
+import "./vocal-tools.css";
 import { Plans } from "./plans/Plans";
 import "./plans/plans.css";
 
@@ -224,10 +227,16 @@ export function VocalHome({content, config, route}: NativeRouteProps){
   const pathname=normalizeRoutePath(route.path);
   const t=uiStringsFor(config.language);
   const challenge=pathname==="/pass-the-mic";
+  const pitchTool=pathname==="/vocal-pitch-correction";
+  const enhancerTool=pathname==="/vocal-enhancer";
+  const customTool=pitchTool||enhancerTool;
   return <PageChrome config={config} pathname={pathname}>
     <Container className="studio-shell">
-      {!challenge&&<script dangerouslySetInnerHTML={{__html:studioStart}}/>}
-      {challenge?<Challenge heading={content.h1} description={content.heroText}/>:<SongSplitter t={t} path={pathname} h1={content.h1} intro={content.heroText} label={content.eyebrow||route.navLabel||"Audio studio"}/>}
+      {!challenge&&!customTool&&<script dangerouslySetInnerHTML={{__html:studioStart}}/>}
+      {challenge?<Challenge heading={content.h1} description={content.heroText}/>:
+        pitchTool?<PitchCorrectionTool h1={content.h1} intro={content.heroText} label={content.eyebrow||route.navLabel||"Vocal pitch correction"}/>:
+        enhancerTool?<VocalEnhancerTool h1={content.h1} intro={content.heroText} label={content.eyebrow||route.navLabel||"Vocal enhancer"}/>:
+        <SongSplitter t={t} path={pathname} h1={content.h1} intro={content.heroText} label={content.eyebrow||route.navLabel||"Audio studio"}/>}
     </Container>
     {!challenge&&<ToolShelf pathname={pathname}/>}
     <ArticleSections content={content} config={config} pathname={pathname}/>

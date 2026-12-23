@@ -1,0 +1,100 @@
+{
+  "title": "Free Vocal Enhancer – Clean Noise & Polish Voice Online | TrackVocal",
+  "description": "Remove background hum, cut room mud, tame harsh sibilance and balance vocal loudness in your browser. Free online vocal enhancer with studio presets, A/B bypass and WAV export.",
+  "eyebrow": "Vocal enhancer",
+  "h1": "Clean raw vocals. Sound studio ready.",
+  "heroText": "Remove fan noise, low-end rumble and harsh S-sounds in one browser workbench. Switch between studio presets, compare A/B with instant bypass and export a clean WAV.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How to enhance a vocal recording online",
+      "body": "",
+      "steps": [
+        {
+          "title": "Upload a voice take or try the room-mic demo",
+          "body": "Drop in a vocal take, podcast recording or voice memo—or click Play on the built-in noisy room demo to hear instant before-and-after cleanup."
+        },
+        {
+          "title": "Choose a preset and shape the tone",
+          "body": "Start with Clean Studio Vocal, Crisp Podcast Voice, Warm Singing or Noise Cleanup, then fine-tune Noise Reduction, Clarity & Air, Warmth, De-Esser and Compression."
+        },
+        {
+          "title": "Verify with Bypass and download WAV",
+          "body": "Flip between Bypass (Original) and Enhanced on the same synced clock, check the noise-floor reduction spectrum and export a loudness-balanced stereo WAV."
+        }
+      ]
+    },
+    {
+      "id": "signal-chain",
+      "title": "A five-stage browser vocal chain built for real recordings",
+      "body": "Instead of a single generic filter, TrackVocal runs an ordered studio signal chain directly on your device so bedroom vocals, podcasts and isolated stems sound clear without sounding over-processed.",
+      "items": [
+        {
+          "title": "Rumble high-pass & adaptive spectral noise reduction",
+          "body": "A 4th-order high-pass filter strips 60 Hz power hum and mic bumps while adaptive STFT Wiener noise suppression and a gentle pause expander lower room hiss without cutting natural breaths."
+        },
+        {
+          "title": "Vocal sculpting EQ & dynamic de-esser",
+          "body": "Trim boxy 240 Hz mud, add warm chest tone or crisp 3.2 kHz presence and 10.5 kHz air, and tame piercing 7 kHz sibilance only when harsh S-sounds spike."
+        },
+        {
+          "title": "Smooth vocal compression & peak limiting",
+          "body": "Soft-knee dynamic leveling keeps quiet syllables intelligible while a -0.8 dBFS limiter prevents clipping. Pair it with [Vocal Remover](/) or [Vocal Pitch Correction](/vocal-pitch-correction/) in one local workflow."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What kind of noise can Vocal Enhancer remove?",
+      "answer": "The high-pass rumble filter and adaptive spectral denoiser target steady background noise such as laptop fans, air conditioners, room hiss and 60/120 Hz electrical hum."
+    },
+    {
+      "question": "Does Vocal Enhancer work for both singing and spoken podcasts?",
+      "answer": "Yes. Use Clean Studio Vocal or Warm Singing for lead vocals and demos, or choose Crisp Podcast Voice for spoken interviews, narration and voiceovers."
+    },
+    {
+      "question": "Is my audio uploaded to a cloud server?",
+      "answer": "No. Every stage—spectral noise estimation, EQ, de-essing, compression and WAV encoding—runs locally inside your browser tab."
+    },
+    {
+      "question": "Can I clean up vocals separated from a song?",
+      "answer": "Yes. Separate any track on TrackVocal's Vocal Remover or Acapella Extractor page, then click Enhance vocals in the result mixer to send the isolated vocal stem straight here without re-uploading."
+    },
+    {
+      "question": "Will the enhanced WAV clip or distort?",
+      "answer": "No. The output stage includes active-speech loudness leveling and a smooth soft-clipping peak limiter set below 0 dBFS so your exported WAV stays loud, balanced and clean."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": "https://site.example/vocal-enhancer/#app",
+    "name": "Vocal Enhancer by TrackVocal",
+    "url": "https://site.example/vocal-enhancer/",
+    "description": "Free online vocal enhancer in your browser with adaptive spectral noise reduction, low-cut rumble filter, presence EQ, dynamic de-esser, vocal compression and WAV export.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@id": "https://site.example/#organization"
+    },
+    "featureList": [
+      "Adaptive STFT spectral noise reduction and 4th-order rumble filter",
+      "Presence, warmth and air vocal sculpting EQ",
+      "Split-band dynamic de-esser and soft-knee vocal compressor",
+      "Studio presets, instant A/B bypass and 44.1 kHz WAV export"
+    ],
+    "browserRequirements": "JavaScript and Web Audio API"
+  },
+  "hero": {
+    "src": "/studio/social-acapella-extractor.jpg",
+    "alt": "Clean raw vocals. Sound studio ready."
+  }
+}

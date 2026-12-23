@@ -28,6 +28,21 @@ export function ToolArt({kind}:{kind:string}) {
       <circle cx="100" cy="77" r="25" fill="var(--tile)"/>
       <circle cx="100" cy="77" r="3.5" fill="#171525"/>
       <path d="M122 49c13 9 17 26 12 40l-5-6 6 8 9-5M77 105c-12-8-16-25-11-40l5 6-6-8-9 5" stroke="#fff" strokeWidth="3"/>
+    </g>:kind==="vocal-pitch-correction"?<g transform="rotate(-8 98 78)">
+      <rect x="26" y="28" width="138" height="94" rx="14" fill="#fffdf5"/>
+      <path d="M36 52h118M36 74h118M36 96h118" stroke="#cfc9e6" strokeWidth="2.4"/>
+      <path d="M38 94c18 5 26-26 44-24 18 2 24-22 42-20 12 2 20 14 28 10" stroke="#d94872" strokeWidth="3" strokeDasharray="5 5"/>
+      <path d="M38 96h34V74h42V52h38" stroke="#5736ee" strokeWidth="4.6"/>
+      <circle cx="72" cy="74" r="6" fill="#171525"/>
+      <circle cx="114" cy="52" r="6" fill="#5736ee"/>
+      <circle cx="152" cy="52" r="5" fill="#dbff58" stroke="#171525" strokeWidth="2.5"/>
+    </g>:kind==="vocal-enhancer"?<g transform="rotate(8 96 76)">
+      <rect x="34" y="34" width="124" height="86" rx="14" fill="#171525"/>
+      <path d="M58 52v50M96 52v50M134 52v50" stroke="#fffdf5" strokeWidth="4"/>
+      <circle cx="58" cy="84" r="10" fill="var(--tile)" stroke="#fffdf5" strokeWidth="3"/>
+      <circle cx="96" cy="64" r="10" fill="#dbff58" stroke="#fffdf5" strokeWidth="3"/>
+      <circle cx="134" cy="74" r="10" fill="#5736ee" stroke="#fffdf5" strokeWidth="3"/>
+      <path d="M164 26l4 10 10 4-10 4-4 10-4-10-10-4 10-4 4-10Z" fill="#5736ee" stroke="#171525" strokeWidth="2.4"/>
     </g>:<g transform="rotate(-11 100 78)">
       <path d="M46 88V73a51 51 0 0 1 102 0v15" strokeWidth="14"/>
       <path d="M46 73a51 51 0 0 1 102 0" stroke="var(--tile)" strokeWidth="3"/>

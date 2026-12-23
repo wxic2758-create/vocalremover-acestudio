@@ -21,3 +21,7 @@ harmony — Skinny Thin by Radioontheshelf ft. Apoxode & Salt & Pepper, 1:30–2
 https://ccmixter.org/files/Radioontheshelf/71001
 Includes a sample from Apoxode https://ccmixter.org/files/Apoxode/58439
 Each excerpt was trimmed, faded, loudness-normalized, separated using TrackVocal HTDemucs, and MP3 encoded. Keep the credits and license when reusing. No endorsement implied.
+
+Vocal tool demos, derived from think-vocals.mp3 (Kara Square, CC BY 3.0):
+pitch-demo-vocal.mp3 — Subtle +/-38 cent phrase pitch drift applied for Vocal Pitch Correction A/B audition.
+enhancer-demo-vocal.mp3 — Simulated untreated room hum, noise floor and muffled tone added for Vocal Enhancer A/B audition.

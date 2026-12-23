@@ -26,6 +26,8 @@ const paths = {
   stop:"M5 5h14v14H5z",
   user:"M12 13a5 5 0 1 0 0-10 5 5 0 1 0 0 10Zm-9 8a9 9 0 0 1 18 0",
   back:"M20 12H4m7 7-7-7 7-7",
+  tune:"M4 7h10m4 0h2M14 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0ZM4 12h4m4 0h8M8 12a2 2 0 1 0 4 0 2 2 0 1 0-4 0ZM4 17h12m4 0h0M16 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0Z",
+  sparkles:"M12 3l1.7 4.7L18.5 9.5l-4.8 1.8L12 16l-1.7-4.7-4.8-1.8 4.8-1.8L12 3Zm6.5 11.5.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9.9-2.3ZM5.5 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8Z",
 };
 export type IconName = keyof typeof paths;
 export function Icon({ name, size = 20, style }: { name: IconName; size?: number; style?: CSSProperties }) {

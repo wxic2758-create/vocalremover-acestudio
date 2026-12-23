@@ -1,0 +1,104 @@
+{
+  "title": "Free Online Vocal Pitch Correction – Auto-Pitch Tune | TrackVocal",
+  "description": "Tune off-key singing or dial in classic hard-tuned vocals right in your browser. Free online auto-pitch vocal correction with key detection, pitch curve view and WAV export. No upload or sign-up.",
+  "eyebrow": "Vocal pitch correction",
+  "h1": "Fix flat notes. Lock every vocal.",
+  "heroText": "Automatic online vocal pitch correction that runs locally in your browser. Choose natural studio tuning or classic robotic hard-tune, compare A/B instantly and export a clean stereo WAV.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How to pitch-correct vocals online",
+      "body": "",
+      "steps": [
+        {
+          "title": "Load a dry vocal or try the demo",
+          "body": "Upload an MP3, WAV, FLAC or M4A vocal take, send an isolated vocal straight from TrackVocal's Vocal Remover, or press Play on the built-in singing demo."
+        },
+        {
+          "title": "Pick key, scale and retune speed",
+          "body": "TrackVocal detects the musical key automatically. Keep Retune Speed moderate and Humanize raised for transparent studio singing, or push Retune Speed to 100% for the classic stepped hard-tune effect."
+        },
+        {
+          "title": "Compare A/B and export WAV",
+          "body": "Toggle seamlessly between Original and Tuned Vocal while inspecting the live pitch curve against your scale grid, then download a 44.1 kHz PCM WAV or continue straight into Vocal Enhancer."
+        }
+      ]
+    },
+    {
+      "id": "pitch-engine",
+      "title": "Clean formant-preserving auto-pitch without leaving your browser",
+      "body": "Every vocal take stays on your device. TrackVocal combines sub-cent YIN pitch tracking with time-domain pitch-synchronous overlap-add (TD-PSOLA) synthesis so corrected notes stay aligned to the exact original timing while preserving your natural vocal tone and consonants.",
+      "items": [
+        {
+          "title": "Natural correction or classic hard-tune",
+          "body": "Use Natural Studio or Gentle Touch to tighten pitch drift while keeping vibrato and breath intact, or switch to Classic Hard-Tune for crisp zero-glide note steps."
+        },
+        {
+          "title": "Visual pitch curve vs scale grid",
+          "body": "See your detected vocal pitch overlaid against highlighted in-scale notes for all 12 keys across Major, Minor and Chromatic scales."
+        },
+        {
+          "title": "Connected to TrackVocal stem separation",
+          "body": "Separate a full song with [Vocal Remover](/) or [Acapella Extractor](/acapella-extractor/), then send the isolated vocal stem here in one click—or pass your tuned vocal on to [Vocal Enhancer](/vocal-enhancer/) for noise cleanup and studio EQ."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this online auto-pitch vocal tuner completely free?",
+      "answer": "Yes. Vocal Pitch Correction runs locally in your browser with no file upload, no account requirement and full stereo WAV export included."
+    },
+    {
+      "question": "Can I get both natural pitch correction and the classic hard-tuned vocal effect?",
+      "answer": "Yes. Use Natural Studio (around 45–55% Retune Speed with Humanize enabled) for smooth, transparent tuning, or choose Classic Hard-Tune (100% Retune Speed, 100% Amount, 0% Humanize) for tight stepped pitch transitions."
+    },
+    {
+      "question": "Does pitch correction change my vocal speed or timing?",
+      "answer": "No. TrackVocal uses pitch-synchronous synthesis locked to the original sample timeline, so the exported WAV has the exact same length and beat alignment as your source vocal."
+    },
+    {
+      "question": "How do I find the right key and scale for my vocal?",
+      "answer": "When you load a vocal, TrackVocal automatically estimates the most likely musical key and Major/Minor scale from the sung melody. You can accept that suggestion or switch to any of the 12 keys and Major, Minor or Chromatic scales at any time."
+    },
+    {
+      "question": "Will this work on a full song with instruments?",
+      "answer": "Pitch correction works best on a single isolated voice. If your recording has backing music, split it first with TrackVocal's Vocal Remover and click Tune vocals in the result mixer to open the dry vocal stem directly here."
+    },
+    {
+      "question": "Is TrackVocal affiliated with Antares Auto-Tune?",
+      "answer": "No. TrackVocal is an independent browser audio studio providing original in-browser pitch correction and vocal enhancement tools, with no affiliation to Antares Audio Technologies."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": "https://site.example/vocal-pitch-correction/#app",
+    "name": "Online Vocal Pitch Correction by TrackVocal",
+    "url": "https://site.example/vocal-pitch-correction/",
+    "description": "Free online auto-pitch vocal correction in your browser with key and scale detection, natural or hard-tuned retune speed, live pitch curve view and stereo WAV export.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@id": "https://site.example/#organization"
+    },
+    "featureList": [
+      "Automatic musical key and scale detection across 12 keys",
+      "Natural studio vocal tuning and classic hard-tune presets",
+      "Live original vs corrected pitch curve over scale grid",
+      "Instant A/B bypass audition and 44.1 kHz stereo WAV export"
+    ],
+    "browserRequirements": "JavaScript and Web Audio API"
+  },
+  "hero": {
+    "src": "/studio/social-acapella-extractor.jpg",
+    "alt": "Fix flat notes. Lock every vocal."
+  }
+}

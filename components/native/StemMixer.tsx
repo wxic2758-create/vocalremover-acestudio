@@ -3,7 +3,8 @@
 import { usage } from '../../lib/plans/access';
 import { downloadStem } from '../../lib/download-stem';
 import {useEffect,useRef,useState} from "react";
-import {clock, cueKey, full, readCue, renderWave, type Cue, type Range, type Sources, type Stem} from "../../lib/practice";
+import {clock, cueKey, featured, full, readCue, renderWave, type Cue, type Range, type Sources, type Stem} from "../../lib/practice";
+import { saveVocalHandoff } from "../../lib/vocal-handoff";
 import { type Quality } from "../../lib/split-song";
 import { MIN_SECTION, MAX_SECTION, type Patch, type WaveFiles } from "../../lib/refine";
 import {usePlayer} from "./usePlayer";
@@ -47,6 +48,7 @@ export function StemMixer({mix,primary,karaoke=false,commit}:{
   const [cue,setCue]=useState<Cue|null>(null);
   const [notice,setNotice]=useState("");
   const [exporting,setExporting]=useState(false);
+  const [handoffBusy,setHandoffBusy]=useState<""|"pitch"|"enhancer">("");
   const [refining,setRefining]=useState<Range|null>(null);
   const [lastChange,setLastChange]=useState<Patch|null>(null);
   const [revision,setRevision]=useState(0);
@@ -148,6 +150,29 @@ export function StemMixer({mix,primary,karaoke=false,commit}:{
     const useLoop=loop&&range.end-range.start<=MAX_SECTION&&range.end-range.start<duration;
     setRefining(useLoop?range:{start,end:start+length});
   }
+  async function handoffVocals(target:"pitch"|"enhancer"){
+    if(single||handoffBusy)return;
+    setHandoffBusy(target);
+    player.pause();
+    try{
+      const blob=mix.files?.vocals??renderWave(buffers,featured.vocals,whole);
+      const saved=await saveVocalHandoff({
+        blob,
+        filename:mix.filename+"-vocals",
+        sourceLabel:mix.demo?"Demo Vocal Separation":"Vocal Separation",
+        duration,
+      });
+      if(!saved){
+        report("Browser storage is unavailable. Download the Vocals WAV and open it in the tool.");
+        setHandoffBusy("");
+        return;
+      }
+      window.location.href=target==="pitch"?"/vocal-pitch-correction/?handoff=1":"/vocal-enhancer/?handoff=1";
+    }catch{
+      report("Could not transfer the vocal stem. Download the Vocals WAV directly instead.");
+      setHandoffBusy("");
+    }
+  }
   function closeSection(){
     setRefining(null);
     requestAnimationFrame(()=>refineButton.current?.focus());
@@ -239,6 +264,20 @@ export function StemMixer({mix,primary,karaoke=false,commit}:{
         <button type="button" className="text-link" onClick={forget}>Forget</button>
       </div>}
       {mix.demo&&<div className="song-by"><span>Edited demo · </span><Credit song={mix.demoId}/></div>}
+      {!single&&!playingRounds&&<div className="vocal-handoff-strip" aria-label="Continue with isolated vocals">
+        <div>
+          <h3>Continue with your isolated vocals</h3>
+          <p>Send this dry vocal stem directly to pitch tuning or noise cleanup on your device — no re-upload.</p>
+        </div>
+        <div className="actions">
+          <button type="button" className="flat" disabled={!!handoffBusy} onClick={()=>void handoffVocals("pitch")}>
+            <Icon name="tune" size={17}/>{handoffBusy==="pitch"?"Opening…":"Tune vocals"}
+          </button>
+          <button type="button" className="flat" disabled={!!handoffBusy} onClick={()=>void handoffVocals("enhancer")}>
+            <Icon name="sparkles" size={17}/>{handoffBusy==="enhancer"?"Opening…":"Enhance vocals"}
+          </button>
+        </div>
+      </div>}
       {notice&&<p role="status" className="mix-notice">{notice}</p>}
       {player.error&&<p role="alert">{player.error}</p>}
     </div>
