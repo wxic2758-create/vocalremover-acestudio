@@ -178,6 +178,42 @@
       "lastModified": "2026-12-12"
     },
     {
+      "path": "/guides/",
+      "contentKey": "guides",
+      "title": "Vocal Production Guides – Pitch Correction, Cleanup & Stems | TrackVocal",
+      "description": "Practical browser vocal production guides with quantitative audio tables: natural pitch correction vs hard-tune settings by genre, and 5-stage home vocal & acapella stem cleanup workflows.",
+      "index": true,
+      "canonical": "/guides/",
+      "navLabel": "Guides",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/guides/natural-vocal-pitch-correction-vs-hard-tune/",
+      "contentKey": "guides-natural-vocal-pitch-correction-vs-hard-tune",
+      "title": "Natural Vocal Pitch Correction vs Hard-Tune: Settings by Genre | TrackVocal",
+      "description": "Compare natural studio vocal tuning vs classic hard-tune in your browser. Genre-tested Retune Speed (ms), Key/Scale lock, tolerance (cents), pitch deviation tables, and step-by-step WAV export workflow.",
+      "index": true,
+      "canonical": "/guides/natural-vocal-pitch-correction-vs-hard-tune/",
+      "navLabel": "Natural Pitch Correction vs Hard-Tune",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/guides/clean-up-home-vocal-recordings-and-acapella-stems/",
+      "contentKey": "guides-clean-up-home-vocal-recordings-and-acapella-stems",
+      "title": "Clean Up Home Vocals & Acapella Stems: Noise, De-Ess & EQ | TrackVocal",
+      "description": "Clean bedroom vocal recordings and AI-extracted acapella stems in your browser using a 5-stage DSP chain: STFT spectral denoise, high-pass filter, 5–9 kHz de-essing, compression, and -1.0 dBFS peak protection.",
+      "index": true,
+      "canonical": "/guides/clean-up-home-vocal-recordings-and-acapella-stems/",
+      "navLabel": "Home Vocal & Acapella Cleanup",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "lastModified": "2026-12-23"
+    },
+    {
       "path": "/contact/",
       "contentKey": "contact",
       "title": "TrackVocal | Vocal Remover Support",
@@ -293,6 +329,10 @@
     {
       "label": "Audio tools",
       "href": "/#audio-tools"
+    },
+    {
+      "label": "Guides",
+      "href": "/guides/"
     },
     {
       "label": "Pass the mic",
@@ -982,6 +1022,18 @@
     {
       "title": "Support",
       "links": [
+        {
+          "label": "Vocal Guides",
+          "href": "/guides/"
+        },
+        {
+          "label": "Pitch Correction Guide",
+          "href": "/guides/natural-vocal-pitch-correction-vs-hard-tune/"
+        },
+        {
+          "label": "Vocal Cleanup Guide",
+          "href": "/guides/clean-up-home-vocal-recordings-and-acapella-stems/"
+        },
         {
           "label": "About",
           "href": "/about/"

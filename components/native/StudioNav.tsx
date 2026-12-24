@@ -17,8 +17,11 @@ export function StudioNav({pathname}:{pathname:string}){
     return ()=>{document.removeEventListener("pointerdown",close);document.removeEventListener("focusin",close);document.removeEventListener("keydown",escape);};
   },[open]);
   const activePath=pathname.endsWith("/")?pathname:`${pathname}/`;
-  const items=[["/pass-the-mic/","Pass the mic"],["/about/","How it works"],["/pricing/","Pricing"],["/contact/","Help"]];
-  const links=items.map(([href,title])=><a key={href} href={href} aria-current={href===activePath?"page":undefined} onClick={()=>setOpen(false)}>{title}</a>);
+  const items=[["/guides/","Guides"],["/pass-the-mic/","Pass the mic"],["/about/","How it works"],["/pricing/","Pricing"],["/contact/","Help"]];
+  const links=items.map(([href,title])=>{
+    const current=href===activePath || (href==="/guides/" && activePath.startsWith("/guides/"));
+    return <a key={href} href={href} aria-current={current?"page":undefined} onClick={()=>setOpen(false)}>{title}</a>;
+  });
   return <nav ref={nav} className="site-nav" aria-label="Main navigation">
     <button ref={toggle} aria-expanded={open} aria-controls="all-tools" type="button" onClick={()=>setOpen(!open)}>
       <span className="tools-label">Audio tools <Icon name="down" size={14}/></span>

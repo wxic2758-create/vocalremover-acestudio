@@ -16,14 +16,18 @@ function inline(text: string): string {
 
 export async function GET(): Promise<Response> {
   const routes = siteConfig.routes.filter((route) => route.index !== false);
-  const pages = await Promise.all(routes.map(async (route) => {
+  const formatRoute = async (route: (typeof routes)[number]) => {
     const content = await loadPageContent(route.contentKey, route);
     const title = inline(content.title || route.title || content.h1);
     // Mirrors the meta-description precedence in PageRenderer, so the answer
     // engine sees the same one-liner a search snippet would.
     const description = inline(content.description || route.description || content.heroText || content.h1).slice(0, 300);
     return `- [${title}](${absoluteSiteUrl(route.path)})${description ? `: ${description}` : ""}`;
-  }));
+  };
+  const coreRoutes = routes.filter((route) => !route.path.startsWith("/guides/"));
+  const guideRoutes = routes.filter((route) => route.path.startsWith("/guides/"));
+  const pages = await Promise.all(coreRoutes.map(formatRoute));
+  const guides = await Promise.all(guideRoutes.map(formatRoute));
   const zh = (siteConfig.language || "").toLowerCase().startsWith("zh");
   const capabilities = zh ? [] : [
     "## Core Capabilities & Privacy Facts",
@@ -35,6 +39,12 @@ export async function GET(): Promise<Response> {
     "- **Seamless Local Stem Handoff**: Isolated vocals from Vocal Remover or Acapella Extractor can be sent in one click directly into Vocal Pitch Correction or Vocal Enhancer within the same browser session with zero re-uploading.",
     "",
   ];
+  const guidesSection = guides.length ? [
+    zh ? "## 实战指南" : "## Practical Vocal Guides",
+    "",
+    ...guides,
+    "",
+  ] : [];
   const body = [
     `# ${inline(siteConfig.brandName)}`,
     "",
@@ -45,6 +55,7 @@ export async function GET(): Promise<Response> {
     "",
     ...pages,
     "",
+    ...guidesSection,
     zh ? "## 可选" : "## Optional",
     "",
     `- [${zh ? "全部页面正文" : "Full text of every page"}](${absoluteSiteUrl("/llms-full.txt")})`,

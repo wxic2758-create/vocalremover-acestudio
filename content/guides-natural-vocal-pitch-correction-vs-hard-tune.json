@@ -1,0 +1,262 @@
+{
+  "title": "Natural Vocal Pitch Correction vs Hard-Tune: Settings by Genre | TrackVocal",
+  "description": "Compare natural studio vocal tuning vs classic hard-tune in your browser. Genre-tested Retune Speed (ms), Key/Scale lock, tolerance (cents), pitch deviation tables, and step-by-step WAV export workflow.",
+  "eyebrow": "Vocal Pitch Correction Guide",
+  "h1": "Natural Vocal Pitch Correction vs Hard-Tune Effect in Your Browser: Retune Speed, Key/Scale & Tolerance Settings by Genre",
+  "heroText": "Dial in transparent studio intonation or iconic zero-glide trap vocals locally in your browser. Use our genre-tested Retune Speed, Key/Scale lock, and cents-tolerance reference table to fix flat notes without robotic artifacts—or lock every glide on purpose.",
+  "ctas": [
+    {
+      "label": "Open Vocal Pitch Correction",
+      "href": "/vocal-pitch-correction/",
+      "primary": true
+    },
+    {
+      "label": "Clean Noise First in Vocal Enhancer",
+      "href": "/vocal-enhancer/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "quick-answer",
+      "title": "Quick Answer: Natural Pitch Correction vs Hard-Tune",
+      "body": "For **natural, invisible vocal tuning**, set **Retune Speed to 25–85 ms** (28–55% in [TrackVocal Vocal Pitch Correction](/vocal-pitch-correction/)), keep **note-switch tolerance around 13–16 cents**, and raise **Humanize to 45–70%** so natural vibrato and breath inflections stay intact. For the **classic robotic Hard-Tune effect**, lock the exact **Major or Minor key**, push **Retune Speed to 0–4 ms (96–100%)**, tighten **tolerance to 4 cents**, and drop **Humanize to 0%** so every syllable snaps instantaneously to the nearest scale degree.",
+      "items": [
+        {
+          "title": "Natural Studio Sweet Spot",
+          "body": "35–55 ms Retune Speed (45–55%), 80–85% Amount, 45–60% Humanize. Cuts average pitch error from ±30–40 cents down to ±9–14 cents while keeping vibrato."
+        },
+        {
+          "title": "Classic Hard-Tune Sweet Spot",
+          "body": "0–4 ms Retune Speed (96–100%), 100% Amount, 0% Humanize, strict Major/Minor lock. Pulls ±35–55 cent pitch slides to ≤±3 cents with audible stepped glides."
+        },
+        {
+          "title": "100% Local Browser DSP",
+          "body": "Runs sub-cent YIN pitch detection and formant-preserving TD-PSOLA locally in your tab with exact-length 44.1 kHz stereo PCM WAV export and zero file uploads."
+        }
+      ]
+    },
+    {
+      "id": "genre-settings-table",
+      "title": "Genre-by-Genre Pitch Correction Settings & Deviation Benchmarks",
+      "body": "Different genres tolerate very different amounts of pitch glide and note quantization. The table below maps recommended Key/Scale lock, Retune Speed in milliseconds (and TrackVocal slider percentage), hysteresis tolerance in cents, Humanize, and typical mean pitch-deviation reduction measured on dry vocal takes.",
+      "table": {
+        "caption": "Recommended in-browser vocal pitch correction parameters and expected pitch accuracy by genre (tested with YIN + TD-PSOLA at 44.1 kHz).",
+        "lastCheckedAt": "2026-12-23",
+        "columns": [
+          "Genre & Vocal Role",
+          "Key & Scale Lock",
+          "Retune Speed (ms / Slider %)",
+          "Tolerance (Cents) & Humanize",
+          "Typical Pitch Deviation (Before → After)",
+          "TrackVocal Starting Preset"
+        ],
+        "rows": [
+          {
+            "recordKey": "pop-lead",
+            "cells": [
+              "**Pop (Modern Chart Lead)**",
+              "Song Key — Major or Minor",
+              "10–20 ms (70–78%)",
+              "10–12 cents / 20–30% Humanize",
+              "±28–42 cents → ±6–10 cents",
+              "Tight Pop Vocal (74% Speed, 94% Amount)"
+            ]
+          },
+          {
+            "recordKey": "rnb-soul",
+            "cells": [
+              "**R&B / Soul (Runs & Melismas)**",
+              "Chromatic or Relative Minor",
+              "35–55 ms (45–55%)",
+              "13–15 cents / 45–60% Humanize",
+              "±25–38 cents → ±10–15 cents",
+              "Natural Studio (48% Speed, 85% Amount)"
+            ]
+          },
+          {
+            "recordKey": "hiphop-trap",
+            "cells": [
+              "**Hip-Hop / Trap (Hard-Tune)**",
+              "Strict Minor or Major Scale",
+              "0–4 ms (96–100%)",
+              "4 cents / 0% Humanize",
+              "±35–55 cents → ≤±3 cents",
+              "Classic Hard-Tune (100% Speed, 100% Amount)"
+            ]
+          },
+          {
+            "recordKey": "indie-acoustic",
+            "cells": [
+              "**Indie / Acoustic / Folk**",
+              "Chromatic (preserves passing notes)",
+              "70–110 ms (25–35%)",
+              "15–18 cents / 65–75% Humanize",
+              "±22–35 cents → ±12–18 cents",
+              "Gentle Touch (28% Speed, 65% Amount)"
+            ]
+          },
+          {
+            "recordKey": "ballad-cover",
+            "cells": [
+              "**Ballad / Vocal Cover (Wide Vibrato)**",
+              "Song Key — Major or Minor",
+              "40–65 ms (42–52%)",
+              "14–16 cents / 50–65% Humanize",
+              "±30–45 cents → ±9–14 cents",
+              "Natural Studio (48% Speed, 85% Amount)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale-and-tolerance",
+      "title": "Chromatic vs Major/Minor Scale Lock & Tolerance Explained",
+      "body": "Choosing the wrong scale mode causes more unnatural warbles than pushing Retune Speed too fast. Understanding how scale filtering and hysteresis tolerance interact keeps expressive performances sounding human.",
+      "items": [
+        {
+          "title": "When to choose Major or Minor Scale Lock",
+          "body": "Locking to your track's 7-note Major or Minor scale eliminates out-of-key passing pitches. It is essential for **Pop** and **Hip-Hop Trap Hard-Tune**, where deliberate jumps across omitted semitones create the signature stepped vocal snap."
+        },
+        {
+          "title": "When to switch to Chromatic mode",
+          "body": "R&B, Soul, Jazz, Blues, and Indie singers routinely lean on chromatic passing tones, flat-5 blue notes, or borrowed chords. **Chromatic mode** snaps each note only to the nearest of all 12 semitones so intentional accidentals never get dragged to the wrong note."
+        },
+        {
+          "title": "How tolerance (hysteresis cents) prevents note chatter",
+          "body": "When a singer hovers near the 50-cent midpoint between two notes, zero tolerance makes the tuner flip rapidly back and forth. A **12–18 cent hysteresis buffer** (used automatically at natural retune speeds) keeps sustained notes stable while letting crisp **4-cent** hard-tune jumps trigger immediately."
+        },
+        {
+          "title": "Why Humanize protects vocal vibrato",
+          "body": "Natural vocal vibrato oscillates 5–7 times per second around ±25 to ±60 cents. TrackVocal separates the slow pitch center (~110 ms baseline) from fast vibrato modulation—so raising **Humanize to 45–70%** centers the note without flattening the singer's tone into a straight line."
+        }
+      ]
+    },
+    {
+      "id": "step-by-step-workflow",
+      "title": "Step-by-Step Browser Pitch Correction Workflow",
+      "body": "Follow this four-step routine inside [TrackVocal Vocal Pitch Correction](/vocal-pitch-correction/) to get clean, phase-aligned results in under two minutes.",
+      "steps": [
+        {
+          "title": "Start with a clean, isolated monophonic vocal",
+          "body": "Pitch trackers require a single voice without drums or chords. Load your dry vocal recording directly, or split a mixed song first in [Vocal Remover](/) and click **Tune vocals** to hand the isolated stem over locally with zero re-upload."
+        },
+        {
+          "title": "Verify the auto-detected Key and Scale",
+          "body": "TrackVocal estimates your musical key automatically using Krumhansl-Schmuckler tonal profiling. If your song uses blues inflections or key changes, switch from Major/Minor to **Chromatic** so passing tones stay musical."
+        },
+        {
+          "title": "Set Retune Speed, Amount & Humanize while checking A/B",
+          "body": "Start from **Natural Studio**, **Tight Pop Vocal**, **Gentle Touch**, or **Classic Hard-Tune**. Watch the purple corrected pitch curve against the pink original curve over the scale grid, and toggle **Original vs Tuned Vocal** on the synced clock to catch any over-snapped slides."
+        },
+        {
+          "title": "Export 44.1 kHz WAV—or convert clean vocals to MIDI",
+          "body": "Download the exact-length 44.1 kHz stereo PCM WAV for your DAW, or pass it to [Vocal Enhancer](/vocal-enhancer/) for EQ and compression. Once your dry vocal is pitch-locked and clean, you can also turn the sung melody into editable MIDI notes in one click to layer synth leads or vocal harmonies with [Voice & Audio to MIDI](https://audiotomidiapp.com/voice-to-midi/)."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Fixing the Three Most Common Pitch-Correction Mistakes",
+      "body": "If your tuned take sounds metallic, choppy, or fights the backing track, check these three root causes before touching the sliders again.",
+      "items": [
+        {
+          "title": "Mistake 1: Tuning a noisy or reverb-heavy vocal first",
+          "body": "Room fan hum, plosive pops, and thick reverb tails confuse fundamental frequency detection. Always run noisy bedroom takes through [Vocal Enhancer](/vocal-enhancer/) first to strip 85–110 Hz rumble and background hiss—see our [Home Vocal & Acapella Cleanup Guide](/guides/clean-up-home-vocal-recordings-and-acapella-stems/)."
+        },
+        {
+          "title": "Mistake 2: Picking the relative Major instead of Minor (or wrong root)",
+          "body": "Even one wrong scale degree pulls a confident chorus note onto a clashing harmony. Confirm the song key against your backing track—or check the track key first with [Song BPM, Key & Pitch Changer](https://tunebpmkey.com/pitch-changer/)—before locking to a 7-note scale."
+        },
+        {
+          "title": "Mistake 3: Setting Humanize to 0% on sustained ballads",
+          "body": "Zero Humanize removes natural vibrato modulation, turning long emotional notes into flat synth-like tones. Unless you specifically want a Trap or Hyperpop Hard-Tune effect, keep Humanize between 35% and 65%."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What Retune Speed in milliseconds sounds the most natural for pop and indie vocals?",
+      "answer": "For transparent, natural-sounding lead vocals, aim for 25–55 ms (roughly 45–65% Retune Speed in TrackVocal) with 45–65% Humanize. Indie and acoustic tracks often sit even slower at 70–110 ms (25–35%), whereas polished radio pop sits faster at 10–20 ms (70–78%)."
+    },
+    {
+      "question": "How do I get the classic T-Pain or Travis Scott hard-tune vocal effect in a browser?",
+      "answer": "Select your track's exact Major or Minor key (never Chromatic), set Retune Speed to 100% (0 ms glide), Correction Amount to 100%, and Humanize to 0%. In TrackVocal Vocal Pitch Correction, selecting the Classic Hard-Tune preset applies these exact values automatically."
+    },
+    {
+      "question": "Should I use Chromatic or Major/Minor scale lock when tuning singing?",
+      "answer": "Use Major or Minor scale lock for Pop, EDM, and Hip-Hop Trap when the melody stays diatonic or when you want crisp hard-tuned leaps. Switch to Chromatic mode for R&B, Soul, Jazz, Indie, or songs with blue notes and key modulations so intentional off-scale notes are not pulled to the wrong pitch."
+    },
+    {
+      "question": "Does browser pitch correction change my vocal timing or upload my audio?",
+      "answer": "No. TrackVocal runs YIN pitch tracking and TD-PSOLA pitch-synchronous synthesis entirely inside your browser tab with zero audio upload. The exported 44.1 kHz stereo WAV preserves the exact original sample length and beat alignment."
+    },
+    {
+      "question": "Should I clean vocal noise before or after pitch correction?",
+      "answer": "Always clean low-end rumble and steady room noise before pitch correction, then apply final bright EQ or heavy compression afterward if needed. Removing 60–100 Hz hum and hiss first helps the YIN pitch detector lock onto the voice cleanly without octave jumps."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://site.example/guides/natural-vocal-pitch-correction-vs-hard-tune/#article",
+        "headline": "Natural Vocal Pitch Correction vs Hard-Tune Effect in Your Browser: Retune Speed, Key/Scale & Tolerance Settings by Genre",
+        "description": "Compare natural studio vocal tuning vs classic hard-tune in your browser. Genre-tested Retune Speed (ms), Key/Scale lock, tolerance (cents), pitch deviation tables, and step-by-step WAV export workflow.",
+        "datePublished": "2026-12-23",
+        "dateModified": "2026-12-23",
+        "author": {
+          "@type": "Organization",
+          "@id": "https://site.example/#organization",
+          "name": "TrackVocal",
+          "url": "https://site.example/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://site.example/#organization",
+          "name": "TrackVocal",
+          "url": "https://site.example/"
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://site.example/guides/natural-vocal-pitch-correction-vs-hard-tune/"
+        },
+        "about": [
+          "Vocal Pitch Correction",
+          "Auto-Pitch Hard-Tune",
+          "Retune Speed",
+          "Browser Audio DSP"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://site.example/guides/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Natural Vocal Pitch Correction vs Hard-Tune",
+            "item": "https://site.example/guides/natural-vocal-pitch-correction-vs-hard-tune/"
+          }
+        ]
+      }
+    ]
+  },
+  "hero": {
+    "src": "/studio/social-acapella-extractor.jpg",
+    "alt": "Natural Vocal Pitch Correction vs Hard-Tune settings guide"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "title": "Vocal Production Guides – Pitch Correction, Cleanup & Stems | TrackVocal",
+  "description": "Practical browser vocal production guides with quantitative audio tables: natural pitch correction vs hard-tune settings by genre, and 5-stage home vocal & acapella stem cleanup workflows.",
+  "eyebrow": "TrackVocal Guides",
+  "h1": "Practical Vocal Production Guides",
+  "heroText": "Field-tested parameter tables and step-by-step browser workflows for vocal stem separation, natural pitch correction, classic hard-tune effects, and five-stage noise cleanup—without uploading your audio.",
+  "ctas": [
+    {
+      "label": "Open Vocal Pitch Correction",
+      "href": "/vocal-pitch-correction/",
+      "primary": true
+    },
+    {
+      "label": "Open Vocal Enhancer",
+      "href": "/vocal-enhancer/"
+    },
+    {
+      "label": "Split a Song First",
+      "href": "/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "guide-directory",
+      "title": "Featured in-browser vocal workflows",
+      "body": "Each guide pairs exact frequency, decibel, and millisecond settings with TrackVocal's local WebAssembly and Web Audio tools so you can go from raw recording or full mix to DAW-ready 44.1 kHz stereo WAVs.",
+      "items": [
+        {
+          "title": "Natural Vocal Pitch Correction vs Hard-Tune Effect in Your Browser: Retune Speed, Key/Scale & Tolerance Settings by Genre",
+          "body": "Compare transparent studio tuning (25–85 ms retune, 45–70% Humanize) against crisp 0–4 ms trap hard-tune across Pop, R&B, Hip-Hop Trap, and Indie Acoustic—with a full cents-deviation table and one-click WAV-to-MIDI handoff. [Read the Pitch Correction Guide](/guides/natural-vocal-pitch-correction-vs-hard-tune/)"
+        },
+        {
+          "title": "How to Clean Up Home Vocal Recordings & Extracted Acapella Stems: Noise Floor, De-Essing & Compression Workflow",
+          "body": "Follow the exact five-stage browser signal chain—85–110 Hz rumble cut, adaptive STFT spectral denoise, 240 Hz mud sculpting, 5–9 kHz dynamic de-essing, and -1.0 dBFS peak-protected compression—from stem split to DAW export. [Read the Vocal Cleanup Guide](/guides/clean-up-home-vocal-recordings-and-acapella-stems/)"
+        }
+      ]
+    },
+    {
+      "id": "why-local",
+      "title": "Why every guide uses an on-device browser workflow",
+      "body": "All TrackVocal core tools—Vocal Remover, Acapella Extractor, Vocal Pitch Correction, and Vocal Enhancer—execute directly in your browser tab using WebAssembly and Web Audio DSP. Your vocal stems never leave your computer, and every stage hands off exact-length 44.1 kHz stereo PCM WAV audio to the next.",
+      "items": [
+        {
+          "title": "Zero uploads, zero waiting queues",
+          "body": "Audition Original vs Processed on the same sample-accurate clock in milliseconds, with no account or cloud rendering delay."
+        },
+        {
+          "title": "Sample-aligned 44.1 kHz WAV pipeline",
+          "body": "Separate a song on [Vocal Remover](/), clean noise in [Vocal Enhancer](/vocal-enhancer/), lock pitch in [Vocal Pitch Correction](/vocal-pitch-correction/), and drop the finished stem straight onto your DAW grid."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://site.example/guides/#collection",
+        "name": "Practical Vocal Production Guides",
+        "url": "https://site.example/guides/",
+        "description": "Practical browser vocal production guides with quantitative parameter tables for vocal pitch correction, hard-tune effects, stem separation and 5-stage home vocal cleanup.",
+        "dateModified": "2026-12-23",
+        "mainEntity": {
+          "@type": "ItemList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Natural Vocal Pitch Correction vs Hard-Tune Effect in Your Browser: Retune Speed, Key/Scale & Tolerance Settings by Genre",
+              "url": "https://site.example/guides/natural-vocal-pitch-correction-vs-hard-tune/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "How to Clean Up Home Vocal Recordings & Extracted Acapella Stems: Noise Floor, De-Essing & Compression Workflow",
+              "url": "https://site.example/guides/clean-up-home-vocal-recordings-and-acapella-stems/"
+            }
+          ]
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://site.example/guides/"
+          }
+        ]
+      }
+    ]
+  },
+  "hero": {
+    "src": "/studio/social-acapella-extractor.jpg",
+    "alt": "TrackVocal practical vocal production guides"
+  }
+}

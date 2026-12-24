@@ -1,0 +1,241 @@
+{
+  "title": "Clean Up Home Vocals & Acapella Stems: Noise, De-Ess & EQ | TrackVocal",
+  "description": "Clean bedroom vocal recordings and AI-extracted acapella stems in your browser using a 5-stage DSP chain: STFT spectral denoise, high-pass filter, 5–9 kHz de-essing, compression, and -1.0 dBFS peak protection.",
+  "eyebrow": "Vocal Cleanup & Stem Workflow Guide",
+  "h1": "How to Clean Up Home Vocal Recordings & Extracted Acapella Stems: Noise Floor, De-Essing & Compression Workflow",
+  "heroText": "Turn noisy bedroom vocal takes and AI-separated acapella stems into mix-ready 44.1 kHz WAV tracks in your browser. Follow our five-stage frequency and decibel reference table plus the complete Split → Enhance → Tune → DAW export loop.",
+  "ctas": [
+    {
+      "label": "Open Vocal Enhancer",
+      "href": "/vocal-enhancer/",
+      "primary": true
+    },
+    {
+      "label": "Split a Full Song First",
+      "href": "/"
+    },
+    {
+      "label": "Tune Cleaned Vocals",
+      "href": "/vocal-pitch-correction/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "quick-answer",
+      "title": "Quick Answer: The 5-Stage Browser Vocal Cleanup Order",
+      "body": "To clean a home vocal recording or extracted acapella stem without hollow artifacts, process in a strict **five-stage order**: (1) apply an **85–110 Hz 4th-order high-pass filter** to strip rumble and plosives, (2) run **adaptive STFT spectral noise reduction** (-8 to -24 dB floor drop) before any compression, (3) cut boxy **240 Hz mud** while lifting **3.2 kHz presence**, (4) tame piercing **5–9 kHz sibilance** dynamically with a split-band de-esser, and (5) level dynamics with **soft-knee compression** plus a **-1.0 to -0.8 dBFS peak limiter** inside [TrackVocal Vocal Enhancer](/vocal-enhancer/).",
+      "items": [
+        {
+          "title": "Target Noise Floor",
+          "body": "Drop raw room noise from -36 to -45 dBFS down below -55 to -65 dBFS using STFT Wiener suppression plus gentle pause expansion."
+        },
+        {
+          "title": "Safe DAW Export Ceiling",
+          "body": "Active vocal RMS balanced around -16.5 dBFS with true-peak soft limiting at -1.0 to -0.8 dBFS so exports never clip on DAW import."
+        },
+        {
+          "title": "End-to-End Local Loop",
+          "body": "Separate stems on Vocal Remover → clean in Vocal Enhancer → lock pitch in Vocal Pitch Correction → export aligned 44.1 kHz WAV."
+        }
+      ]
+    },
+    {
+      "id": "five-stage-chain-table",
+      "title": "Five-Stage Vocal Cleanup Chain: Frequency & dB Reference Table",
+      "body": "Order matters in vocal DSP. Compressing before denoising amplifies fan hiss between words, and boosting high-end air before de-essing turns soft S-sounds harsh. Use these tested frequency and decibel targets for bedroom condenser/USB mics and HTDemucs-extracted acapellas.",
+      "table": {
+        "caption": "Five-stage browser vocal processing chain parameters (frequency bands, thresholds, and attenuation/gain targets at 44.1 kHz).",
+        "lastCheckedAt": "2026-12-23",
+        "columns": [
+          "Processing Stage",
+          "Target Frequency Band",
+          "Recommended Threshold / Control",
+          "Gain / Attenuation Target",
+          "Artifact or Problem Solved"
+        ],
+        "rows": [
+          {
+            "recordKey": "stage-1-hpf",
+            "cells": [
+              "**1. High-Pass Rumble Filter** (4th-Order Butterworth)",
+              "85–110 Hz cutoff (24 dB/oct)",
+              "Rumble Filter ON (85 Hz male / 100–110 Hz female & speech)",
+              "-24 dB/oct attenuation below cutoff",
+              "Plosive P/B pops, desk bumps, 50/60 Hz AC hum, low-end kick bleed"
+            ]
+          },
+          {
+            "recordKey": "stage-2-stft",
+            "cells": [
+              "**2. STFT Spectral Noise Reduction** + Pause Expander",
+              "Broadband 80 Hz – 16 kHz (quietest 16% noise profile)",
+              "38–60% for singing / 75–88% for noisy bedroom fans",
+              "-8 to -24 dB noise floor drop (up to -12 dB in pauses)",
+              "Laptop fan whine, AC air noise, preamp hiss, faint stem bleed"
+            ]
+          },
+          {
+            "recordKey": "stage-3-eq",
+            "cells": [
+              "**3. Vocal Sculpting EQ** (Mud, Warmth & Air)",
+              "175 Hz warmth · 240 Hz mud · 3.2 kHz presence · 10.5 kHz air",
+              "Clarity 55–74%, Warmth 48–72%",
+              "-2 to -4 dB @ 240 Hz; +1.5 to +3.5 dB @ 3.2 kHz & 10.5 kHz",
+              "Boxy closet acoustics, muffled USB mics, dull extracted acapellas"
+            ]
+          },
+          {
+            "recordKey": "stage-4-deess",
+            "cells": [
+              "**4. Split-Band Dynamic De-Esser**",
+              "5.0–9.0 kHz (detector centered ~7.2 kHz, Q 1.35)",
+              "De-Ess 40–65% (2 ms attack / 45 ms release)",
+              "-3 to -8 dB dynamic reduction on sibilant spikes only",
+              "Piercing S, Sh, T, and Ch bursts exaggerated by close mics or AI splits"
+            ]
+          },
+          {
+            "recordKey": "stage-5-comp-limit",
+            "cells": [
+              "**5. Soft-Knee Compression & Peak Limiter**",
+              "Full-band vocal envelope + output peak ceiling",
+              "Threshold -18 to -26 dB, Ratio 2.2:1–4.0:1, 6 dB knee",
+              "3–6 dB GR, active RMS ~-16.5 dBFS, ceiling -1.0 to -0.8 dBFS",
+              "Buried quiet phrases, sudden chorus spikes, digital 0 dBFS clipping"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "closed-loop-workflow",
+      "title": "Complete Browser Workflow: Mix Separation → Cleanup → Pitch Correction → DAW WAV",
+      "body": "Whether you are remixing an existing song or polishing a bedroom demo, you can complete the entire vocal prep pipeline locally without switching software or uploading private files.",
+      "steps": [
+        {
+          "title": "Separate dry vocals from a full mix (when starting from a song)",
+          "body": "Load your MP3, WAV, FLAC, or M4A track into [TrackVocal Vocal Remover](/) (or [Acapella Extractor](/acapella-extractor/)). On-device HTDemucs isolates the singing and produces sample-aligned 44.1 kHz stereo Vocals and Instrumental stems."
+        },
+        {
+          "title": "Clean noise floor, tame sibilance & balance loudness",
+          "body": "Click **Enhance vocals** right from the result mixer—or upload your bedroom mic take directly in [Vocal Enhancer](/vocal-enhancer/). Pick **Clean Studio Vocal** (singing), **Noise Cleanup** (heavy fan/hiss), or **Crisp Podcast Voice**, inspect the noise-floor spectrum, and verify transparency with synced **Bypass A/B**."
+        },
+        {
+          "title": "Lock pitch on the cleaned vocal stem",
+          "body": "Send the enhanced dry vocal straight into [Vocal Pitch Correction](/vocal-pitch-correction/). Because sub-100 Hz rumble and steady room hiss are already gone, YIN pitch tracking reads the fundamental cleanly without octave glitches—check our [Natural Pitch Correction vs Hard-Tune Guide](/guides/natural-vocal-pitch-correction-vs-hard-tune/) for genre settings."
+        },
+        {
+          "title": "Export clip-safe 44.1 kHz stereo WAV into your DAW",
+          "body": "Download the finished 16-bit 44.1 kHz PCM WAV (protected below -0.8 dBFS to -1.0 dBFS peak ceiling) and drag it straight onto your timeline in Ableton Live, Logic Pro, FL Studio, Pro Tools, or Reaper aligned sample-for-sample with your instrumental."
+        }
+      ]
+    },
+    {
+      "id": "source-specific-tips",
+      "title": "Home Recordings vs AI-Extracted Acapella Stems: Key Differences",
+      "body": "Bedroom microphone recordings and HTDemucs-separated acapellas fail in different frequency bands. Adjusting your starting controls prevents over-processing.",
+      "items": [
+        {
+          "title": "Bedroom & closet microphone recordings",
+          "body": "Home rooms suffer most from 60 Hz hum, 200–300 Hz boxy reflections, and laptop fan broadband hiss. Keep **Rumble Filter ON**, set **Noise Reduction to 55–75%**, and use **Clean Studio Vocal** or **Warm Singing** so quiet breaths stay natural."
+        },
+        {
+          "title": "Extracted acapella stems from full mixes",
+          "body": "AI-separated stems are usually already compressed from the master mix, but can carry faint hi-hat sizzle (6–10 kHz) or cymbal shimmer in gaps. Keep **Compression moderate (25–45%)**, raise **De-Esser to 50–65%**, and use **Noise Reduction at 40–65%** to tighten pauses without thinning the voice."
+        },
+        {
+          "title": "Avoid over-denoising airy falsetto or whisper takes",
+          "body": "Pushing spectral noise reduction past 85% on very breathy vocals can introduce watery modulation above 4 kHz. Always flip the **Bypass (Original)** switch during soft phrases and dial Noise Reduction back by 10–15% if consonants lose sparkle."
+        },
+        {
+          "title": "Why -1.0 dBFS peak protection matters before DAW mixing",
+          "body": "Inter-sample peaks from lossy decoders or aggressive EQ boosts can clip past 0 dBFS. Keeping output peaks capped at -1.0 to -0.8 dBFS preserves headroom for reverb sends, vocal doubles, and mastering limiters in your DAW."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I denoise a home vocal recording before or after compression?",
+      "answer": "Always run high-pass filtering and STFT spectral noise reduction before compression. Compressing a noisy vocal first raises quiet background fan noise and room hiss by 6–10 dB whenever the singer pauses between lines."
+    },
+    {
+      "question": "What high-pass filter frequency is safest for singing vocals?",
+      "answer": "Set the high-pass filter between 85 Hz and 110 Hz with a steep 24 dB/oct slope. Use ~85 Hz for deeper male baritone vocals and 100–110 Hz for tenor, alto, soprano, or spoken podcast recordings to strip plosives and 60 Hz electrical hum without losing chest warmth."
+    },
+    {
+      "question": "What frequency range does vocal de-essing target?",
+      "answer": "Harsh vocal sibilance (S, Sh, T, and Z sounds) concentrates between 5 kHz and 9 kHz, typically peaking around 6.5–7.5 kHz. A split-band dynamic de-esser attenuates only that band by 3–8 dB during sibilant spikes while leaving vowels and vocal air untouched."
+    },
+    {
+      "question": "Should I enhance an extracted acapella stem before or after pitch correction?",
+      "answer": "Clean heavy rumble, background hum, and loud noise first in Vocal Enhancer so pitch detection tracks the voice cleanly. If you only need subtle polish on an already dry stem, you can tune pitch first and run final EQ, de-essing, and compression in Vocal Enhancer afterward."
+    },
+    {
+      "question": "Does TrackVocal upload my recordings or reduce WAV audio quality?",
+      "answer": "No. Vocal Remover, Vocal Enhancer, and Vocal Pitch Correction all run 100% locally in your browser with zero file uploads, exporting exact-length 44.1 kHz 16-bit stereo PCM WAV files ready for any DAW."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://site.example/guides/clean-up-home-vocal-recordings-and-acapella-stems/#article",
+        "headline": "How to Clean Up Home Vocal Recordings & Extracted Acapella Stems: Noise Floor, De-Essing & Compression Workflow",
+        "description": "Clean bedroom vocal recordings and AI-extracted acapella stems in your browser using a 5-stage DSP chain: STFT spectral denoise, high-pass filter, 5–9 kHz de-essing, compression, and -1.0 dBFS peak protection.",
+        "datePublished": "2026-12-23",
+        "dateModified": "2026-12-23",
+        "author": {
+          "@type": "Organization",
+          "@id": "https://site.example/#organization",
+          "name": "TrackVocal",
+          "url": "https://site.example/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://site.example/#organization",
+          "name": "TrackVocal",
+          "url": "https://site.example/"
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://site.example/guides/clean-up-home-vocal-recordings-and-acapella-stems/"
+        },
+        "about": [
+          "Vocal Noise Reduction",
+          "Acapella Stem Cleanup",
+          "Dynamic De-Essing",
+          "Vocal Compression"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://site.example/guides/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Clean Up Home Vocals & Acapella Stems",
+            "item": "https://site.example/guides/clean-up-home-vocal-recordings-and-acapella-stems/"
+          }
+        ]
+      }
+    ]
+  },
+  "hero": {
+    "src": "/studio/social-acapella-extractor.jpg",
+    "alt": "How to clean up home vocal recordings and extracted acapella stems"
+  }
+}

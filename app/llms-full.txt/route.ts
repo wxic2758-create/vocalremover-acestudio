@@ -23,6 +23,14 @@ export async function GET(): Promise<Response> {
       for (const item of section.items ?? []) lines.push(`- ${inline(item.title)}${inline(item.body) ? `: ${inline(item.body)}` : ""}`);
       for (const step of section.steps ?? []) lines.push(`- ${inline(step.title)}${inline(step.body) ? `: ${inline(step.body)}` : ""}`);
       if ((section.items ?? []).length || (section.steps ?? []).length) lines.push("");
+      if (section.table?.columns?.length && section.table?.rows?.length) {
+        lines.push(`| ${section.table.columns.map(inline).join(" | ")} |`);
+        lines.push(`| ${section.table.columns.map(() => "---").join(" | ")} |`);
+        for (const row of section.table.rows) {
+          lines.push(`| ${row.cells.map(inline).join(" | ")} |`);
+        }
+        lines.push("");
+      }
     }
     if ((content.faq ?? []).length) {
       lines.push(siteConfig.language?.toLowerCase().startsWith("zh") ? "## 常见问题" : "## FAQ", "");

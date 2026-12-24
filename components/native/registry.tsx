@@ -33,6 +33,7 @@ export type NativeRouteProps = {
 import LegalPage from './LegalPage';
 import ContactPage from './ContactPage';
 import { VocalArticle, VocalHome } from './VocalPages';
+import { VocalGuideArticle, VocalGuideHub } from './GuidePages';
 
 function RefundRedirect() {
   return <main><meta httpEquiv="refresh" content="0;url=/terms/#refund" /><a href="/terms/#refund">Refund Policy</a></main>;
@@ -46,6 +47,9 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   '/pass-the-mic/': VocalHome,
   '/vocal-pitch-correction/': VocalHome,
   '/vocal-enhancer/': VocalHome,
+  '/guides/': VocalGuideHub,
+  '/guides/natural-vocal-pitch-correction-vs-hard-tune/': VocalGuideArticle,
+  '/guides/clean-up-home-vocal-recordings-and-acapella-stems/': VocalGuideArticle,
   '/pricing/': VocalArticle,
   '/about/': VocalArticle,
   '/contact/': ContactPage,

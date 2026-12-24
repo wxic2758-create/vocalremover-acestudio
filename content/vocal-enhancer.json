@@ -40,7 +40,7 @@
         },
         {
           "title": "Smooth vocal compression & peak limiting",
-          "body": "Soft-knee dynamic leveling keeps quiet syllables intelligible while a -0.8 dBFS limiter prevents clipping. Pair it with [Vocal Remover](/) or [Vocal Pitch Correction](/vocal-pitch-correction/) in one local workflow."
+          "body": "Soft-knee dynamic leveling keeps quiet syllables intelligible while a -0.8 dBFS limiter prevents clipping. Pair it with [Vocal Remover](/) or [Vocal Pitch Correction](/vocal-pitch-correction/) in one local workflow, or follow our [Home Vocal & Acapella Cleanup Guide](/guides/clean-up-home-vocal-recordings-and-acapella-stems/) for exact frequency and dB settings."
         }
       ]
     },
