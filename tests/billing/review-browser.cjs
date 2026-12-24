@@ -33,11 +33,11 @@ const root="docs/waffo-69/test-ready";
           }
           if(path==="privacy")assert.ok(/on your device/.test(body));
           if(path==="pricing"){
-            for(const phrase of ["$4.99","$9.99","7 days","30 high-quality","80 high-quality","No renewal","Not on sale"])
+            for(const phrase of ["$4.99","$8.33","$99.90","7 days","30 high-quality","80 high-quality","No renewal","Not on sale"])
               assert.ok(body.includes(phrase),phrase);
-            await p.getByRole("button",{name:/^Yearly/}).click();
-            await p.getByText(/\$99\.90/).first().waitFor();
-            assert.ok((await p.locator("body").innerText()).includes("every year until canceled"));
+            await p.getByRole("button",{name:"Monthly",exact:true}).click();
+            await p.getByText(/\$9\.99/).first().waitFor();
+            assert.ok((await p.locator("body").innerText()).includes("Billed monthly"));
             assert.equal(await p.locator('form[action*="checkout"]').count(),0);
           }
           assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth===document.documentElement.clientWidth));

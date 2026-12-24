@@ -190,6 +190,7 @@ export default {
     const html = headers.get("Content-Type").toLowerCase().startsWith("text/html");
     const api = url.pathname === "/api" || url.pathname.startsWith("/api/");
     const errorReturn = url.searchParams.has("authError") ||
+      url.searchParams.has("autocheckout") ||
       ((url.pathname === "/pricing" || url.pathname === "/pricing/") && url.searchParams.has("checkout"));
     if (errorReturn) headers.set("Cache-Control", "private, no-store");
     if (preview || env.SHIPSITE_ENVIRONMENT === "billing-test" || api || errorReturn ||

@@ -2,6 +2,14 @@ import {test} from "node:test";
 import assert from "node:assert/strict";
 import {change,holdMs} from "../lib/plans/daily.ts";
 import {catalog as c,minutesFor,usd,saving} from "../lib/plans/catalog.mjs";
+import {
+  buildGoogleCheckoutStartHref,
+  canAutoCheckout,
+  parseAutoCheckoutSku,
+  stripAutoCheckoutParam,
+  yearlyDiscountPercent,
+  yearlyMonthlyCents,
+} from "../lib/plans/autocheckout.ts";
 import {Queue} from "../lib/plans/queue.ts";
 import {planRequired} from "../lib/plans/quality.ts";
 test("checkout gates full-song HQ independently of the Standard daily cap",()=>{
@@ -60,4 +68,43 @@ test("queue serializes, handles partial failure, skips canceled entries, bounds 
   },(i,state)=>log.push(i+" "+state));
   assert.deepEqual(log.slice(-4),["0 running","0 cancelled","2 running","2 ready"]);
   await assert.rejects(()=>q.run([0,1,2,3],()=>{},()=>{}));
+});
+test("autocheckout SKU parsing, URL cleanup, Google start links and eligibility guards",()=>{
+  assert.equal(parseAutoCheckoutSku("?autocheckout=pass"),"pass");
+  assert.equal(parseAutoCheckoutSku("?foo=1&autocheckout=monthly"),"monthly");
+  assert.equal(parseAutoCheckoutSku("?autocheckout=yearly"),"yearly");
+  for(const bad of ["","?autocheckout=","?autocheckout=free","?autocheckout=YEARLY","?autocheckout=../pass"])
+    assert.equal(parseAutoCheckoutSku(bad),null);
+
+  assert.deepEqual(stripAutoCheckoutParam("https://trackvocal.com/pricing/?autocheckout=yearly#plans"),{
+    nextUrl:"/pricing/#plans",changed:true,sku:"yearly",
+  });
+  assert.deepEqual(stripAutoCheckoutParam("https://trackvocal.com/pricing/?utm_source=google&autocheckout=pass"),{
+    nextUrl:"/pricing/?utm_source=google",changed:true,sku:"pass",
+  });
+  assert.deepEqual(stripAutoCheckoutParam("https://trackvocal.com/pricing/?autocheckout=invalid"),{
+    nextUrl:"/pricing/",changed:true,sku:null,
+  });
+  assert.deepEqual(stripAutoCheckoutParam("https://trackvocal.com/pricing/"),{
+    nextUrl:"/pricing/",changed:false,sku:null,
+  });
+
+  assert.equal(buildGoogleCheckoutStartHref("yearly"),"/api/auth/google/start?returnTo=%2Fpricing%2F%3Fautocheckout%3Dyearly");
+  assert.equal(buildGoogleCheckoutStartHref("pass"),"/api/auth/google/start?returnTo=%2Fpricing%2F%3Fautocheckout%3Dpass");
+  assert.equal(buildGoogleCheckoutStartHref("monthly","https://evil.example/steal"),"/api/auth/google/start?returnTo=%2Fpricing%2F%3Fautocheckout%3Dmonthly");
+  assert.equal(buildGoogleCheckoutStartHref("monthly","//evil.example/steal"),"/api/auth/google/start?returnTo=%2Fpricing%2F%3Fautocheckout%3Dmonthly");
+  assert.equal(buildGoogleCheckoutStartHref("yearly","/pricing/?authError=cancelled&checkout=return"),"/api/auth/google/start?returnTo=%2Fpricing%2F%3Fautocheckout%3Dyearly");
+
+  const base={signedIn:true,checkout:true,grant:null,blocked:false};
+  assert.equal(canAutoCheckout(base,"yearly"),true);
+  assert.equal(canAutoCheckout({...base,pending:"yearly"},"yearly"),true);
+  assert.equal(canAutoCheckout({...base,pending:"pass"},"yearly"),false);
+  assert.equal(canAutoCheckout({...base,signedIn:false},"yearly"),false);
+  assert.equal(canAutoCheckout({...base,checkout:false},"yearly"),false);
+  assert.equal(canAutoCheckout({...base,blocked:true},"yearly"),false);
+  assert.equal(canAutoCheckout({...base,grant:{sku:"yearly",renews:true,ends:1,bucket:1,reset:1,remaining:80,cap:80}},"yearly"),false);
+  assert.equal(canAutoCheckout(base,null),false);
+
+  assert.equal(usd(yearlyMonthlyCents(c.yearly)),"$8.33");
+  assert.equal(yearlyDiscountPercent(c.monthly,c.yearly),17);
 });

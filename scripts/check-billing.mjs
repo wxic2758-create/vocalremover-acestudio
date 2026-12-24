@@ -24,8 +24,10 @@ function offline() {
   }
   if(weights!==6||wasm!==2)throw Error("Incomplete studio");
   const pricing=readFileSync("dist/pricing/index.html","utf8");
-  if(!pricing.includes("$4.99")||!pricing.includes("$9.99")||!pricing.includes("Checking availability")||
-    pricing.includes('action="/api/billing/checkout"'))throw Error("Unexpected static pricing");
+  if(!pricing.includes("$4.99")||!pricing.includes("$8.33")||!pricing.includes("$99.90")||
+    !pricing.includes("Get Pro")||!pricing.includes("Get 7-Day Pass")||
+    pricing.includes("Checking available plans")||pricing.includes("Checking availability")||
+    pricing.includes("Sign in to buy")||pricing.includes('action="/api/billing/checkout"'))throw Error("Unexpected static pricing");
   return {
     mode:"offline", assets:files.length, packageSha256:digest.digest("hex"), weights, wasm,
     closedByDefault:config({})===null, noLabOrKeysInAssets:true,

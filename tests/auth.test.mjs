@@ -69,7 +69,7 @@ test("no Google login, callback or account query on any billing test host", asyn
 
 test("OAuth uses a one-time state cookie, PKCE, verified ID token and revocable session", async () => {
   const bindings = env();
-  const start = await auth(request("/api/auth/google/start?returnTo=%2Fpricing%2F"), bindings);
+  const start = await auth(request("/api/auth/google/start?returnTo=%2Fpricing%2F%3Fautocheckout%3Dyearly"), bindings);
   assert.equal(start.status, 302);
   const google = new URL(start.headers.get("Location"));
   assert.equal(google.origin, "https://accounts.google.com");
@@ -98,7 +98,7 @@ test("OAuth uses a one-time state cookie, PKCE, verified ID token and revocable 
   assert.match(wrong.headers.get("Location"), /authError=invalid_response/);
   assert.equal(tokenRequests, 0);
   const callback = await auth(request(callbackPath, { headers: { Cookie: flowCookie } }), bindings, fetcher);
-  assert.equal(callback.headers.get("Location"), `${origin}/pricing/`);
+  assert.equal(callback.headers.get("Location"), `${origin}/pricing/?autocheckout=yearly`);
   assert.equal(tokenRequests, 1);
   const sessionCookie = cookiePair(setCookies(callback).find((line) => line.startsWith("__Host-tv_session=")));
   assert.match(sessionCookie, /^__Host-tv_session=/);

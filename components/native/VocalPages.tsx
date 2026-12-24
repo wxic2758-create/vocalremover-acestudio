@@ -147,6 +147,10 @@ function SectionTable({ table }: { table: NonNullable<PageSection["table"]> }) {
 
 function ArticleSections({ content, config, pathname }: { content: PageContent; config: SiteConfig; pathname: string }) {
   const t = uiStringsFor(config.language);
+  const pricingLimits = pathname === "/pricing" ? content.sections.find((s) => s.id === "limits") : null;
+  const faqEntries = pricingLimits
+    ? [...(content.faq ?? []), { question: pricingLimits.title, answer: pricingLimits.body }]
+    : content.faq;
   return (
     <div className="vocal-editorial">
       {content.sections.map((section) => {
@@ -170,7 +174,8 @@ function ArticleSections({ content, config, pathname }: { content: PageContent; 
         }
         const art = section.image ?? plannedImage(config, pathname, section.id);
         if (pathname === "/pricing" && section.id === "plans") return <Container key="plans"><Plans /></Container>;
-        const faq = section.id === "faq" && content.faq?.length ? content.faq : null;
+        if (pathname === "/pricing" && section.id === "limits") return null;
+        const faq = section.id === "faq" && faqEntries?.length ? faqEntries : null;
         return (
           <Section key={section.id} id={section.id} title={section.title} lead={<InlineCopy text={section.body} />}
             aside={art ? <PageArt image={art} /> : undefined}>
@@ -183,8 +188,8 @@ function ArticleSections({ content, config, pathname }: { content: PageContent; 
           </Section>
         );
       })}
-      {content.faq?.length && !content.sections.some((section) => section.id === "faq") ? (
-        <Section id="faq" title={t.faqHeading}><Faq entries={content.faq} /></Section>
+      {faqEntries?.length && !content.sections.some((section) => section.id === "faq") ? (
+        <Section id="faq" title={t.faqHeading}><Faq entries={faqEntries} /></Section>
       ) : null}
     </div>
   );

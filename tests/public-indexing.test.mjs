@@ -45,6 +45,7 @@ test("auth endpoints and error return URLs remain excluded and uncached", async 
     ["/api/auth/config", 200],
     ["/?authError=cancelled", 200],
     ["/pricing/?checkout=unavailable", 200],
+    ["/pricing/?autocheckout=yearly", 200],
   ]) {
     const response = await request(path);
     assert.equal(response.status, status, path);

@@ -1,35 +1,155 @@
-.plan-heading{padding-block:clamp(32px,4vw,60px) 4px}
-.vocal-site .plan-heading h1{font-size:clamp(38px,4.6vw,64px);margin:0;letter-spacing:-.055em}
-.plan-heading p{margin:12px 0 0;font-size:clamp(16px,1.6vw,20px);color:var(--muted)}
-.tv-plans{padding:20px 0 0}
-.billing-status{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;border:1px solid #d8cfff;background:#f3f0ff;border-radius:18px;padding:16px 20px;margin-bottom:20px}
-.billing-status p{font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+/* Pricing hero & high-conversion 3-card layout */
+.plan-heading{padding-block:clamp(24px,3vw,42px) 6px}
+.vocal-site .plan-heading h1{font-size:clamp(34px,4.1vw,54px);margin:0;letter-spacing:-.055em;line-height:1.05}
+.plan-heading p{margin:8px 0 0;font-size:clamp(15px,1.4vw,18px);color:var(--muted);max-width:60ch;line-height:1.45}
+
+.tv-plans{padding:14px 0 0}
+.billing-status{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;border:1px solid #d8cfff;background:#f3f0ff;border-radius:16px;padding:14px 18px;margin-bottom:18px}
+.billing-status p{font-size:14.5px;line-height:1.45;overflow-wrap:anywhere;color:var(--text)}
 .billing-status>div{flex:1 1 320px}
-.tv-plans .plan-foot a{text-decoration:underline}
-.vocal-plan form button{width:100%}
-.plan-bar,.plan-bar p,.plan-toggle,.tv-plans h2,.plan-grid li,.plan-later{display:flex;align-items:center}
-.plan-bar{gap:16px;justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}
-.plan-bar p{font-size:14px;gap:9px;flex:1 1 320px;max-width:66ch;color:var(--muted)}
-.plan-toggle{border-radius:32px;background:#eae8e2;padding:4px;gap:2px}
-.plan-toggle button{font-size:14px;font-weight:700;min-height:42px;border-radius:28px;padding:6px 14px}
-.plan-toggle button[aria-pressed=true]{background:var(--text);color:white}
-.plan-toggle span{padding:3px 7px;background:var(--lime);color:var(--text);font-size:12px;border-radius:24px;margin-left:3px}
-.plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.5vw,24px)}
-.tv-plans .vocal-plan{display:flex;flex-direction:column;padding:clamp(19px,2.1vw,32px)}
-.tv-plans .vocal-plan:nth-child(2){background:#eeeafd;border-color:#d8cfff}
-.tv-plans h2{font-size:clamp(22px,2.1vw,29px);gap:10px;margin-bottom:9px}
+.billing-status-redirect{border-color:var(--accent);background:#efebff}
+
+.plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);align-items:stretch}
+.plan-grid-modal{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+
+.tv-plans .vocal-plan{
+  display:flex;flex-direction:column;
+  padding:clamp(20px,2vw,28px);
+  border-radius:22px;
+  background:#fff;
+  border:1px solid var(--line);
+  box-shadow:0 2px 10px #1e183006;
+}
+.tv-plans .vocal-plan-pro{
+  background:linear-gradient(180deg,#f5f2ff 0%,#ffffff 46%);
+  border:2px solid var(--accent);
+  box-shadow:0 14px 36px #5736ee18,0 2px 8px #5736ee10;
+}
+
+.plan-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px;margin-bottom:12px}
+.plan-kicker{font-size:12px;font-weight:750;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.plan-badge{
+  display:inline-flex;align-items:center;
+  padding:5px 10px;border-radius:99px;
+  background:var(--accent);color:#fff;
+  font-size:11.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;
+  white-space:nowrap;
+}
+
+/* Compact zero-jank billing toggle inside Pro card header */
+.plan-toggle{
+  display:inline-flex;align-items:center;
+  border-radius:99px;background:#e6e2f8;padding:3px;gap:2px;flex:none;
+}
+.plan-toggle button{
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  font-size:12.5px;font-weight:750;line-height:1;
+  min-height:30px;border-radius:99px;padding:4px 10px;
+  color:#3c3852;white-space:nowrap;
+}
+.plan-toggle button[aria-pressed=true]{background:var(--text);color:#fff}
+.plan-toggle span{
+  padding:2px 6px;background:var(--lime);color:var(--text);
+  font-size:11px;font-weight:800;border-radius:99px;line-height:1.1;
+}
+
+.tv-plans h2{display:flex;align-items:center;font-size:clamp(22px,1.9vw,27px);gap:9px;margin:0}
 .tv-plans .tv-icon{color:var(--accent)}
-.tv-plans .cta .tv-icon{color:white}
-.vocal-plan p,.plan-foot{color:var(--muted);font-size:15px}
-.plan-price{margin:22px 0 18px;font-weight:600}
-.plan-price strong{font-size:clamp(36px,3.2vw,50px);letter-spacing:-.055em;line-height:1.1}
-.tv-plans ul{display:grid;gap:10px;margin:0 0 20px}
-.tv-plans li{line-height:1.32;gap:9px;font-size:15px;font-weight:600;align-items:baseline}
-.plan-grid li svg{align-self:flex-start;margin-top:2px}
-.tv-plans .plan-detail{font-size:14px;border-top:1px solid #19162920;padding:16px 0 22px;flex:1}
-.plan-later{min-height:46px;font-size:14px;color:var(--muted)}
-.plan-foot{max-width:101ch;margin-top:22px}
-@media(max-width:880px){.plan-grid{grid-template-columns:1fr}.plan-bar{justify-content:flex-start}.plan-toggle button{padding-inline:10px}.plan-toggle{flex-wrap:wrap}.plan-later{min-height:22px}.plan-price{margin-block:16px}}
+.tv-plans .cta .tv-icon{color:#fff}
+.tv-plans .plan-free-cta .tv-icon{color:var(--text)}
+
+.plan-intro{color:var(--muted);font-size:14.5px;line-height:1.4;margin-top:6px}
+.plan-price{
+  display:flex;align-items:baseline;gap:6px;
+  margin:16px 0 4px;
+  font-weight:650;font-variant-numeric:tabular-nums;
+}
+.plan-price strong{font-size:clamp(36px,3vw,46px);letter-spacing:-.055em;line-height:1.05;color:var(--text)}
+.plan-unit{font-size:15px;font-weight:650;color:var(--muted)}
+
+/* Fixed two-line vertical slot prevents any height shift when switching Monthly <-> Yearly */
+.plan-billing-note{
+  color:var(--muted);font-size:13px;line-height:1.4;
+  min-height:37px;margin-bottom:16px;
+  font-variant-numeric:tabular-nums;
+}
+
+.tv-plans ul{display:grid;gap:9px;margin:0 0 20px;flex:1;align-content:start}
+.tv-plans li{display:flex;align-items:flex-start;gap:8px;line-height:1.35;font-size:14.5px;font-weight:600;color:var(--text)}
+.plan-grid li svg{flex:none;margin-top:2px}
+
+.plan-action-slot{margin-top:auto;display:flex;flex-direction:column;gap:7px}
+.vocal-plan form,.vocal-plan form button,.plan-action-slot .cta,.plan-action-slot .flat{width:100%}
+.vocal-site .plan-cta-primary{min-height:50px;font-size:15.5px;box-shadow:0 8px 20px #5736ee28}
+.vocal-site .plan-cta-secondary{min-height:50px;font-size:15.5px;background:var(--text);color:#fff}
+@media (hover:hover){
+  .vocal-site .plan-cta-secondary:enabled:hover,.vocal-site a.plan-cta-secondary:hover{background:#2d2b38;color:#fff}
+}
+.vocal-site .plan-free-cta{min-height:50px;font-size:15px;border-color:#c6c4cd;color:var(--text)}
+
+.plan-trust{font-size:12px;line-height:1.35;color:var(--muted);text-align:center}
+.plan-later{display:flex;align-items:center;justify-content:center;min-height:50px;font-size:14px;font-weight:700;color:var(--muted);border-radius:99px;background:#f2f1f7;padding:8px 14px;text-align:center}
+.plan-current{background:#eae4ff;color:var(--accent)}
+
+/* Collapsible billing & minute transparency details */
+.plan-notes{margin-top:18px;border:1px solid var(--line);border-radius:16px;background:#fff;padding:0 18px}
+.plan-notes summary{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  list-style:none;cursor:pointer;min-height:48px;padding:10px 0;
+  font-size:14.5px;font-weight:680;color:var(--text);
+}
+.plan-notes summary::-webkit-details-marker{display:none}
+.plan-notes[open] summary svg{transform:rotate(180deg)}
+.plan-notes-body{display:grid;gap:10px;padding:0 0 16px;border-top:1px solid var(--line);padding-top:12px}
+.plan-notes-body p{font-size:13.5px;line-height:1.55;color:var(--muted);max-width:96ch}
+.plan-notes-body a{color:#4523c1;text-decoration:underline}
+
+.plan-modal-foot{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:14px;font-size:13px;color:var(--muted);text-align:center}
+.plan-modal-foot .tv-icon{color:var(--accent)}
+
+/* Tablet breakpoint */
+@media(max-width:960px){
+  .plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tv-plans .vocal-plan-pro{order:-1}
+  .tv-plans .vocal-plan-pass{order:0}
+  .tv-plans .vocal-plan-free{order:1;grid-column:1/-1}
+}
+
+/* Mobile <= 768px: Pro first, tight hero so Pro price & Get Pro CTA fit cleanly above 712px fold */
+@media(max-width:768px){
+  .plan-heading{padding-block:12px 6px}
+  .vocal-site .plan-heading h1{font-size:28px;line-height:1.08}
+  .plan-heading p{margin-top:4px;font-size:13.5px;line-height:1.35}
+  .tv-plans{padding-top:6px}
+  .billing-status{padding:11px 14px;margin-bottom:12px;border-radius:14px}
+  .billing-status p{font-size:13.5px}
+
+  .plan-grid,.plan-grid-modal{grid-template-columns:minmax(0,1fr);gap:14px}
+  .tv-plans .vocal-plan-pro{order:-1}
+  .tv-plans .vocal-plan-pass{order:0}
+  .tv-plans .vocal-plan-free{order:1;grid-column:auto}
+
+  .tv-plans .vocal-plan{padding:16px 16px 15px;border-radius:18px}
+  .plan-card-top{min-height:34px;margin-bottom:8px}
+  .plan-badge{padding:4px 9px;font-size:11px}
+  .plan-toggle button{font-size:12px;min-height:28px;padding:3px 9px}
+  .plan-toggle span{font-size:10.5px;padding:2px 5px}
+
+  .tv-plans h2{font-size:22px;gap:7px}
+  .plan-intro{font-size:13.5px;margin-top:3px}
+  .plan-price{margin:10px 0 3px}
+  .plan-price strong{font-size:36px}
+  .plan-unit{font-size:14px}
+  .plan-billing-note{font-size:12.5px;line-height:1.35;min-height:34px;margin-bottom:10px}
+
+  .tv-plans ul{gap:6px;margin-bottom:14px}
+  .tv-plans li{font-size:13.5px;line-height:1.3}
+  .vocal-site .plan-cta-primary,.vocal-site .plan-cta-secondary,.vocal-site .plan-free-cta{min-height:46px;font-size:15px;padding:10px 16px}
+  .plan-trust{font-size:11.5px}
+  .plan-later{min-height:44px;font-size:13.5px}
+  .plan-notes{padding:0 14px;margin-top:14px}
+  .plan-notes summary{font-size:13.5px;min-height:44px}
+}
 
 /* Quiet metering and a native modal keep the live studio mounted. */
 .usage-line,.plan-back,.batch li{display:flex;align-items:center;justify-content:space-between;gap:6px 14px}
@@ -42,11 +162,20 @@
 .suggestion{border-radius:14px;background:#f2efff;padding:12px 16px}
 .suggestion small{white-space:nowrap}
 .suggestion a{color:#4828cf;font-weight:750;text-decoration:underline}
-.studio-prices{margin:auto;width:min(1190px,95vw);max-height:92dvh;padding:0 clamp(14px,3vw,34px) 28px;background:var(--surface);border:1px solid var(--line);border-radius:24px;color:var(--text);overscroll-behavior:contain}
-.studio-prices::backdrop{background:#19172d80}
+
+.studio-prices{
+  margin:auto;width:min(840px,95vw);max-height:92dvh;
+  padding:0 clamp(14px,2.5vw,28px) 22px;
+  background:var(--surface);border:1px solid var(--line);border-radius:24px;
+  color:var(--text);overscroll-behavior:contain;
+}
+.studio-prices::backdrop{background:#19172d80;backdrop-filter:blur(4px)}
 body:has(.studio-prices[open]){overflow:hidden}
-.plan-back{position:sticky;top:0;background:var(--surface);z-index:1;border-bottom:1px solid var(--line);padding-block:16px}
-.plan-back h2{font-size:26px}
+.plan-back{position:sticky;top:0;background:var(--surface);z-index:2;border-bottom:1px solid var(--line);padding-block:14px;gap:12px}
+.plan-back h2{font-size:clamp(20px,2.2vw,24px);margin:0}
+.plan-back-sub{font-size:13.5px;color:var(--muted);margin-top:2px}
+.tv-plans-modal{padding-top:14px}
+
 .batch ol{list-style:none;margin-bottom:18px}
 .batch li{padding:22px 0;border-bottom:1px solid var(--line);gap:14px;flex-wrap:wrap}
 .batch li>div{min-width:0}
@@ -57,15 +186,14 @@ body:has(.studio-prices[open]){overflow:hidden}
 .batch [data-state=failed] p,.batch [data-state=invalid] p{color:#951e07}
 .batch [data-state=ready] p{color:#326014}
 .batch select{border:1px solid #c6c4cd;border-radius:12px;min-height:44px;background:white;padding:6px 10px;max-width:100%}
+
 @media(max-width:760px){
- .hero-copy .usage-line{justify-content:center;max-width:40ch;margin-inline:auto}
- .usage-line{font-size:13px;line-height:1.45}
- .plan-bar{gap:12px}
- .studio-prices{max-width:96vw}
- .studio-prices .plan-grid{grid-template-columns:minmax(0,1fr)}
- .tv-plans .plan-toggle button{font-size:13px;padding-inline:8px}
- .tv-plans .plan-toggle span{font-size:11px;margin-left:1px;padding-inline:5px}
- .usage-estimate,.suggestion,.batch p{font-size:14px}
- .batch .actions{row-gap:10px}
- .batch .actions a.flat{padding-inline:12px}
+  .hero-copy .usage-line{justify-content:center;max-width:40ch;margin-inline:auto}
+  .usage-line{font-size:13px;line-height:1.45}
+  .studio-prices{max-width:96vw;border-radius:20px}
+  .plan-back{padding-block:12px}
+  .plan-back-sub{font-size:12.5px}
+  .usage-estimate,.suggestion,.batch p{font-size:14px}
+  .batch .actions{row-gap:10px}
+  .batch .actions a.flat{padding-inline:12px}
 }

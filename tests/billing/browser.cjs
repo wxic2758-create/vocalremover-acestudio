@@ -74,7 +74,7 @@ function sample(name="Private-demo.wav",seconds=2.4) {
       return data;
     };
     const link=stem=>page.getByRole("link",{name:"Download "+stem+" WAV",exact:true});
-    const lab=async()=>{await page.goto(host+"/lab/");await click(page,"Start a new local account");await seen(page,"Get the pass");};
+    const lab=async()=>{await page.goto(host+"/lab/");await click(page,"Start a new local account");await seen(page,"Get 7-Day Pass");};
     const pay=async label=>{
       await click(page,label);
       await seen(page,"Simulate payment");
@@ -92,7 +92,7 @@ function sample(name="Private-demo.wav",seconds=2.4) {
     await page.reload({waitUntil:"networkidle"});
     assert.equal(await page.getByText("Not on sale").count(),2);
     await page.getByRole("button",{name:/Yearly/}).click();
-    assert.match(await page.locator(".plan-price").last().innerText(),/99.90/);
+    assert.match(await page.locator(".plan-price").last().innerText(),/8\.33/);
     await page.goto(host+"/#tool");await seen(page,/3 of 3 standard/);
     await page.locator("#song-input").setInputFiles(sample());
     await page.getByText("High quality",{exact:true}).click();
@@ -134,7 +134,7 @@ function sample(name="Private-demo.wav",seconds=2.4) {
       record("Seeded three free uses. Real fourth Standard, dialog, section refinement and exact undo, HQ first five seconds and full 6.2 second WAVs.");
     }
     await lab();await shot(page,"checkout",".tv-plans");
-    await pay("Get the pass");await seen(page,/30 of 30/);await shot(page,"pass",".tv-plans");
+    await pay("Get 7-Day Pass");await seen(page,/30 of 30/);await shot(page,"pass",".tv-plans");
     await page.reload();await seen(page,/30 of 30/);
     record("Pass through local SDK checkout, pending return, delayed RSA callback and refresh.");
     if(!mobile){
@@ -157,14 +157,14 @@ function sample(name="Private-demo.wav",seconds=2.4) {
       record("Real WASM separation charged one minute, both WAVs and mix, then same WAV after signed refund.");
     }
     await lab();await page.getByRole("button",{name:/Yearly/}).click();
-    await pay("Subscribe yearly");await seen(page,/80 of 80/);
+    await pay("Get Pro");await seen(page,/80 of 80/);
     const cancel=await manage(page,"Cancel renewal");await seen(cancel,/ · Ends /);
     await seen(cancel,/80 of 80/);await shot(cancel,"cancelled",".tv-plans");
     const resume=await manage(cancel,"Resume renewal");await seen(resume,/ · Renews /);
     await cancel.close();await resume.close();await page.reload();await seen(page,/ · Renews /);
     record("Yearly Pro portal cancellation and reactivation preserved 80 minutes.");
     if(!mobile){
-      await lab();await pay("Subscribe monthly");
+      await lab();await page.getByRole("button",{name:"Monthly",exact:true}).click();await pay("Get Pro");
       await page.goto(host+"/#tool");await seen(page,/80 of 80/);
       await page.locator("#song-input").setInputFiles([sample(),{...sample("Bad.wav"),buffer:Buffer.from("bad")},sample("Last.wav")]);
       await page.getByLabel("Quality for song 1").selectOption("high");

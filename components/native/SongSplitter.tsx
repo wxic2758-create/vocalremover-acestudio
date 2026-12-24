@@ -222,7 +222,7 @@ export function SongSplitter({ t, path, h1, intro, label }: {t:UiStrings;path:st
     data-capability={single?"loop-audio":"split-song"} onKeyDown={e=>{if(busy&&e.key==="Escape"&&!(e.target as Element).closest("dialog"))cancel();}}
     onDragOver={e=>{e.preventDefault();if(!busy&&!mix&&!songs.length)setDragging(true);}}
     onDragLeave={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))setDragging(false);}} onDrop={drop}>
-    <StudioPlans active={!!(file||mix||busy||songs.length)} view={view}/>
+    <StudioPlans active={!!(file||mix||busy||songs.length)} view={view} ready={access.ready}/>
     {songs.length?<BatchStudio files={songs} access={access} primary={primary} karaoke={karaoke} clear={reset} back={previous}/>:<>
     <input hidden ref={add} type="file" multiple accept=".mp3,.wav,.flac,.m4a" onChange={e=>{
       if(file&&e.target.files?.length)choose([file,...Array.from(e.target.files)]);e.target.value="";
