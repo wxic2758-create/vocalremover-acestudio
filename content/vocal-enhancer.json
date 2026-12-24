@@ -43,6 +43,29 @@
           "body": "Soft-knee dynamic leveling keeps quiet syllables intelligible while a -0.8 dBFS limiter prevents clipping. Pair it with [Vocal Remover](/) or [Vocal Pitch Correction](/vocal-pitch-correction/) in one local workflow."
         }
       ]
+    },
+    {
+      "id": "music-workflow",
+      "title": "Continue your vocal production workflow",
+      "body": "After cleaning noise and polishing your vocal stem into a studio-ready WAV, use these companion browser tools for MIDI transcription, key matching, beatmaking and notation.",
+      "items": [
+        {
+          "title": "Convert clean vocals to MIDI",
+          "body": "Turn your clean dry vocal or hummed line directly into editable MIDI notes with [Voice & Audio to MIDI](https://audiotomidiapp.com/voice-to-midi/)."
+        },
+        {
+          "title": "Shift backing-track key and speed",
+          "body": "Detect song BPM and key or adjust full-track pitch and tempo with [Song BPM, Key & Pitch Changer](https://tunebpmkey.com/pitch-changer/)."
+        },
+        {
+          "title": "Add drums, chords and melodies",
+          "body": "Build beats, chord progressions and melody ideas around your polished vocal in [Beat, Chord & Melody Studio](https://freebeatstudio.com/)."
+        },
+        {
+          "title": "Transpose sheet music and MIDI",
+          "body": "Convert sheet music to MIDI or transpose parts into a comfortable key with [Sheet Music & MIDI Transposer](https://sheetmusictomidipro.com/)."
+        }
+      ]
     }
   ],
   "faq": [

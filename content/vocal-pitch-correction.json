@@ -43,6 +43,29 @@
           "body": "Separate a full song with [Vocal Remover](/) or [Acapella Extractor](/acapella-extractor/), then send the isolated vocal stem here in one click—or pass your tuned vocal on to [Vocal Enhancer](/vocal-enhancer/) for noise cleanup and studio EQ."
         }
       ]
+    },
+    {
+      "id": "music-workflow",
+      "title": "Take your tuned vocal further",
+      "body": "Once your vocal take is in tune and exported as a WAV, pair it with companion browser music tools for transcription, backing-track pitch shifts, songwriting and notation.",
+      "items": [
+        {
+          "title": "Turn singing into MIDI notes",
+          "body": "Convert your clean isolated vocal or hummed melody straight into editable MIDI notes with [Voice & Audio to MIDI](https://audiotomidiapp.com/voice-to-midi/)."
+        },
+        {
+          "title": "Match backing-track tempo and key",
+          "body": "Check BPM and musical key or shift an instrumental into your vocal range with [Song BPM, Key & Pitch Changer](https://tunebpmkey.com/pitch-changer/)."
+        },
+        {
+          "title": "Build a beat and arrangement",
+          "body": "Sketch drum grooves, chord progressions and melodies around your tuned take in [Beat, Chord & Melody Studio](https://freebeatstudio.com/)."
+        },
+        {
+          "title": "Convert or transpose sheet music",
+          "body": "Turn scores into MIDI or transpose parts for rehearsal with [Sheet Music & MIDI Transposer](https://sheetmusictomidipro.com/)."
+        }
+      ]
     }
   ],
   "faq": [

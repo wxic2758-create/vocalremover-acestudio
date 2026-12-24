@@ -1003,6 +1003,27 @@
           "href": "/terms/#refund"
         }
       ]
+    },
+    {
+      "title": "More Music Tools",
+      "links": [
+        {
+          "label": "Voice & Audio to MIDI",
+          "href": "https://audiotomidiapp.com/voice-to-midi/"
+        },
+        {
+          "label": "Song BPM, Key & Pitch Changer",
+          "href": "https://tunebpmkey.com/pitch-changer/"
+        },
+        {
+          "label": "Beat, Chord & Melody Studio",
+          "href": "https://freebeatstudio.com/"
+        },
+        {
+          "label": "Sheet Music & MIDI Transposer",
+          "href": "https://sheetmusictomidipro.com/"
+        }
+      ]
     }
   ],
   "footerNote": "Independent tools for people who sing, play and learn by ear. Not affiliated with ACE Studio.",

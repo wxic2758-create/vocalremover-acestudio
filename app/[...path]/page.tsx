@@ -28,7 +28,15 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     description: (content?.description || route?.description || content?.heroText || content?.h1 || siteConfig.description || "").slice(0, 300),
     robots: isPreviewDeployment()
       ? { index: false, follow: false }
-      : { index: route?.index ?? true, follow: true },
+      : (route?.index ?? true)
+        ? {
+            index: true,
+            follow: true,
+            "max-image-preview": "large",
+            "max-snippet": -1,
+            "max-video-preview": -1,
+          }
+        : { index: false, follow: true },
   };
 }
 

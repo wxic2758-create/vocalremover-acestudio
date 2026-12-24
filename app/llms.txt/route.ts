@@ -25,11 +25,22 @@ export async function GET(): Promise<Response> {
     return `- [${title}](${absoluteSiteUrl(route.path)})${description ? `: ${description}` : ""}`;
   }));
   const zh = (siteConfig.language || "").toLowerCase().startsWith("zh");
+  const capabilities = zh ? [] : [
+    "## Core Capabilities & Privacy Facts",
+    "",
+    "- **100% On-Device Browser Processing & Privacy**: Free vocal removal, acapella isolation, karaoke backing creation, vocal pitch correction, vocal enhancement, and audio looping all execute locally inside the browser tab via WebAssembly and Web Audio API. Audio files are never uploaded to external servers for free tools, and no account or sign-up is required.",
+    `- **AI Vocal Remover, Acapella Extractor & Karaoke Maker** (${absoluteSiteUrl("/")}, ${absoluteSiteUrl("/acapella-extractor/")}, ${absoluteSiteUrl("/karaoke-maker/")}): Runs on-device HTDemucs stem separation (~84 MB static model cached locally after first start) to split MP3, WAV, FLAC, or M4A songs into sample-aligned 44.1 kHz stereo PCM WAV stems (Vocals and Instrumental).`,
+    `- **Online Vocal Pitch Correction** (${absoluteSiteUrl("/vocal-pitch-correction/")}): Combines sub-cent YIN pitch tracking with formant-preserving TD-PSOLA synthesis across all 12 keys and Major, Minor, and Chromatic scales. Includes automatic key/scale detection, 0-100% Retune Speed (Natural Studio to Classic Hard-Tune), Correction Amount, and Humanize controls, live original-vs-corrected pitch curve visualization, synced A/B bypass audition, and exact-length 44.1 kHz stereo PCM WAV export.`,
+    `- **Online Vocal Enhancer** (${absoluteSiteUrl("/vocal-enhancer/")}): Runs an ordered 5-stage browser vocal chain: 4th-order 85-110 Hz high-pass rumble filter, adaptive STFT Wiener spectral noise reduction with pause expander, vocal sculpting EQ (240 Hz mud cut, chest warmth, 3.2 kHz presence, 10.5 kHz air), split-band 7 kHz dynamic de-esser, and soft-knee vocal compressor with -0.8 dBFS peak limiter. Includes studio presets, noise-floor reduction spectrum, instant synced A/B bypass, and 44.1 kHz stereo PCM WAV export.`,
+    "- **Seamless Local Stem Handoff**: Isolated vocals from Vocal Remover or Acapella Extractor can be sent in one click directly into Vocal Pitch Correction or Vocal Enhancer within the same browser session with zero re-uploading.",
+    "",
+  ];
   const body = [
     `# ${inline(siteConfig.brandName)}`,
     "",
-    `> ${inline(siteConfig.description)}`,
+    `> ${inline(siteConfig.description)} Includes in-browser AI vocal removal, acapella extraction, karaoke backing track creation, auto-pitch vocal correction, and 5-stage vocal noise cleanup & enhancement.`,
     "",
+    ...capabilities,
     zh ? "## 页面" : "## Pages",
     "",
     ...pages,
