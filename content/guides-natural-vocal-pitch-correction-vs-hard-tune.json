@@ -206,7 +206,7 @@
         "headline": "Natural Vocal Pitch Correction vs Hard-Tune Effect in Your Browser: Retune Speed, Key/Scale & Tolerance Settings by Genre",
         "description": "Compare natural studio vocal tuning vs classic hard-tune in your browser. Genre-tested Retune Speed (ms), Key/Scale lock, tolerance (cents), pitch deviation tables, and step-by-step WAV export workflow.",
         "datePublished": "2026-12-23",
-        "dateModified": "2026-12-23",
+        "dateModified": "2026-12-26",
         "author": {
           "@type": "Organization",
           "@id": "https://site.example/#organization",
@@ -228,6 +228,44 @@
           "Auto-Pitch Hard-Tune",
           "Retune Speed",
           "Browser Audio DSP"
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "@id": "https://site.example/guides/natural-vocal-pitch-correction-vs-hard-tune/#howto",
+        "name": "Step-by-Step Browser Pitch Correction Workflow",
+        "description": "Tune singing naturally or apply classic hard-tune locally in TrackVocal Vocal Pitch Correction and export a 44.1 kHz stereo WAV.",
+        "dateModified": "2026-12-26",
+        "totalTime": "PT2M",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Start with a clean, isolated monophonic vocal",
+            "text": "Load your dry vocal recording directly, or split a mixed song first in Vocal Remover and click Tune vocals to hand the isolated stem over locally with zero re-upload.",
+            "url": "https://site.example/guides/natural-vocal-pitch-correction-vs-hard-tune/#step-by-step-workflow"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Verify the auto-detected Key and Scale",
+            "text": "TrackVocal estimates your musical key automatically using Krumhansl-Schmuckler tonal profiling. Switch from Major/Minor to Chromatic if your song uses blue notes or key modulations.",
+            "url": "https://site.example/guides/natural-vocal-pitch-correction-vs-hard-tune/#step-by-step-workflow"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Set Retune Speed, Amount & Humanize while checking A/B",
+            "text": "Start from Natural Studio, Tight Pop Vocal, Gentle Touch, or Classic Hard-Tune, inspect the live pitch curve, and toggle Original vs Tuned Vocal on the synced clock.",
+            "url": "https://site.example/guides/natural-vocal-pitch-correction-vs-hard-tune/#step-by-step-workflow"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "name": "Export 44.1 kHz WAV—or convert clean vocals to MIDI",
+            "text": "Download the exact-length 44.1 kHz stereo PCM WAV for your DAW, or pass it to Vocal Enhancer for EQ and compression.",
+            "url": "https://site.example/guides/natural-vocal-pitch-correction-vs-hard-tune/#step-by-step-workflow"
+          }
         ]
       },
       {

@@ -1,6 +1,6 @@
 {
-  "title": "Free Online Vocal Pitch Correction – Auto-Pitch Tune | TrackVocal",
-  "description": "Tune off-key singing or dial in classic hard-tuned vocals right in your browser. Free online auto-pitch vocal correction with key detection, pitch curve view and WAV export. No upload or sign-up.",
+  "title": "Free Online Auto-Pitch & Vocal Pitch Corrector | TrackVocal",
+  "description": "Fix flat notes or dial in classic hard-tune free in your browser. Auto key detection, live pitch curve & instant WAV export—no upload or sign-up needed.",
   "eyebrow": "Vocal pitch correction",
   "h1": "Fix flat notes. Lock every vocal.",
   "heroText": "Automatic online vocal pitch correction that runs locally in your browser. Choose natural studio tuning or classic robotic hard-tune, compare A/B instantly and export a clean stereo WAV.",
@@ -96,29 +96,68 @@
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "@id": "https://site.example/vocal-pitch-correction/#app",
-    "name": "Online Vocal Pitch Correction by TrackVocal",
-    "url": "https://site.example/vocal-pitch-correction/",
-    "description": "Free online auto-pitch vocal correction in your browser with key and scale detection, natural or hard-tuned retune speed, live pitch curve view and stereo WAV export.",
-    "applicationCategory": "MultimediaApplication",
-    "operatingSystem": "Web",
-    "isAccessibleForFree": true,
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "publisher": {
-      "@id": "https://site.example/#organization"
-    },
-    "featureList": [
-      "Automatic musical key and scale detection across 12 keys",
-      "Natural studio vocal tuning and classic hard-tune presets",
-      "Live original vs corrected pitch curve over scale grid",
-      "Instant A/B bypass audition and 44.1 kHz stereo WAV export"
-    ],
-    "browserRequirements": "JavaScript and Web Audio API"
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://site.example/vocal-pitch-correction/#app",
+        "name": "Online Vocal Pitch Correction by TrackVocal",
+        "url": "https://site.example/vocal-pitch-correction/",
+        "description": "Fix flat notes or dial in classic hard-tune free in your browser. Auto key detection, live pitch curve & instant WAV export—no upload or sign-up needed.",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "isAccessibleForFree": true,
+        "dateModified": "2026-12-26",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        },
+        "featureList": [
+          "Automatic musical key and scale detection across 12 keys",
+          "Natural studio vocal tuning and classic hard-tune presets",
+          "Live original vs corrected pitch curve over scale grid",
+          "Instant A/B bypass audition and 44.1 kHz stereo WAV export"
+        ],
+        "browserRequirements": "JavaScript and Web Audio API"
+      },
+      {
+        "@type": "HowTo",
+        "@id": "https://site.example/vocal-pitch-correction/#howto",
+        "name": "How to pitch-correct vocals online",
+        "description": "Tune singing naturally or apply classic hard-tune locally in your browser with automatic key detection and 44.1 kHz stereo WAV export.",
+        "dateModified": "2026-12-26",
+        "totalTime": "PT2M",
+        "tool": [
+          { "@type": "HowToTool", "name": "TrackVocal Online Vocal Pitch Correction" }
+        ],
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Load a dry vocal or try the demo",
+            "text": "Upload an MP3, WAV, FLAC or M4A vocal take, send an isolated vocal straight from TrackVocal's Vocal Remover, or press Play on the built-in singing demo.",
+            "url": "https://site.example/vocal-pitch-correction/#how-it-works"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Pick key, scale and retune speed",
+            "text": "TrackVocal detects the musical key automatically. Keep Retune Speed moderate and Humanize raised for transparent studio singing, or push Retune Speed to 100% for the classic stepped hard-tune effect.",
+            "url": "https://site.example/vocal-pitch-correction/#how-it-works"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Compare A/B and export WAV",
+            "text": "Toggle seamlessly between Original and Tuned Vocal while inspecting the live pitch curve against your scale grid, then download a 44.1 kHz PCM WAV or continue straight into Vocal Enhancer.",
+            "url": "https://site.example/vocal-pitch-correction/#how-it-works"
+          }
+        ]
+      }
+    ]
   },
   "hero": {
     "src": "/studio/social-acapella-extractor.jpg",

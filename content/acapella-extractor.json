@@ -1,6 +1,6 @@
 {
-  "title": "Free Acapella Extractor – Isolate Vocals Online | TrackVocal",
-  "description": "Isolate the singing in a song, loop a phrase and compare it with the original. Download the full vocal track as a stereo WAV without signing up.",
+  "title": "Free AI Acapella Extractor – Isolate Vocals WAV | TrackVocal",
+  "description": "Extract clean vocals from any MP3, WAV, FLAC or M4A free in your browser. Download full 44.1 kHz acapella WAVs, then tune or clean noise—no sign-up.",
   "eyebrow": "Acapella extractor",
   "h1": "Isolate vocals. Hear every line.",
   "heroText": "Pull the voice out of a mix, repeat a tricky phrase and download the full vocal WAV. No sign-up needed.",
@@ -42,28 +42,64 @@
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "@id": "https://site.example/acapella-extractor/#app",
-    "name": "Acapella extractor by TrackVocal",
-    "url": "https://site.example/acapella-extractor/",
-    "description": "Isolate the singing in a song, loop a phrase and compare it with the original. Download the full vocal track as a stereo WAV without signing up.",
-    "applicationCategory": "MultimediaApplication",
-    "operatingSystem": "Web",
-    "isAccessibleForFree": true,
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "publisher": {
-      "@id": "https://site.example/#organization"
-    },
-    "featureList": [
-      "Choose Extract vocals",
-      "Listen to the entrance",
-      "Keep the take"
-    ],
-    "browserRequirements": "JavaScript and Web Audio API, WebAssembly for AI separation"
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://site.example/acapella-extractor/#app",
+        "name": "Acapella extractor by TrackVocal",
+        "url": "https://site.example/acapella-extractor/",
+        "description": "Extract clean vocals from any MP3, WAV, FLAC or M4A free in your browser. Download full 44.1 kHz acapella WAVs, then tune or clean noise—no sign-up.",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "isAccessibleForFree": true,
+        "dateModified": "2026-12-26",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        },
+        "featureList": [
+          "On-device HTDemucs acapella extraction with zero audio uploads",
+          "Synced Original vs Isolated Vocals A/B phrase looping",
+          "Full-song 44.1 kHz 16-bit stereo PCM WAV export and 1-click handoff to Pitch Correction & Vocal Enhancer"
+        ],
+        "browserRequirements": "JavaScript and Web Audio API, WebAssembly for AI separation"
+      },
+      {
+        "@type": "HowTo",
+        "@id": "https://site.example/acapella-extractor/#howto",
+        "name": "How to isolate the singing from a song",
+        "description": "Extract an acapella vocal track locally in your browser and export a full 44.1 kHz stereo WAV without signing up.",
+        "dateModified": "2026-12-26",
+        "totalTime": "PT2M",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Choose Extract vocals",
+            "text": "Select a song. The vocal is already set to play first. Separate both tracks in a single pass.",
+            "url": "https://site.example/acapella-extractor/#how-it-works"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Listen to the entrance",
+            "text": "Mark A just before a breath and B after the line. Compare the original without losing your place.",
+            "url": "https://site.example/acapella-extractor/#how-it-works"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Keep the take",
+            "text": "Download the vocal WAV beside the voice channel. To keep only your marked phrase, solo the voice and export the loop.",
+            "url": "https://site.example/acapella-extractor/#how-it-works"
+          }
+        ]
+      }
+    ]
   },
   "hero": {
     "src": "/studio/social-acapella-extractor.jpg",

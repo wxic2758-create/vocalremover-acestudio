@@ -1,6 +1,6 @@
 {
-  "title": "Free Audio Looper – Repeat and Export a Section | TrackVocal",
-  "description": "Set A/B points on an MP3, WAV, FLAC or M4A. Repeat the phrase and export one pass to WAV. Runs locally without a model download or sign-up.",
+  "title": "Free Audio Looper – Repeat & Export WAVs Online | TrackVocal",
+  "description": "Loop any section of an MP3, WAV, FLAC or M4A free in your browser. Set A/B points, practice at original pitch & export a WAV—no upload or sign-up.",
   "eyebrow": "A/B audio looper",
   "h1": "Loop a phrase. Play it again.",
   "heroText": "Repeat a chorus, a tricky note or a guitar solo. Save your loop as a WAV without waiting for an AI model.",
@@ -42,28 +42,64 @@
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "@id": "https://site.example/audio-looper/#app",
-    "name": "A/B audio looper by TrackVocal",
-    "url": "https://site.example/audio-looper/",
-    "description": "Set A/B points on an MP3, WAV, FLAC or M4A. Repeat the phrase and export one pass to WAV. Runs locally without a model download or sign-up.",
-    "applicationCategory": "MultimediaApplication",
-    "operatingSystem": "Web",
-    "isAccessibleForFree": true,
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "publisher": {
-      "@id": "https://site.example/#organization"
-    },
-    "featureList": [
-      "Open the recording",
-      "Set the boundaries",
-      "Keep one pass"
-    ],
-    "browserRequirements": "JavaScript and Web Audio API"
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://site.example/audio-looper/#app",
+        "name": "A/B audio looper by TrackVocal",
+        "url": "https://site.example/audio-looper/",
+        "description": "Loop any section of an MP3, WAV, FLAC or M4A free in your browser. Set A/B points, practice at original pitch & export a WAV—no upload or sign-up.",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "isAccessibleForFree": true,
+        "dateModified": "2026-12-26",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        },
+        "featureList": [
+          "Instant local playback without model downloads or audio uploads",
+          "Precision A/B phrase boundary sliders and saved practice cues",
+          "Single-pass stereo WAV export at original tempo and pitch"
+        ],
+        "browserRequirements": "JavaScript and Web Audio API"
+      },
+      {
+        "@type": "HowTo",
+        "@id": "https://site.example/audio-looper/#howto",
+        "name": "How to loop part of a song online",
+        "description": "Set exact A/B loop points on any audio file in your browser and export a single pass as WAV.",
+        "dateModified": "2026-12-26",
+        "totalTime": "PT1M",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Open the recording",
+            "text": "Choose a file and select Open looper. This tool plays the original audio directly on your device.",
+            "url": "https://site.example/audio-looper/#how-it-works"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Set the boundaries",
+            "text": "Move the playhead to the entry and press Set A. Move to the end and press Set B. Drag the two sliders to fine-tune.",
+            "url": "https://site.example/audio-looper/#how-it-works"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Keep one pass",
+            "text": "Export loop WAV saves a single copy of the selected section. Save cue remembers the timing here if you want to practice later.",
+            "url": "https://site.example/audio-looper/#how-it-works"
+          }
+        ]
+      }
+    ]
   },
   "hero": {
     "src": "/studio/social-audio-looper.jpg",

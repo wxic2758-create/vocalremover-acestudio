@@ -1,6 +1,6 @@
 {
-  "title": "Free Karaoke Maker – Make a Backing Track | TrackVocal",
-  "description": "Make a karaoke backing track in your browser. Keep a little guide vocal, sing a chorus in three passes and export your practice mix as a WAV.",
+  "title": "Free Online Karaoke Maker – Instrumental WAVs | TrackVocal",
+  "description": "Turn any song into a karaoke backing track free in your browser. Adjust guide vocals, practice in 3 rounds & export full WAVs—no uploads or sign-up.",
   "eyebrow": "Karaoke maker",
   "h1": "Make karaoke. Take the lead.",
   "heroText": "Turn a song into a backing track. Keep a little of the singer for a cue, then fade them out over three practice rounds.",
@@ -42,28 +42,64 @@
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "@id": "https://site.example/karaoke-maker/#app",
-    "name": "Karaoke maker by TrackVocal",
-    "url": "https://site.example/karaoke-maker/",
-    "description": "Make a karaoke backing track in your browser. Keep a little guide vocal, sing a chorus in three passes and export your practice mix as a WAV.",
-    "applicationCategory": "MultimediaApplication",
-    "operatingSystem": "Web",
-    "isAccessibleForFree": true,
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "publisher": {
-      "@id": "https://site.example/#organization"
-    },
-    "featureList": [
-      "Start with a guide",
-      "Hand off the lead",
-      "Save the version you want"
-    ],
-    "browserRequirements": "JavaScript and Web Audio API, WebAssembly for AI separation"
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://site.example/karaoke-maker/#app",
+        "name": "Karaoke maker by TrackVocal",
+        "url": "https://site.example/karaoke-maker/",
+        "description": "Turn any song into a karaoke backing track free in your browser. Adjust guide vocals, practice in 3 rounds & export full WAVs—no uploads or sign-up.",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "isAccessibleForFree": true,
+        "dateModified": "2026-12-26",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        },
+        "featureList": [
+          "Adjustable guide-vocal balance over full instrumental backing",
+          "3-round chorus practice mode with fading guide vocals",
+          "Full-song Instrumental WAV and custom guide-mix WAV export locally"
+        ],
+        "browserRequirements": "JavaScript and Web Audio API, WebAssembly for AI separation"
+      },
+      {
+        "@type": "HowTo",
+        "@id": "https://site.example/karaoke-maker/#howto",
+        "name": "How to make your own karaoke track online",
+        "description": "Create a custom karaoke backing track with adjustable guide vocals and export a full stereo WAV in your browser.",
+        "dateModified": "2026-12-26",
+        "totalTime": "PT2M",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Start with a guide",
+            "text": "Separate your song. Vocals start at 25% over full backing. Turn them down if you just need a cue for your entrance.",
+            "url": "https://site.example/karaoke-maker/#how-it-works"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Hand off the lead",
+            "text": "Set A/B around a chorus. Start 3 rounds plays up to 12 seconds per pass with full voice, a quiet guide, then backing only.",
+            "url": "https://site.example/karaoke-maker/#how-it-works"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Save the version you want",
+            "text": "Use Instrumental WAV for backing. Keep the guide with Export mix WAV (A/B off) or save only the chorus with Export loop WAV (A/B on).",
+            "url": "https://site.example/karaoke-maker/#how-it-works"
+          }
+        ]
+      }
+    ]
   },
   "hero": {
     "src": "/studio/social-karaoke-maker.jpg",

@@ -1,6 +1,6 @@
 {
   "title": "TrackVocal",
-  "description": "Free on-device vocal removal and music practice. Isolate vocals, make a backing track, loop a phrase and save WAVs without uploading audio.",
+  "description": "Free on-device AI vocal remover, online pitch corrector & 5-stage vocal enhancer. Split songs, tune vocals, clean noise & export 44.1 kHz WAVs without uploads.",
   "brandName": "TrackVocal",
   "domain": "trackvocal.com",
   "language": "en",
@@ -13,8 +13,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Free AI Vocal Remover – Download Both WAVs | TrackVocal",
-      "description": "Remove vocals from a song or isolate the voice in your browser. Split MP3, WAV, FLAC or M4A into two free WAV tracks. No audio upload or sign-up.",
+      "title": "Free AI Vocal Remover – Split, Tune & Enhance | TrackVocal",
+      "description": "Remove vocals, isolate acapellas, auto-tune pitch & clean noise free in your browser. Instant 44.1 kHz WAV export—no uploads, no sign-up, 100% private.",
       "index": true,
       "canonical": "/",
       "navLabel": "Studio",
@@ -46,55 +46,55 @@
       "copyContractRef": "copy:539026f7925f2078000632513fad9d177efe5b2f8ca2d0256ce0a37797ea72a5",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-12"
+      "lastModified": "2026-12-26"
     },
     {
       "path": "/karaoke-maker/",
       "contentKey": "karaoke-maker",
-      "title": "Free Karaoke Maker – Make a Backing Track | TrackVocal",
-      "description": "Make a karaoke backing track in your browser. Keep a little guide vocal, sing a chorus in three passes and export your practice mix as a WAV.",
+      "title": "Free Online Karaoke Maker – Instrumental WAVs | TrackVocal",
+      "description": "Turn any song into a karaoke backing track free in your browser. Adjust guide vocals, practice in 3 rounds & export full WAVs—no uploads or sign-up.",
       "index": true,
       "canonical": "/karaoke-maker/",
       "navLabel": "Karaoke Maker",
       "role": "tool",
       "routeArchetype": "tool",
-      "lastModified": "2026-12-12"
+      "lastModified": "2026-12-26"
     },
     {
       "path": "/acapella-extractor/",
       "contentKey": "acapella-extractor",
-      "title": "Free Acapella Extractor – Isolate Vocals Online | TrackVocal",
-      "description": "Isolate the singing in a song, loop a phrase and compare it with the original. Download the full vocal track as a stereo WAV without signing up.",
+      "title": "Free AI Acapella Extractor – Isolate Vocals WAV | TrackVocal",
+      "description": "Extract clean vocals from any MP3, WAV, FLAC or M4A free in your browser. Download full 44.1 kHz acapella WAVs, then tune or clean noise—no sign-up.",
       "index": true,
       "canonical": "/acapella-extractor/",
       "navLabel": "Acapella Extractor",
       "role": "tool",
       "routeArchetype": "tool",
-      "lastModified": "2026-12-12"
+      "lastModified": "2026-12-26"
     },
     {
       "path": "/vocal-pitch-correction/",
       "contentKey": "vocal-pitch-correction",
-      "title": "Free Online Vocal Pitch Correction – Auto-Pitch Tune | TrackVocal",
-      "description": "Tune off-key singing or dial in classic hard-tuned vocals right in your browser. Free online auto-pitch vocal correction with key detection, pitch curve view and WAV export. No upload or sign-up.",
+      "title": "Free Online Auto-Pitch & Vocal Pitch Corrector | TrackVocal",
+      "description": "Fix flat notes or dial in classic hard-tune free in your browser. Auto key detection, live pitch curve & instant WAV export—no upload or sign-up needed.",
       "index": true,
       "canonical": "/vocal-pitch-correction/",
       "navLabel": "Vocal Pitch Correction",
       "role": "tool",
       "routeArchetype": "tool",
-      "lastModified": "2026-12-23"
+      "lastModified": "2026-12-26"
     },
     {
       "path": "/vocal-enhancer/",
       "contentKey": "vocal-enhancer",
-      "title": "Free Vocal Enhancer – Clean Noise & Polish Voice Online | TrackVocal",
-      "description": "Remove background hum, cut room mud, tame harsh sibilance and balance vocal loudness in your browser. Free online vocal enhancer with studio presets, A/B bypass and WAV export.",
+      "title": "Free Online Vocal Enhancer – Denoise & Polish | TrackVocal",
+      "description": "Clean mic hum, room noise & harsh S-sounds free in your browser. 5-stage studio EQ, de-esser, compressor & instant WAV export—zero uploads or sign-up.",
       "index": true,
       "canonical": "/vocal-enhancer/",
       "navLabel": "Vocal Enhancer",
       "role": "tool",
       "routeArchetype": "tool",
-      "lastModified": "2026-12-23"
+      "lastModified": "2026-12-26"
     },
     {
       "path": "/audio-looper/",
@@ -104,9 +104,9 @@
       "navLabel": "Audio Looper",
       "role": "tool",
       "routeArchetype": "tool",
-      "title": "Free Audio Looper – Repeat and Export a Section | TrackVocal",
-      "description": "Set A/B points on an MP3, WAV, FLAC or M4A. Repeat the phrase and export one pass to WAV. Runs locally without a model download or sign-up.",
-      "lastModified": "2026-12-12"
+      "title": "Free Audio Looper – Repeat & Export WAVs Online | TrackVocal",
+      "description": "Loop any section of an MP3, WAV, FLAC or M4A free in your browser. Set A/B points, practice at original pitch & export a WAV—no upload or sign-up.",
+      "lastModified": "2026-12-26"
     },
     {
       "path": "/pass-the-mic/",
@@ -118,13 +118,25 @@
       "routeArchetype": "tool",
       "title": "Pass the Mic – A 36-Second Singing Challenge | TrackVocal",
       "description": "Learn a hook in three rounds. Sing with the demo, try a quieter guide, then take the lead. Pass the challenge to a friend with no recording or account.",
-      "lastModified": "2026-12-12"
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/compare/",
+      "contentKey": "compare",
+      "title": "TrackVocal vs Lalal.ai, Moises & VocalRemover.org (2026)",
+      "description": "Compare TrackVocal vs Lalal.ai, Moises, VocalRemover.org & Adobe Podcast: free WAV limits, 3-in-1 split + pitch + denoise, pricing & local browser privacy.",
+      "index": true,
+      "canonical": "/compare/",
+      "navLabel": "Compare",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "lastModified": "2026-12-26"
     },
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "TrackVocal Pricing – Free, Rehearsal Pass and Pro",
-      "description": "Compare free standard splits, a one-time Rehearsal Pass and Pro. See local processing limits, full WAV downloads and how minutes work.",
+      "title": "TrackVocal Pricing – Free Forever, $4.99 Pass & Pro",
+      "description": "Compare TrackVocal Free ($0), one-time $4.99 Rehearsal Pass, and Pro ($9.99/mo or $99.90/yr). Full 44.1 kHz WAV exports & on-device browser privacy.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -147,7 +159,7 @@
       "copyContractRef": "copy:668a1de511ed0f311ea77a542caf9ff0d836e85dbab48e1edadb8699abaa8549",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-12"
+      "lastModified": "2026-12-26"
     },
     {
       "path": "/about/",
@@ -175,7 +187,7 @@
       "copyContractRef": "copy:11fee0ae5fae05a9c8d197c3f96d96660b9a4f24240a3dcfbefe0b825c17af22",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-12"
+      "lastModified": "2026-12-26"
     },
     {
       "path": "/guides/",
@@ -187,7 +199,7 @@
       "navLabel": "Guides",
       "role": "guide",
       "routeArchetype": "article_guide",
-      "lastModified": "2026-12-23"
+      "lastModified": "2026-12-26"
     },
     {
       "path": "/guides/natural-vocal-pitch-correction-vs-hard-tune/",
@@ -199,7 +211,7 @@
       "navLabel": "Natural Pitch Correction vs Hard-Tune",
       "role": "guide",
       "routeArchetype": "article_guide",
-      "lastModified": "2026-12-23"
+      "lastModified": "2026-12-26"
     },
     {
       "path": "/guides/clean-up-home-vocal-recordings-and-acapella-stems/",
@@ -211,7 +223,7 @@
       "navLabel": "Home Vocal & Acapella Cleanup",
       "role": "guide",
       "routeArchetype": "article_guide",
-      "lastModified": "2026-12-23"
+      "lastModified": "2026-12-26"
     },
     {
       "path": "/contact/",
@@ -239,7 +251,7 @@
       "copyContractRef": "copy:1aaeab1b1cd6c1f043f06268a93f8bb6b1cc4f5d48f96087b44ae9e83f9c4df0",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-12"
+      "lastModified": "2026-12-26"
     },
     {
       "path": "/privacy/",
@@ -1025,6 +1037,10 @@
         {
           "label": "Vocal Guides",
           "href": "/guides/"
+        },
+        {
+          "label": "Compare Alternatives",
+          "href": "/compare/"
         },
         {
           "label": "Pitch Correction Guide",

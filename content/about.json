@@ -56,6 +56,7 @@
     "@type": "AboutPage",
     "name": "How TrackVocal works",
     "url": "https://site.example/about/",
+    "dateModified": "2026-12-26",
     "about": {
       "@id": "https://site.example/#app"
     }

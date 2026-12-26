@@ -1,6 +1,6 @@
 {
-  "title": "Free AI Vocal Remover – Download Both WAVs | TrackVocal",
-  "description": "Remove vocals from a song or isolate the voice in your browser. Split MP3, WAV, FLAC or M4A into two free WAV tracks. No audio upload or sign-up.",
+  "title": "Free AI Vocal Remover – Split, Tune & Enhance | TrackVocal",
+  "description": "Remove vocals, isolate acapellas, auto-tune pitch & clean noise free in your browser. Instant 44.1 kHz WAV export—no uploads, no sign-up, 100% private.",
   "eyebrow": "Free AI vocal remover",
   "h1": "Remove vocals. Keep the music.",
   "heroText": "Split a song into vocals and backing in your browser. Get both WAVs free, without signing up.",
@@ -54,27 +54,105 @@
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "@id": "https://site.example/#app",
-    "name": "TrackVocal",
-    "url": "https://site.example/",
-    "description": "Remove vocals from a song or isolate the voice in your browser. Split MP3, WAV, FLAC or M4A into two free WAV tracks. No audio upload or sign-up.",
-    "applicationCategory": "MultimediaApplication",
-    "operatingSystem": "Web",
-    "isAccessibleForFree": true,
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "publisher": {
-      "@id": "https://site.example/#organization"
-    },
-    "featureList": [
-      "Choose your audio",
-      "Separate and compare",
-      "Take both tracks"
-    ],
-    "browserRequirements": "JavaScript and Web Audio API, WebAssembly for AI separation"
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://site.example/#app",
+        "name": "TrackVocal",
+        "url": "https://site.example/",
+        "description": "Remove vocals, isolate acapellas, auto-tune pitch & clean noise free in your browser. Instant 44.1 kHz WAV export—no uploads, no sign-up, 100% private.",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "isAccessibleForFree": true,
+        "dateModified": "2026-12-26",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free Browser Studio",
+            "price": "0",
+            "priceCurrency": "USD",
+            "description": "Unlimited standard on-device vocal removal, acapella extraction, vocal pitch correction, 5-stage vocal enhancer, A/B audio looper, and full 44.1 kHz stereo WAV exports with zero uploads."
+          },
+          {
+            "@type": "Offer",
+            "name": "Rehearsal Pass (7-Day One-Time)",
+            "price": "4.99",
+            "priceCurrency": "USD",
+            "description": "One-time 7-day pass with 30 high-quality separation minutes and 3-song batch queue; no renewal."
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro Monthly",
+            "price": "9.99",
+            "priceCurrency": "USD",
+            "description": "80 high-quality separation minutes every month and 3-song batch queue; cancel anytime."
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro Yearly",
+            "price": "99.90",
+            "priceCurrency": "USD",
+            "description": "80 high-quality separation minutes per month billed annually (save $19.98 per year)."
+          }
+        ],
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        },
+        "featureList": [
+          "100% on-device AI vocal remover & instrumental splitter via HTDemucs WebAssembly with zero audio uploads",
+          "Lossless 44.1 kHz 16-bit stereo PCM WAV export for both Vocals and Instrumental stems (no watermark)",
+          "Built-in Online Vocal Pitch Correction (YIN + TD-PSOLA, 12 keys, Natural Studio & Classic Hard-Tune)",
+          "Built-in 5-Stage Online Vocal Enhancer (85-110 Hz high-pass, STFT denoise, EQ, 7 kHz de-esser, compressor & -0.8 dBFS limiter)",
+          "Karaoke Maker with 3-round fading guide vocal & sample-accurate A/B Phrase Looper",
+          "One-click local stem handoff between Vocal Remover, Pitch Correction, and Vocal Enhancer"
+        ],
+        "browserRequirements": "JavaScript, Web Audio API, and WebAssembly for on-device AI separation"
+      },
+      {
+        "@type": "HowTo",
+        "@id": "https://site.example/#howto",
+        "name": "How to remove vocals from a song online for free",
+        "description": "Separate any MP3, WAV, FLAC, or M4A song into aligned Vocals and Instrumental 44.1 kHz stereo WAV tracks locally inside your browser without uploading files.",
+        "dateModified": "2026-12-26",
+        "totalTime": "PT2M",
+        "tool": [
+          { "@type": "HowToTool", "name": "TrackVocal Free AI Vocal Remover" }
+        ],
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Choose your audio",
+            "text": "Open an MP3, PCM WAV, FLAC or M4A on your device. Choose Remove vocals to hear the backing first.",
+            "url": "https://site.example/#how-it-works"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Separate and compare",
+            "text": "Separate the tracks locally with HTDemucs. Play the same line in Original, Vocals and Backing to see which track suits your project.",
+            "url": "https://site.example/#how-it-works"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Take both tracks",
+            "text": "Download the vocal WAV to remix or instrumental WAV to sing over, or send the isolated vocal straight into Vocal Pitch Correction or Vocal Enhancer.",
+            "url": "https://site.example/#how-it-works"
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          }
+        ]
+      }
+    ]
   }
 }

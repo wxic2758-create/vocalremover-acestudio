@@ -46,7 +46,7 @@
         },
         {
           "title": "Sample-aligned 44.1 kHz WAV pipeline",
-          "body": "Separate a song on [Vocal Remover](/), clean noise in [Vocal Enhancer](/vocal-enhancer/), lock pitch in [Vocal Pitch Correction](/vocal-pitch-correction/), and drop the finished stem straight onto your DAW grid."
+          "body": "Separate a song on [Vocal Remover](/), clean noise in [Vocal Enhancer](/vocal-enhancer/), lock pitch in [Vocal Pitch Correction](/vocal-pitch-correction/), and drop the finished stem straight onto your DAW grid—or compare our local stack in [TrackVocal vs Lalal.ai, Moises & VocalRemover.org](/compare/)."
         }
       ]
     }
@@ -60,7 +60,7 @@
         "name": "Practical Vocal Production Guides",
         "url": "https://site.example/guides/",
         "description": "Practical browser vocal production guides with quantitative parameter tables for vocal pitch correction, hard-tune effects, stem separation and 5-stage home vocal cleanup.",
-        "dateModified": "2026-12-23",
+        "dateModified": "2026-12-26",
         "mainEntity": {
           "@type": "ItemList",
           "itemListElement": [

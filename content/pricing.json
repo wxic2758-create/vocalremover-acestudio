@@ -1,6 +1,6 @@
 {
-  "title": "TrackVocal Pricing – Free, Rehearsal Pass and Pro",
-  "description": "Compare free standard splits, a one-time Rehearsal Pass and Pro. See local processing limits, full WAV downloads and how minutes work.",
+  "title": "TrackVocal Pricing – Free Forever, $4.99 Pass & Pro",
+  "description": "Compare TrackVocal Free ($0), one-time $4.99 Rehearsal Pass, and Pro ($9.99/mo or $99.90/yr). Full 44.1 kHz WAV exports & on-device browser privacy.",
   "h1": "Plans for practice.",
   "heroText": "Split songs on your device. Keep both full WAVs, mix your own backing and loop any section for free.",
   "ctas": [
@@ -41,7 +41,8 @@
     "@type": "WebPage",
     "name": "Plans for practice.",
     "url": "https://site.example/pricing/",
-    "description": "Compare free standard splits, a one-time Rehearsal Pass and Pro. See local processing limits, full WAV downloads and how minutes work.",
+    "description": "Compare TrackVocal Free ($0), one-time $4.99 Rehearsal Pass, and Pro ($9.99/mo or $99.90/yr). Full 44.1 kHz WAV exports & on-device browser privacy.",
+    "dateModified": "2026-12-26",
     "about": {
       "@id": "https://site.example/#app"
     }

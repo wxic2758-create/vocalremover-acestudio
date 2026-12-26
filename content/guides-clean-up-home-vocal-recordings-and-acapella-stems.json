@@ -185,7 +185,7 @@
         "headline": "How to Clean Up Home Vocal Recordings & Extracted Acapella Stems: Noise Floor, De-Essing & Compression Workflow",
         "description": "Clean bedroom vocal recordings and AI-extracted acapella stems in your browser using a 5-stage DSP chain: STFT spectral denoise, high-pass filter, 5–9 kHz de-essing, compression, and -1.0 dBFS peak protection.",
         "datePublished": "2026-12-23",
-        "dateModified": "2026-12-23",
+        "dateModified": "2026-12-26",
         "author": {
           "@type": "Organization",
           "@id": "https://site.example/#organization",
@@ -207,6 +207,44 @@
           "Acapella Stem Cleanup",
           "Dynamic De-Essing",
           "Vocal Compression"
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "@id": "https://site.example/guides/clean-up-home-vocal-recordings-and-acapella-stems/#howto",
+        "name": "Complete Browser Workflow: Mix Separation, Cleanup, Pitch Correction & DAW WAV",
+        "description": "Clean home vocal recordings and extracted acapella stems locally using a 5-stage browser DSP chain and export clip-safe 44.1 kHz WAVs.",
+        "dateModified": "2026-12-26",
+        "totalTime": "PT3M",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Separate dry vocals from a full mix",
+            "text": "Load your MP3, WAV, FLAC, or M4A track into TrackVocal Vocal Remover to isolate sample-aligned 44.1 kHz stereo Vocals and Instrumental stems via on-device HTDemucs.",
+            "url": "https://site.example/guides/clean-up-home-vocal-recordings-and-acapella-stems/#closed-loop-workflow"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Clean noise floor, tame sibilance & balance loudness",
+            "text": "Open the stem or bedroom mic take in Vocal Enhancer to apply 85–110 Hz high-pass filtering, STFT spectral noise reduction, sculpting EQ, 5–9 kHz de-essing, and compression.",
+            "url": "https://site.example/guides/clean-up-home-vocal-recordings-and-acapella-stems/#closed-loop-workflow"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Lock pitch on the cleaned vocal stem",
+            "text": "Send the enhanced dry vocal into Vocal Pitch Correction so YIN pitch detection reads the clean fundamental without noise-triggered octave jumps.",
+            "url": "https://site.example/guides/clean-up-home-vocal-recordings-and-acapella-stems/#closed-loop-workflow"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "name": "Export clip-safe 44.1 kHz stereo WAV into your DAW",
+            "text": "Download the finished 16-bit 44.1 kHz PCM WAV capped below -0.8 dBFS to -1.0 dBFS for immediate timeline alignment in any DAW.",
+            "url": "https://site.example/guides/clean-up-home-vocal-recordings-and-acapella-stems/#closed-loop-workflow"
+          }
         ]
       },
       {

@@ -1,6 +1,6 @@
 {
-  "title": "Free Vocal Enhancer – Clean Noise & Polish Voice Online | TrackVocal",
-  "description": "Remove background hum, cut room mud, tame harsh sibilance and balance vocal loudness in your browser. Free online vocal enhancer with studio presets, A/B bypass and WAV export.",
+  "title": "Free Online Vocal Enhancer – Denoise & Polish | TrackVocal",
+  "description": "Clean mic hum, room noise & harsh S-sounds free in your browser. 5-stage studio EQ, de-esser, compressor & instant WAV export—zero uploads or sign-up.",
   "eyebrow": "Vocal enhancer",
   "h1": "Clean raw vocals. Sound studio ready.",
   "heroText": "Remove fan noise, low-end rumble and harsh S-sounds in one browser workbench. Switch between studio presets, compare A/B with instant bypass and export a clean WAV.",
@@ -92,29 +92,68 @@
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "@id": "https://site.example/vocal-enhancer/#app",
-    "name": "Vocal Enhancer by TrackVocal",
-    "url": "https://site.example/vocal-enhancer/",
-    "description": "Free online vocal enhancer in your browser with adaptive spectral noise reduction, low-cut rumble filter, presence EQ, dynamic de-esser, vocal compression and WAV export.",
-    "applicationCategory": "MultimediaApplication",
-    "operatingSystem": "Web",
-    "isAccessibleForFree": true,
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "publisher": {
-      "@id": "https://site.example/#organization"
-    },
-    "featureList": [
-      "Adaptive STFT spectral noise reduction and 4th-order rumble filter",
-      "Presence, warmth and air vocal sculpting EQ",
-      "Split-band dynamic de-esser and soft-knee vocal compressor",
-      "Studio presets, instant A/B bypass and 44.1 kHz WAV export"
-    ],
-    "browserRequirements": "JavaScript and Web Audio API"
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://site.example/vocal-enhancer/#app",
+        "name": "Vocal Enhancer by TrackVocal",
+        "url": "https://site.example/vocal-enhancer/",
+        "description": "Clean mic hum, room noise & harsh S-sounds free in your browser. 5-stage studio EQ, de-esser, compressor & instant WAV export—zero uploads or sign-up.",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "isAccessibleForFree": true,
+        "dateModified": "2026-12-26",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        },
+        "featureList": [
+          "Adaptive STFT spectral noise reduction and 4th-order rumble filter",
+          "Presence, warmth and air vocal sculpting EQ",
+          "Split-band dynamic de-esser and soft-knee vocal compressor",
+          "Studio presets, instant A/B bypass and 44.1 kHz WAV export"
+        ],
+        "browserRequirements": "JavaScript and Web Audio API"
+      },
+      {
+        "@type": "HowTo",
+        "@id": "https://site.example/vocal-enhancer/#howto",
+        "name": "How to enhance a vocal recording online",
+        "description": "Clean background noise, cut room mud, de-ess harsh sibilance, and level vocal dynamics in your browser with a 5-stage studio DSP chain and WAV export.",
+        "dateModified": "2026-12-26",
+        "totalTime": "PT2M",
+        "tool": [
+          { "@type": "HowToTool", "name": "TrackVocal Online Vocal Enhancer" }
+        ],
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Upload a voice take or try the room-mic demo",
+            "text": "Drop in a vocal take, podcast recording or voice memo—or click Play on the built-in noisy room demo to hear instant before-and-after cleanup.",
+            "url": "https://site.example/vocal-enhancer/#how-it-works"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Choose a preset and shape the tone",
+            "text": "Start with Clean Studio Vocal, Crisp Podcast Voice, Warm Singing or Noise Cleanup, then fine-tune Noise Reduction, Clarity & Air, Warmth, De-Esser and Compression.",
+            "url": "https://site.example/vocal-enhancer/#how-it-works"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Verify with Bypass and download WAV",
+            "text": "Flip between Bypass (Original) and Enhanced on the same synced clock, check the noise-floor reduction spectrum and export a loudness-balanced stereo WAV.",
+            "url": "https://site.example/vocal-enhancer/#how-it-works"
+          }
+        ]
+      }
+    ]
   },
   "hero": {
     "src": "/studio/social-acapella-extractor.jpg",

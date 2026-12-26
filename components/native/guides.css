@@ -199,6 +199,14 @@
   background: #fbfafe;
 }
 
+.vocal-table-wrap tbody tr.compare-highlight-row {
+  background: #f4f1ff;
+}
+
+.vocal-table-wrap tbody tr.compare-highlight-row th {
+  color: #3a1dc0;
+}
+
 .vocal-table-wrap tbody tr:last-child {
   border-bottom: 0;
 }
